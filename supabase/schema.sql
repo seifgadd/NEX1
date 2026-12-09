@@ -57,7 +57,7 @@ create table if not exists log(
   actor uuid,
   prev_hash text, hash text
 );
-create or replace function log_chain() returns trigger language plpgsql as $$
+create or replace function log_chain() returns trigger language plpgsql set search_path=public, extensions as $$
 begin
   perform pg_advisory_xact_lock(hashtext('log:'||new.branch_id));
   select hash into new.prev_hash from log where branch_id=new.branch_id and day=new.day order by id desc limit 1;
@@ -70,14 +70,14 @@ create trigger log_chain before insert on log for each row execute function log_
 
 -- ---------- helpers ----------
 create or replace function today_cairo() returns date language sql stable as $$ select (now() at time zone 'Africa/Cairo')::date $$;
-create or replace function is_staff(b text) returns boolean language sql stable security definer set search_path=public as $$
+create or replace function is_staff(b text) returns boolean language sql stable security definer set search_path=public, extensions as $$
   select exists(select 1 from staff where user_id=auth.uid() and (branch_id is null or branch_id=b)) $$;
-create or replace function is_manager() returns boolean language sql stable security definer set search_path=public as $$
+create or replace function is_manager() returns boolean language sql stable security definer set search_path=public, extensions as $$
   select exists(select 1 from staff where user_id=auth.uid() and role='manager') $$;
 
 -- take a ticket. web: anyone. walkin: staff of the branch. whatsapp: only the server (service role).
 create or replace function take_ticket(p_branch text, p_service text, p_channel text, p_wa text default null)
-returns table(id uuid, label text, code text, ahead int) language plpgsql security definer set search_path=public as $$
+returns table(id uuid, label text, code text, ahead int) language plpgsql security definer set search_path=public, extensions as $$
 declare t tickets; d date := today_cairo();
 begin
   if p_channel='whatsapp' and coalesce(auth.role(),'')<>'service_role' then raise exception 'not allowed'; end if;
@@ -98,7 +98,7 @@ end $$;
 
 -- staff: finish the person at this counter and call the next one (priority first, then arrival order)
 create or replace function call_next(p_branch text, p_counter int, p_service text default null)
-returns table(id uuid, label text) language plpgsql security definer set search_path=public as $$
+returns table(id uuid, label text) language plpgsql security definer set search_path=public, extensions as $$
 declare t tickets; d date := today_cairo();
 begin
   if not is_staff(p_branch) then raise exception 'staff only'; end if;
@@ -115,7 +115,7 @@ begin
 end $$;
 
 -- staff: mark served or no-show (skipped)
-create or replace function finish_ticket(p_ticket uuid, p_status text) returns void language plpgsql security definer set search_path=public as $$
+create or replace function finish_ticket(p_ticket uuid, p_status text) returns void language plpgsql security definer set search_path=public, extensions as $$
 declare t tickets;
 begin
   select * into t from tickets where id=p_ticket;
@@ -126,7 +126,7 @@ begin
 end $$;
 
 -- staff: priority on/off. The reason is never stored (protects medical privacy); the change itself is logged.
-create or replace function set_priority(p_ticket uuid, p_on boolean) returns void language plpgsql security definer set search_path=public as $$
+create or replace function set_priority(p_ticket uuid, p_on boolean) returns void language plpgsql security definer set search_path=public, extensions as $$
 declare t tickets;
 begin
   select * into t from tickets where id=p_ticket;
@@ -136,7 +136,7 @@ begin
 end $$;
 
 -- citizen: cancel with the private code
-create or replace function cancel_ticket(p_ticket uuid, p_code text) returns void language plpgsql security definer set search_path=public as $$
+create or replace function cancel_ticket(p_ticket uuid, p_code text) returns void language plpgsql security definer set search_path=public, extensions as $$
 declare t tickets;
 begin
   select * into t from tickets where id=p_ticket and code=upper(p_code) and status='waiting';
@@ -146,11 +146,11 @@ begin
 end $$;
 
 -- citizen: find a ticket by its code (to follow it from another phone)
-create or replace function find_ticket(p_code text) returns table(id uuid, branch_id text, label text) language sql stable security definer set search_path=public as $$
+create or replace function find_ticket(p_code text) returns table(id uuid, branch_id text, label text) language sql stable security definer set search_path=public, extensions as $$
   select id,branch_id,label from tickets where code=upper(p_code) and day=today_cairo() and status in ('waiting','called') $$;
 
 -- manager: check the chain. Returns the first broken log id, or null when intact.
-create or replace function verify_log(p_branch text, p_day date) returns bigint language plpgsql stable security definer set search_path=public as $$
+create or replace function verify_log(p_branch text, p_day date) returns bigint language plpgsql stable security definer set search_path=public, extensions as $$
 declare r log; prev text := '0'; h text;
 begin
   if not is_manager() and not is_staff(p_branch) then raise exception 'staff only'; end if;
