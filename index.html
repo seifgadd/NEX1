@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEX1 | احجز دورك في المصالح الحكومية والمستشفيات</title>
+<meta name="claude:search" content="NEX1 is a virtual queue service for government offices and public hospitals in Egypt, with a website, a citizen app, a staff console and a waiting-hall screen. People take a ticket through a simulated WhatsApp chat, follow their place in line live, let a family member hold their turn, and check a tamper-proof fair-line log. Arabic first with English, deep emerald and gold. Also called a queue management system or e-ticketing.">
+<meta name="theme-color" content="#0b3d2e">
+<meta name="description" content="NEX1: احجز دورك في المصالح الحكومية والمستشفيات العامة في مصر برسالة واتساب، وتابع دورك لايف. Take your turn at Egyptian government offices and public hospitals by WhatsApp and follow it live.">
+<link rel="canonical" href="https://seifgadd.github.io/nex1/">
+<meta property="og:title" content="NEX1 – دورك محجوز وانت في البيت">
+<meta property="og:description" content="Virtual queue for Egyptian government offices and public hospitals.">
+<meta property="og:image" content="https://seifgadd.github.io/nex1/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday public service, calm and trustworthy, a little proud
+   IDEA the paper queue ticket you pull at an Egyptian office, made digital and fair
+   PICTURE a phone with a WhatsApp ticket chat, and a large stamped ticket beside it
+   COLOUR deep emerald ground, champagne gold, white; coral for "your turn"
+   TYPE Readex Pro for Arabic and Latin, bold display, regular body
+   LAYOUT site: emerald hero with the picture beside the words, white sections; app: one phone column; staff: queue + controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#08140f);--ink:light-dark(#0f1f19,#eaf2ee);--mut:light-dark(#4a5d55,#a3b6ad);--line:light-dark(#dde6e1,#1f3329);--card:light-dark(#f3f7f5,#0f2119);--em:#0b3d2e;--em2:#135a43;--gold:#c9a961;--goldi:light-dark(#7d5f1c,#d9bd7c);--coral:#e0533d;--ok:light-dark(#11734f,#4fd19c);--wa:light-dark(#efeae2,#0b141a);--wame:light-dark(#d9fdd3,#005c4b);--wabot:light-dark(#ffffff,#202c33)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,Arial,sans-serif;overflow-x:clip}
+html[lang=ar] body [lang=en]{display:none!important}
+html[lang=en] body [lang=ar]{display:none!important}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,38px)}
+h3{font-size:19px}
+p{margin:0 0 .8em}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1.5px solid transparent;font-weight:600;text-decoration:none;background:var(--em);color:#fff}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.gold{background:var(--gold);color:#1b1607}
+.btn.ghost{background:transparent;border-color:currentColor;color:inherit}
+.btn.line{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.coral{background:var(--coral);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{min-height:38px;padding:0 14px;font-size:15px}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--goldi);white-space:nowrap}
+.tag.now{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.sim{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:6px;border:1px dashed currentColor;color:var(--goldi);white-space:nowrap}
+.nav{position:sticky;top:0;z-index:20;background:var(--em);color:#fff;padding:10px max(5vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;text-decoration:none;color:#fff;direction:ltr}
+.logo svg{width:30px;height:30px}
+.nav .links{display:flex;gap:4px;flex-wrap:wrap;margin-inline-start:auto}
+.nav .links button,.nav .links a{background:none;border:0;color:#dfeee7;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px}
+.nav .links button:hover,.nav .links a:hover{background:#ffffff1a;color:#fff}
+.lang{background:#ffffff1f!important;color:#fff!important;font-weight:600}
+/* hero */
+.hero{background:var(--em);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 80% at 15% 20%,#1b7a5a55,transparent 70%),radial-gradient(40% 60% at 90% 90%,#c9a96126,transparent 70%)}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;color:#d7e9e1;max-width:34em}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 14px}
+.hero .note{font-size:14px;color:#a9cbbd}
+.scene{position:relative;min-height:440px;display:flex;justify-content:center;align-items:center}
+.ph{width:260px;border-radius:34px;background:#0d1512;padding:10px;box-shadow:0 30px 60px #0007,inset 0 0 0 2px #2c3a35}
+.ph .scr{border-radius:26px;overflow:hidden;background:var(--wa);color:var(--ink);height:420px;display:flex;flex-direction:column}
+.ph .top{background:#075e54;color:#fff;padding:10px 12px;font-size:14px;display:flex;gap:8px;align-items:center}
+.ph .top i{width:26px;height:26px;border-radius:50%;background:var(--gold);display:grid;place-items:center;font-style:normal;color:#1b1607;font-weight:700;font-size:12px}
+.ph .msgs{padding:10px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.b{max-width:85%;padding:6px 9px;border-radius:10px;background:var(--wabot);box-shadow:0 1px 0 #0001;line-height:1.45}
+.b.me{background:var(--wame);align-self:flex-end}
+.paper{position:absolute;inset-inline-start:2%;bottom:10px;width:190px;background:#fffdf6;color:#1a2520;border-radius:8px;padding:34px 16px 12px;transform:rotate(-6deg);box-shadow:0 18px 30px #0006;text-align:center;font-size:13px}
+.paper::before,.paper::after{content:"";position:absolute;top:58%;width:16px;height:16px;border-radius:50%;background:var(--em)}
+.paper::before{left:-8px}.paper::after{right:-8px}
+.paper b{display:block;font-size:46px;line-height:1;letter-spacing:.02em;color:var(--em);direction:ltr}
+.paper .cut{border-top:2px dashed #c9cfc9;margin:10px -16px 8px}
+.stamp{position:absolute;top:8px;inset-inline-end:10px;border:2px solid #b8432f;color:#b8432f;border-radius:6px;padding:0 6px;font-size:11px;font-weight:700;transform:rotate(8deg)}
+/* sections */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pains{display:grid;gap:14px}
+.pain{padding:16px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.pain h3{margin-bottom:4px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:22px}
+.step{border-radius:16px;background:var(--card);border:1px solid var(--line);padding:18px}
+.step .art{height:110px;border-radius:12px;background:var(--em);display:grid;place-items:center;margin-bottom:14px;color:#fff}
+.step .num{font-weight:700;color:var(--goldi)}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.feat{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.feat h3{font-size:17px;margin:0}
+.feat p{margin:0;font-size:15px;color:var(--mut)}
+.chain{display:flex;gap:0;flex-wrap:wrap;align-items:center;margin:18px 0;direction:ltr}
+.blk{border:2px solid var(--em2);border-radius:10px;padding:8px 12px;background:var(--card);font-size:13px;min-width:112px}
+.blk b{display:block;font-size:20px;color:var(--ok)}
+.blk code{font-size:12px;color:var(--mut)}
+.lnk{width:26px;height:2px;background:var(--gold)}
+.gband{background:var(--em);color:#fff}
+.gband .mut{color:#b9d5c9}
+.form{display:grid;gap:12px;background:var(--bg);color:var(--ink);padding:20px;border-radius:16px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+input,select,textarea{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);color:var(--ink);min-height:46px;width:100%}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{font-weight:600;cursor:pointer}
+footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14px}
+/* app */
+.view[hidden]{display:none!important}
+.appwrap{min-height:100svh;background:var(--card);display:flex;justify-content:center}
+.phone{width:100%;max-width:480px;background:var(--bg);min-height:100svh;display:flex;flex-direction:column;box-shadow:0 0 0 1px var(--line)}
+.abar{background:var(--em);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.abar .logo{font-size:19px}
+.abar .sp{margin-inline-start:auto;display:flex;gap:6px}
+.abar button,.abar a{background:#ffffff1f;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:14px;text-decoration:none}
+.modebar{font-size:13px;padding:6px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:color-mix(in srgb,var(--gold) 14%,var(--bg));border-bottom:1px solid var(--line)}
+.modebar button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:2px 8px;font-size:13px;min-height:30px}
+.modebar button.on{background:var(--em);color:#fff;border-color:var(--em)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block}
+.dot.live{background:#22c55e;box-shadow:0 0 0 3px #22c55e33}
+.apage{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px}
+.tabs{position:sticky;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--bg);border-top:1px solid var(--line)}
+.tabs button{background:none;border:0;padding:8px 4px 10px;color:var(--mut);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px}
+.tabs button svg{width:22px;height:22px}
+.tabs button.on{color:var(--em2);font-weight:600}
+:root[data-theme=dark] .tabs button.on{color:var(--gold)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:40px;font-size:15px}
+.chip.on{background:var(--em);border-color:var(--em);color:#fff}
+.place{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);text-align:start;color:var(--ink);display:grid;gap:6px;width:100%}
+.place .r{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.place .k{font-size:13px;color:var(--mut)}
+.meter{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--em2);border-radius:9px}
+.meter i.hi{background:var(--coral)}
+.nums{display:flex;gap:14px;font-size:14px;flex-wrap:wrap}
+.nums b{font-size:17px}
+.tk{border-radius:18px;background:var(--em);color:#fff;padding:18px;position:relative;overflow:hidden}
+.tk.turn{background:var(--coral)}
+.tk .big{font-size:clamp(56px,16vw,76px);font-weight:700;line-height:1;direction:ltr;text-align:center;margin:8px 0 4px;letter-spacing:.02em}
+.tk .st{text-align:center;font-size:17px;font-weight:600}
+.tk .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;text-align:center}
+.tk .row div{background:#ffffff17;border-radius:10px;padding:8px 4px}
+.tk .row b{display:block;font-size:22px}
+.tk .row span{font-size:12.5px;color:#d3e7de}
+.tk .bar{height:8px;background:#ffffff26;border-radius:9px;margin-top:14px;overflow:hidden}
+.tk .bar i{display:block;height:100%;background:var(--gold);transition:width .6s}
+.tk .rc{font-size:12.5px;color:#cfe3da;margin-top:10px;text-align:center;direction:ltr}
+.held{border:1.5px dashed var(--gold);border-radius:12px;padding:10px 12px;font-size:15px}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.empty{text-align:center;padding:24px 12px;color:var(--mut)}
+.chat{flex:1;background:var(--wa);display:flex;flex-direction:column;margin:-16px;min-height:calc(100svh - 170px)}
+.chat .top{background:#075e54;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.chat .top i{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#1b1607;display:grid;place-items:center;font-style:normal;font-weight:700}
+.chat .msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.chat .b{white-space:pre-line}
+.chat .b small{display:block;font-size:11px;color:var(--mut);text-align:end}
+.chat .qr{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 8px}
+.chat .qr button{background:var(--wabot);color:#0a7a5c;border:0;border-radius:99px;padding:6px 12px;font-size:14px;min-height:36px;box-shadow:0 1px 0 #0002}
+.chat form{display:flex;gap:8px;padding:8px 10px;background:var(--wabot)}
+.chat form input{border-radius:99px}
+.chat form button{border:0;border-radius:50%;width:46px;height:46px;flex:none;background:#00a884;color:#fff;font-size:18px}
+.log{width:100%;border-collapse:collapse;font-size:14px}
+.log th,.log td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:start}
+.log td.h{direction:ltr;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--mut)}
+.log tr.bad td{background:color-mix(in srgb,var(--coral) 18%,transparent)}
+.ok{color:var(--ok);font-weight:600}
+.bad{color:var(--coral);font-weight:600}
+.sheet{position:fixed;inset:0;background:#0008;z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.sheet[hidden]{display:none}
+.sheet .in{background:var(--bg);color:var(--ink);width:100%;max-width:480px;border-radius:20px 20px 0 0;padding:20px;display:grid;gap:12px;max-height:90svh;overflow:auto}
+.toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:60;background:var(--coral);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 10px 30px #0005;max-width:92vw}
+.toast[hidden]{display:none}
+/* staff */
+.stf{min-height:100svh;background:var(--card)}
+.stgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px;padding:18px max(3vw,16px)}
+.callbox{background:var(--em);color:#fff;border-radius:18px;padding:22px;text-align:center}
+.callbox .big{font-size:clamp(60px,9vw,96px);font-weight:700;direction:ltr;line-height:1}
+.callbox .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.kpi b{display:block;font-size:26px}
+.ql{display:grid;gap:6px;max-height:60svh;overflow:auto}
+.qi{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.qi b{direction:ltr;font-size:18px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.ctl label{display:grid;gap:4px;font-size:14px;font-weight:600}
+/* screen */
+.tv{min-height:100svh;background:#06231a;color:#fff;display:grid;grid-template-rows:auto 1fr auto}
+.tv header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;gap:12px;flex-wrap:wrap;background:var(--em)}
+.tvg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:24px 28px}
+.now{background:var(--gold);color:#1b1607;border-radius:24px;display:grid;place-items:center;text-align:center;padding:24px}
+.now .big{font-size:clamp(80px,14vw,180px);font-weight:700;direction:ltr;line-height:1}
+.now .ct{font-size:clamp(24px,3vw,40px);font-weight:600}
+.rec{display:grid;gap:10px;align-content:start}
+.rec div{display:flex;justify-content:space-between;background:#ffffff12;border-radius:14px;padding:14px 20px;font-size:clamp(22px,2.6vw,34px)}
+.rec b{direction:ltr}
+.tv footer{padding:12px 28px;color:#a9cbbd;font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #c9a961aa}100%{box-shadow:0 0 0 30px #c9a96100}}
+.now.flash{animation:pulse 1s 3}
+@media (prefers-reduced-motion:reduce){.now.flash{animation:none}.tk .bar i{transition:none}}
+@media(max-width:860px){.hgrid,.two,.stgrid,.tvg{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{min-height:400px}}
+@media(max-width:600px){.steps,.feats{grid-template-columns:minmax(0,1fr)}.nav .links .hide{display:none}.paper{width:150px;inset-inline-start:0}.paper b{font-size:36px}.ph{width:230px}.ph .scr{height:380px}}
+</style>
+</head>
+<body>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- ============ WEBSITE ============ -->
+<div id="v-site" class="view">
+<nav class="nav">
+  <a class="logo" href="#" aria-label="NEX1"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#0b3d2e"/><circle cx="30" cy="16" r="3.5" fill="#0b3d2e"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a>
+  <div class="links">
+    <button class="hide" data-go="how"><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></button>
+    <button class="hide" data-go="feats"><span lang="ar">المميزات</span><span lang="en">Features</span></button>
+    <button class="hide" data-go="inst"><span lang="ar">للجهات</span><span lang="en">For institutions</span></button>
+    <button class="lang" data-lang><span lang="ar">English</span><span lang="en">عربي</span></button>
+    <a class="btn gold sm" href="#app"><span lang="ar">افتح التطبيق</span><span lang="en">Open the app</span></a>
+  </div>
+</nav>
+
+<header class="hero band">
+ <div class="wrap hgrid">
+  <div>
+   <h1><span lang="ar">دورك محجوز.. وانت لسه في البيت</span><span lang="en">Your place in line, kept while you're still at home</span></h1>
+   <p class="lead"><span lang="ar">NEX1 بيخليك تاخد دورك في المصلحة الحكومية أو المستشفى برسالة واتساب، وتشوف قدامك كام واحد لحظة بلحظة، وتنزل من بيتك في الوقت الصح. من غير تطبيق ولا أجهزة جديدة.</span><span lang="en">NEX1 lets you take your turn at a government office or public hospital with one WhatsApp message, watch how many people are ahead of you live, and leave home at the right time. No app to download and no new hardware.</span></p>
+   <div class="acts">
+    <a class="btn gold" href="#app"><span lang="ar">جرّب احجز دور</span><span lang="en">Try taking a ticket</span></a>
+    <button class="btn ghost" data-go="inst"><span lang="ar">للمصالح والمستشفيات</span><span lang="en">For offices and hospitals</span></button>
+   </div>
+   <p class="note"><span lang="ar">نموذج أولي للتجربة. الأماكن والأرقام أمثلة، وواتساب هنا محاكاة.</span><span lang="en">Working prototype for testing. Places and numbers are examples, and WhatsApp is simulated here.</span></p>
+  </div>
+  <div class="scene" aria-hidden="true">
+   <div class="ph"><div class="scr">
+    <div class="top"><i>N1</i><div>NEX1<br><small style="opacity:.8">WhatsApp</small></div></div>
+    <div class="msgs">
+     <div class="b me"><span lang="ar">دور</span><span lang="en">ticket</span></div>
+     <div class="b"><span lang="ar">اختار المكان:<br>1. سجل مدني – مدينة نصر<br>2. مستشفى عام – المعادي</span><span lang="en">Pick a place:<br>1. Civil registry – Nasr City<br>2. General hospital – Maadi</span></div>
+     <div class="b me">2</div>
+     <div class="b"><span lang="ar">تم حجز دورك <b>B-047</b><br>قدامك 9 أشخاص، حوالي 25 دقيقة.<br>هنبعتلك لما يفضل 3.</span><span lang="en">Your ticket is <b>B-047</b><br>9 people ahead, about 25 min.<br>We'll message you at 3 left.</span></div>
+     <div class="b"><span lang="ar">فاضل 3 قدامك. اتحرك دلوقتي.</span><span lang="en">3 people left. Time to head out.</span></div>
+    </div>
+   </div></div>
+   <div class="paper"><span class="stamp"><span lang="ar">بالترتيب</span><span lang="en">IN ORDER</span></span><span lang="ar">مستشفى عام – المعادي</span><span lang="en">General hospital – Maadi</span><b>B-047</b><div class="cut"></div><span lang="ar">قدامك 9 · ~25 دقيقة</span><span lang="en">9 ahead · ~25 min</span></div>
+  </div>
+ </div>
+</header>
+
+<section class="band"><div class="wrap two">
+ <div><h2><span lang="ar">الوقت اللي بيضيع في الطابور ملوش لازمة</span><span lang="en">Time lost standing in line helps nobody</span></h2>
+ <p class="mut"><span lang="ar">في المصالح الحكومية والمستشفيات العامة، الناس بتيجي بدري جداً عشان تلحق دور، والصالة بتتزحم، والموظف مضغوط. NEX1 بيوزّع الزحمة على اليوم بدل ما تتكوم الصبح.</span><span lang="en">At government offices and public hospitals people arrive very early to be sure of a turn, the hall fills up, and staff are under pressure. NEX1 spreads the crowd across the day instead of piling it up in the morning.</span></p></div>
+ <div class="pains">
+  <div class="pain"><h3><span lang="ar">طابور من الفجر</span><span lang="en">Lines from dawn</span></h3><p class="mut"><span lang="ar">مفيش طريقة تعرف بيها دورك إمتى، فالكل بيجي بدري ويستنى واقف.</span><span lang="en">Nobody can tell when their turn will come, so everyone arrives early and waits standing.</span></p></div>
+  <div class="pain"><h3><span lang="ar">صالة زحمة ومرضى تعبانين</span><span lang="en">Crowded halls, tired patients</span></h3><p class="mut"><span lang="ar">في المستشفى، الكبار والحوامل والحالات الطارئة بيستنوا في نفس الزحمة.</span><span lang="en">In hospitals, elderly, pregnant and urgent patients wait in the same crush.</span></p></div>
+  <div class="pain"><h3><span lang="ar">"ده دخل قبلي!"</span><span lang="en">"He went in before me!"</span></h3><p class="mut"><span lang="ar">لما مفيش ترتيب واضح، فيه تخطي ووسايط وخناقات.</span><span lang="en">Without a visible order, people skip, use connections, and arguments start.</span></p></div>
+ </div>
+</div></section>
+
+<section class="band" id="how" style="background:var(--card)"><div class="wrap">
+ <h2><span lang="ar">3 خطوات، من واتساب للشباك</span><span lang="en">Three steps, from WhatsApp to the counter</span></h2>
+ <div class="steps">
+  <div class="step"><div class="art"><svg width="70" height="70" viewBox="0 0 70 70"><rect x="16" y="4" width="38" height="62" rx="8" fill="#fff"/><rect x="21" y="14" width="22" height="9" rx="4" fill="#d9fdd3"/><rect x="27" y="27" width="22" height="13" rx="4" fill="#c9a961"/><rect x="21" y="44" width="18" height="8" rx="4" fill="#d9fdd3"/></svg></div><span class="num">1</span><h3><span lang="ar">ابعت "دور"</span><span lang="en">Send "ticket"</span></h3><p class="mut"><span lang="ar">على واتساب NEX1، اختار المكان والخدمة. أو احجز من الموقع.</span><span lang="en">On NEX1's WhatsApp, pick the place and service. Or book on the website.</span></p></div>
+  <div class="step"><div class="art"><svg width="120" height="70" viewBox="0 0 120 70"><g fill="#fff"><circle cx="14" cy="30" r="8"/><circle cx="38" cy="30" r="8"/><circle cx="62" cy="30" r="8"/></g><circle cx="88" cy="30" r="10" fill="#c9a961"/><g fill="#ffffff66"><rect x="6" y="42" width="16" height="20" rx="6"/><rect x="30" y="42" width="16" height="20" rx="6"/><rect x="54" y="42" width="16" height="20" rx="6"/></g><rect x="78" y="44" width="20" height="22" rx="7" fill="#c9a961"/></svg></div><span class="num">2</span><h3><span lang="ar">تابع دورك لايف</span><span lang="en">Follow your turn live</span></h3><p class="mut"><span lang="ar">تشوف قدامك كام واحد والوقت المتوقع، وفرد من عيلتك يقدر يمسك الدور عنك.</span><span lang="en">See how many are ahead and the expected wait. A family member can hold the turn for you.</span></p></div>
+  <div class="step"><div class="art"><svg width="70" height="70" viewBox="0 0 70 70"><path d="M35 8c-11 0-18 8-18 19v12l-6 9h48l-6-9V27c0-11-7-19-18-19z" fill="#c9a961"/><circle cx="35" cy="56" r="6" fill="#fff"/></svg></div><span class="num">3</span><h3><span lang="ar">انزل في الوقت الصح</span><span lang="en">Leave at the right time</span></h3><p class="mut"><span lang="ar">هنبعتلك لما يفضل 3 قدامك، وتاني لما دورك ييجي ورقم الشباك.</span><span lang="en">We message you when 3 are left, and again when it's your turn, with the counter number.</span></p></div>
+ </div>
+</div></section>
+
+<section class="band" id="feats"><div class="wrap">
+ <h2><span lang="ar">اللي بيميّز NEX1</span><span lang="en">What makes NEX1 different</span></h2>
+ <p class="mut"><span lang="ar">المميزات اللي عليها "شغالة دلوقتي" تقدر تجربها في التطبيق. الباقي جاي في المراحل الجاية.</span><span lang="en">Features marked "Working now" can be tried in the app. The rest come in the next phases.</span></p>
+ <div class="feats" id="featList"></div>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap two">
+ <div><h2><span lang="ar">ضمان الدور العادل</span><span lang="en">The fair-line guarantee</span></h2>
+ <p><span lang="ar">كل تذكرة بتتسجل في سلسلة: كل حلقة فيها بصمة (كود) محسوبة من اللي قبلها. لو حد حاول يغيّر ترتيب أو يدخّل حد قبل دوره، البصمات بتبوظ وده بيبان فوراً.</span><span lang="en">Every ticket is written into a chain: each link carries a fingerprint (code) calculated from the one before it. If anyone tries to change the order or slip someone in early, the fingerprints break and it shows at once.</span></p>
+ <p class="mut"><span lang="ar">كل مواطن بياخد كود إيصال على تذكرته، والمسؤول يشوف تقرير "صفر تخطي" كل يوم.</span><span lang="en">Each citizen gets a receipt code on their ticket, and officials see a daily "zero skips" report.</span></p>
+ <a class="btn" href="#app" data-tab="log"><span lang="ar">شوف السجل وجرّب تلاعب</span><span lang="en">See the log and try tampering</span></a></div>
+ <div><div class="chain" id="chainDemo"></div><p class="small mut"><span lang="ar">مثال لأربع تذاكر متسلسلة.</span><span lang="en">Example of four chained tickets.</span></p></div>
+</div></section>
+
+<section class="band gband" id="inst"><div class="wrap two">
+ <div>
+  <h2><span lang="ar">للمصالح الحكومية والمستشفيات</span><span lang="en">For government offices and hospitals</span></h2>
+  <p><span lang="ar">NEX1 بيشتغل في المتصفح على الكمبيوتر والشاشة اللي عندكم. مفيش ماكينة تذاكر ولا تركيب.</span><span lang="en">NEX1 runs in a browser on the PC and screen you already have. No ticket machine and no installation.</span></p>
+  <ul>
+   <li><span lang="ar">شاشة موظف: نادي التالي، تم، ما حضرش. وتذكرة على الباب للي معهوش موبايل.</span><span lang="en">Staff console: call next, served, no-show. Plus a door ticket for people without a phone.</span></li>
+   <li><span lang="ar">شاشة الصالة: الرقم الحالي ورقم الشباك بخط كبير.</span><span lang="en">Hall screen: the current number and counter in large type.</span></li>
+   <li><span lang="ar">لوحة للمسؤولين: خريطة الزحمة وتقرير العدالة (المرحلة 4).</span><span lang="en">Officials dashboard: crowd map and fairness report (phase 4).</span></li>
+  </ul>
+  <p class="mut"><span lang="ar">الخدمة مجانية للمواطن. الجهة، أو الوزارة أو جهة مانحة نيابة عنها، بتدفع اشتراك اللوحة.</span><span lang="en">Free for citizens. The institution, or a ministry or donor on its behalf, pays for the dashboard.</span></p>
+  <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="#staff"><span lang="ar">افتح شاشة الموظف</span><span lang="en">Open staff console</span></a><a class="btn ghost" href="#screen"><span lang="ar">شاشة الصالة</span><span lang="en">Hall screen</span></a></div>
+ </div>
+ <form class="form" id="pilotForm">
+  <h3><span lang="ar">اطلب تجربة مجانية</span><span lang="en">Request a free pilot</span></h3>
+  <label for="pf-name"><span lang="ar">الاسم</span><span lang="en">Name</span><input id="pf-name" required></label>
+  <label for="pf-org"><span lang="ar">الجهة</span><span lang="en">Institution</span><input id="pf-org" required></label>
+  <label for="pf-type"><span lang="ar">النوع</span><span lang="en">Type</span><select id="pf-type"><option value="gov">حكومي / Government</option><option value="hosp">مستشفى / Hospital</option></select></label>
+  <label for="pf-phone"><span lang="ar">موبايل</span><span lang="en">Mobile</span><input id="pf-phone" inputmode="tel" dir="ltr"></label>
+  <button class="btn" type="submit"><span lang="ar">سجّل الطلب</span><span lang="en">Save request</span></button>
+  <p class="small mut" id="pf-msg"><span lang="ar">نموذج تجريبي: الطلب بيتحفظ على جهازك بس ومش بيتبعت لحد.</span><span lang="en">Prototype: the request is saved on this device only and is not sent anywhere.</span></p>
+ </form>
+</div></section>
+
+<section class="band"><div class="wrap two">
+ <h2><span lang="ar">أسئلة شائعة</span><span lang="en">Questions</span></h2>
+ <div>
+  <details open><summary><span lang="ar">لازم أنزّل تطبيق؟</span><span lang="en">Do I need to download an app?</span></summary><p class="mut"><span lang="ar">لأ. واتساب كفاية، والموقع بيتحط على الشاشة الرئيسية زي التطبيق لو حبيت.</span><span lang="en">No. WhatsApp is enough, and the website can be added to your home screen like an app if you like.</span></p></details>
+  <details><summary><span lang="ar">ومعنديش موبايل ذكي؟</span><span lang="en">What if I don't have a smartphone?</span></summary><p class="mut"><span lang="ar">الموظف يطلعلك تذكرة على الباب وتدخل نفس الطابور بنفس الترتيب. والحجز بالصوت جاي في المرحلة 3.</span><span lang="en">Staff issue you a door ticket and you join the same line in the same order. Voice booking comes in phase 3.</span></p></details>
+  <details><summary><span lang="ar">حد يقدر يدخل قبل دوره؟</span><span lang="en">Can someone jump the line?</span></summary><p class="mut"><span lang="ar">الموظف بينادي "التالي" بس، بالترتيب. أي أولوية (طوارئ، كبار، حوامل) بتتسجل بسببها في السجل.</span><span lang="en">Staff can only call "next", in order. Any priority (emergency, elderly, pregnant) is logged with its reason.</span></p></details>
+  <details><summary><span lang="ar">بياناتي في أمان؟</span><span lang="en">Is my data safe?</span></summary><p class="mut"><span lang="ar">بنحتفظ بأقل حاجة محتاجينها للتذكرة. قبل أي تجربة حقيقية هنراجع قانون حماية البيانات الشخصية رقم 151 لسنة 2020.</span><span lang="en">We keep only what the ticket needs. Before any real pilot we'll review Egypt's Personal Data Protection Law 151 of 2020.</span></p></details>
+  <details><summary><span lang="ar">بكام؟</span><span lang="en">What does it cost?</span></summary><p class="mut"><span lang="ar">ببلاش للمواطن.</span><span lang="en">Free for citizens.</span></p></details>
+ </div>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+ <span><b style="color:#fff">NEX1</b> · <span lang="ar">نموذج أولي للتجربة، مصر 2026</span><span lang="en">Prototype for testing, Egypt 2026</span></span>
+ <span><a href="#app"><span lang="ar">التطبيق</span><span lang="en">App</span></a> · <a href="#staff"><span lang="ar">الموظف</span><span lang="en">Staff</span></a> · <a href="#screen"><span lang="ar">شاشة الصالة</span><span lang="en">Hall screen</span></a></span>
+</div></footer>
+</div>
+
+<!-- ============ CITIZEN APP ============ -->
+<div id="v-app" class="view appwrap" hidden>
+ <div class="phone">
+  <div class="abar"><a class="logo" href="#"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a>
+   <div class="sp"><button data-lang><span lang="ar">EN</span><span lang="en">ع</span></button><a href="#"><span lang="ar">الموقع</span><span lang="en">Website</span></a></div></div>
+  <div class="modebar" id="modebar"></div>
+  <div class="apage" id="apage"></div>
+  <nav class="tabs" id="tabs">
+   <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span lang="ar">الرئيسية</span><span lang="en">Home</span></button>
+   <button data-tab="ticket"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4z"/></svg><span lang="ar">دوري</span><span lang="en">My turn</span></button>
+   <button data-tab="wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></button>
+   <button data-tab="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 7h6M9 12h6M9 17h4M5 3h14v18H5z"/></svg><span lang="ar">السجل</span><span lang="en">Log</span></button>
+  </nav>
+ </div>
+</div>
+
+<!-- ============ STAFF ============ -->
+<div id="v-staff" class="view stf" hidden>
+ <div class="abar"><a class="logo" href="#"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a><b><span lang="ar">شاشة الموظف</span><span lang="en">Staff console</span></b>
+  <div class="sp"><button data-lang><span lang="ar">EN</span><span lang="en">ع</span></button><a href="#screen"><span lang="ar">شاشة الصالة</span><span lang="en">Hall screen</span></a><a href="#"><span lang="ar">الموقع</span><span lang="en">Website</span></a></div></div>
+ <div class="modebar" id="modebar2"></div>
+ <div class="stgrid">
+  <div style="display:grid;gap:14px;align-content:start">
+   <div class="ctl card">
+    <label for="st-place"><span lang="ar">المكان</span><span lang="en">Place</span><select id="st-place"></select></label>
+    <label for="st-ctr"><span lang="ar">الشباك</span><span lang="en">Counter</span><select id="st-ctr"></select></label>
+   </div>
+   <div class="callbox" id="callbox"></div>
+   <div class="kpi" id="stkpi"></div>
+   <div class="card"><h3><span lang="ar">تذكرة على الباب</span><span lang="en">Door ticket</span></h3><p class="small mut"><span lang="ar">للي معهوش موبايل. بيدخل نفس الطابور بالترتيب.</span><span lang="en">For people without a phone. Joins the same line in order.</span></p><div class="chips" id="doorSvcs"></div><p id="doorMsg" class="small" style="margin-top:8px"></p></div>
+  </div>
+  <div class="card"><h3><span lang="ar">الطابور</span><span lang="en">Queue</span> <span class="mut small" id="qcount"></span></h3><div class="ql" id="stq"></div></div>
+ </div>
+</div>
+
+<!-- ============ HALL SCREEN ============ -->
+<div id="v-screen" class="view tv" hidden>
+ <header><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a class="logo" href="#"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a><select id="tv-place" style="width:auto;max-width:70vw"></select></div>
+  <div style="display:flex;gap:8px"><button class="btn sm gold" id="tvSound"><span lang="ar">شغّل الصوت</span><span lang="en">Turn on sound</span></button><button class="btn sm ghost" data-lang><span lang="ar">EN</span><span lang="en">ع</span></button><a class="btn sm ghost" href="#staff"><span lang="ar">الموظف</span><span lang="en">Staff</span></a></div></header>
+ <div class="tvg"><div class="now" id="tvNow"></div><div class="rec" id="tvRec"></div></div>
+ <footer id="tvFoot"></footer>
+</div>
+
+<!-- sheets -->
+<div class="sheet" id="sheet" hidden><div class="in" id="sheetIn"></div></div>
+
+<script>
+{
+/* ---------- basics ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let lang=ls.get('nx_lang','ar');
+const L=(a,e)=>lang==='ar'?a:e;
+const N=x=>String(x);
+const rid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+
+const P=[
+ {id:'g1',k:'gov',n:['سجل مدني – مدينة نصر','Civil registry – Nasr City'],c:4,s:[['A','بطاقة رقم قومي','National ID card',7],['B','شهادة ميلاد','Birth certificate',4],['C','قسيمة زواج','Marriage certificate',6]]},
+ {id:'g2',k:'gov',n:['شهر عقاري – الدقي','Notary office – Dokki'],c:3,s:[['A','توكيل','Power of attorney',9],['B','توثيق عقد','Contract certification',12]]},
+ {id:'g3',k:'gov',n:['مكتب تموين – شبرا','Ration card office – Shubra'],c:2,s:[['A','إضافة مواليد','Add newborns',6],['B','نقل بطاقة','Transfer card',8]]},
+ {id:'h1',k:'hosp',n:['مستشفى عام – المعادي','General hospital – Maadi'],c:3,s:[['A','عيادة باطنة','Internal medicine clinic',8],['B','عيادة عظام','Orthopedic clinic',10],['C','صرف علاج','Pharmacy pickup',3]]},
+ {id:'h2',k:'hosp',n:['مستشفى تعليمي – العباسية','Teaching hospital – Abbasia'],c:4,s:[['A','عيادة أطفال','Pediatrics clinic',9],['B','أشعة','Radiology',12],['C','معمل تحاليل','Lab tests',4]]}
+];
+const PL=id=>P.find(p=>p.id===id);
+const pName=p=>L(p.n[0],p.n[1]);
+const sv=(p,l)=>p.s.find(s=>s[0]===l)||p.s[0];
+const sName=s=>L(s[1],s[2]);
+
+/* ---------- store: live (shared db) or demo (this device, simulated crowd) ---------- */
+const S={db:null,live:[],mode:'demo',want:ls.get('nx_mode','live'),liveErr:''};
+let demo=ls.get('nx_demo',null);
+function dayOf(ms){const d=new Date(ms);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function now(){return S.mode==='live'?Date.now():demo.clock}
+function seedDemo(){
+ const d=new Date();d.setHours(10,5,0,0);const clock=d.getTime();
+ const tk=[];
+ for(const p of P){
+  const def=p.s.reduce((a,s)=>a+s[3],0)/p.s.length;
+  let t=clock-100*60000,ct=clock-95*60000;
+  const nServed=8+Math.floor(Math.random()*6),nWait=Math.round(p.c*(2+Math.random()*3));
+  for(let i=0;i<nServed+p.c+nWait;i++){
+   const s=p.s[Math.floor(Math.random()*p.s.length)];
+   t+=Math.round((100*60000)/(nServed+p.c+nWait)*(0.5+Math.random()));
+   const x={id:rid(),pid:p.id,day:dayOf(clock),svc:s[0],t:Math.min(t,clock-1000),st:'w',ch:Math.random()<.7?'wa':(Math.random()<.5?'app':'door')};
+   if(i<nServed){ct+=Math.round(def*60000/p.c*(0.6+Math.random()*.8));x.st='s';x.ctr=1+i%p.c;x.ct=Math.min(ct,clock-60000);x.et=x.ct+Math.round(s[3]*60000*(0.6+Math.random()*.8))}
+   else if(i<nServed+p.c){x.st='c';x.ctr=1+(i-nServed);ct=Math.min(Math.max(ct,clock-Math.round(Math.random()*s[3]*60000*.5)),clock-1000)+1;x.ct=ct;x.due=x.ct+Math.round(s[3]*60000*(0.6+Math.random()*.8))}
+   tk.push(x);
+  }
+ }
+ return {clock,speed:10,crowd:true,tickets:tk};
+}
+if(!demo||!demo.tickets)demo=seedDemo();
+let saveT=0;function saveDemo(){if(Date.now()-saveT>2000){saveT=Date.now();ls.set('nx_demo',demo)}}
+const T=()=>S.mode==='live'?S.live:demo.tickets;
+
+async function addT(x){
+ if(S.mode==='live'){S.live.push(x);render();try{await S.db.doc('tk/'+x.id).set(x)}catch(e){S.live=S.live.filter(t=>t.id!==x.id);toast(L('ماقدرناش نحفظ التذكرة. جرّب تاني.','Could not save the ticket. Try again.'));render()}}
+ else{demo.tickets.push(x);saveDemo();render()}
+}
+async function updT(id,patch){
+ const t=T().find(t=>t.id===id);if(!t)return;Object.assign(t,patch);render();
+ if(S.mode==='live'){try{await S.db.doc('tk/'+id).update(patch)}catch(e){toast(L('ماقدرناش نحفظ التعديل.','Could not save the change.'))}}else saveDemo();
+}
+
+/* ---------- queue maths ---------- */
+function Q(pid){
+ const p=PL(pid),day=dayOf(now());
+ const all=T().filter(t=>t.pid===pid&&t.day===day).sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
+ const cnt={};all.forEach(t=>{cnt[t.svc]=(cnt[t.svc]||0)+1;t._n=cnt[t.svc]});
+ const wait=all.filter(t=>t.st==='w'),called=all.filter(t=>t.st==='c'),served=all.filter(t=>t.st==='s'&&t.et&&t.ct);
+ const def=p.s.reduce((a,s)=>a+s[3],0)/p.s.length;
+ const meas=served.length?served.reduce((a,t)=>a+(t.et-t.ct),0)/served.length/60000:def;
+ const avg=(served.length*meas+5*def)/(served.length+5);
+ return {p,all,wait,called,served,avg,eta:n=>Math.max(1,Math.round(n*avg/p.c))};
+}
+const lab=t=>t.svc+'-'+String(t._n||0).padStart(3,'0');
+function fnv(s,seed){let h=seed>>>0;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16).padStart(8,'0')}
+const H=s=>fnv(s,2166136261)+fnv(s,0x9747b28c).slice(0,4);
+function chain(all){let prev='000000000000';return all.map((t,i)=>{const body=[i+1,t.id,t.svc,t.t,prev].join('|');const h=H(body);const r={seq:i+1,t,prev,h};prev=h;return r})}
+function verify(rows){let prev='000000000000';for(const r of rows){const h=H([r.seq,r.t.id,r.t.svc,r.t.t,prev].join('|'));if(r.prev!==prev||h!==r.h)return r.seq;prev=r.h}return 0}
+function skips(all){let n=0;for(const c of all.filter(t=>t.ct)){if(all.some(o=>o.t<c.t&&o.st!=='x'&&(!o.ct||o.ct>c.ct)&&!(o.xt&&o.xt<c.ct)))n++}return n}
+const hm=ms=>{const d=new Date(ms);return N(String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'))};
+
+/* ---------- demo simulation ---------- */
+let last=Date.now();
+function sim(){
+ const r=Date.now(),dtR=r-last;last=r;if(S.mode!=='demo')return;
+ const dt=dtR*demo.speed,steps=Math.max(1,Math.ceil(dt/1000));
+ for(let k=0;k<steps;k++){
+  demo.clock+=dt/steps;
+  for(const p of P){
+   const def=p.s.reduce((a,s)=>a+s[3],0)/p.s.length;
+   if(demo.crowd&&Math.random()<(p.c/def*.92)*(dt/steps)/60000){const s=p.s[Math.floor(Math.random()*p.s.length)];demo.tickets.push({id:rid(),pid:p.id,day:dayOf(demo.clock),svc:s[0],t:demo.clock,st:'w',ch:Math.random()<.7?'wa':'app'})}
+   if(!demo.crowd)continue;
+   for(let c=1;c<=p.c;c++){
+    if(view==='staff'&&p.id===stP&&c===stC)continue;
+    const cur=demo.tickets.find(t=>t.pid===p.id&&t.st==='c'&&t.ctr===c);
+    if(cur&&cur.due<=demo.clock){cur.st='s';cur.et=demo.clock}
+    if(!cur||cur.st==='s'){const q=Q(p.id);const nx=q.wait[0];if(nx){nx.st='c';nx.ctr=c;nx.ct=demo.clock;nx.due=demo.clock+Math.round(sv(p,nx.svc)[3]*60000*(0.5+Math.random()))}}
+   }
+  }
+ }
+ const day=dayOf(demo.clock);if(demo.tickets.length>2500)demo.tickets=demo.tickets.filter(t=>t.day===day&&(t.st==='w'||t.st==='c'||t.t>demo.clock-4*3600000));
+ saveDemo();
+}
+
+/* ---------- my tickets, alerts ---------- */
+let my=ls.get('nx_my',[]),trk=ls.get('nx_trk',[]),alerted=ls.get('nx_al',{});
+const myActive=()=>T().filter(t=>my.includes(t.id)&&t.day===dayOf(now())&&(t.st==='w'||t.st==='c')).sort((a,b)=>b.t-a.t)[0];
+const myLast=()=>T().filter(t=>my.includes(t.id)).sort((a,b)=>b.t-a.t)[0];
+function status(t){const q=Q(t.pid);const ahead=q.wait.findIndex(x=>x.id===t.id);return {q,ahead,label:lab(q.all.find(x=>x.id===t.id)||t)}}
+function checkAlerts(){
+ for(const id of my.concat(trk)){
+  const t=T().find(x=>x.id===id);if(!t)continue;const a=alerted[id]||{};const s=status(t);
+  if(t.st==='w'&&s.ahead>=0&&s.ahead<=3&&!a.near){a.near=1;notify(L(`فاضل ${N(s.ahead)} قدامك في ${pName(s.q.p)} (${s.label}). اتحرك دلوقتي.`,`${s.ahead} left ahead of you at ${pName(s.q.p)} (${s.label}). Time to head out.`),`فاضل ${N(s.ahead)} قدامك (${s.label}). اتحرك دلوقتي.`,`${s.ahead} left ahead of you (${s.label}). Time to head out.`)}
+  if(t.st==='c'&&!a.turn){a.turn=1;notify(L(`دورك جه! ${s.label} اتفضل على شباك ${N(t.ctr)}`,`It's your turn! ${s.label}, please go to counter ${t.ctr}`),`دورك جه! ${s.label}\nاتفضل على شباك ${N(t.ctr)}.`,`It's your turn! ${s.label}\nPlease go to counter ${t.ctr}.`)}
+  alerted[id]=a;
+ }
+ ls.set('nx_al',alerted);
+}
+function notify(msg,waAr,waEn){toast(msg);bot(waAr,waEn);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}beep()}
+let toastT;function toast(m){const el=$('#toast');el.textContent=m;el.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>el.hidden=true,4500)}
+let ac=null;function beep(){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.6);o.start();o.stop(ac.currentTime+.6)}catch(e){}}
+document.addEventListener('click',()=>{if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}},{once:true});
+
+async function take(pid,svc,ch){
+ if(myActive()){toast(L('عندك دور شغال بالفعل.','You already have an active ticket.'));return null}
+ const x={id:rid(),pid,day:dayOf(now()),svc,t:now(),st:'w',ch};
+ if(S.mode==='live'&&S.uid)x.uid=S.uid;
+ my.push(x.id);ls.set('nx_my',my);await addT(x);return x;
+}
+
+/* ---------- WhatsApp simulation ---------- */
+let chat=ls.get('nx_chat',[]),cs=ls.get('nx_cs',{s:'idle'});
+function bot(ar,en){chat.push({w:'b',ar,en,t:now()});saveChat()}
+function me(txt){chat.push({w:'m',x:txt,t:now()});saveChat()}
+function saveChat(){if(chat.length>120)chat=chat.slice(-120);ls.set('nx_chat',chat);ls.set('nx_cs',cs);if(tab==='wa'&&view==='app')renderChat()}
+const digits=s=>s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+function greet(){bot('أهلاً بيك في NEX1.\nابعت "دور" عشان تحجز، أو "فين" عشان تعرف دورك، أو "إلغاء".','Welcome to NEX1.\nSend "ticket" to book, "status" to check your turn, or "cancel".')}
+async function waIn(raw){
+ const txt=digits(raw.trim());if(!txt)return;me(raw.trim());
+ const lo=txt.toLowerCase(),n=parseInt(txt,10);
+ if(/الغاء|إلغاء|cancel/.test(lo)){cs={s:'idle'};const a=myActive();if(a){await updT(a.id,{st:'x',xt:now()});bot('تم إلغاء دورك. ابعت "دور" لو عايز تحجز تاني.','Your ticket is cancelled. Send "ticket" to book again.')}else bot('مفيش دور شغال عشان نلغيه.','You have no active ticket to cancel.');return}
+ if(/فين|حالة|status|where/.test(lo)){const a=myActive();if(!a){bot('معندكش دور دلوقتي. ابعت "دور".','You have no ticket right now. Send "ticket".');return}const s=status(a);if(a.st==='c')bot(`دورك جه! ${s.label}\nشباك ${N(a.ctr)}.`,`It's your turn! ${s.label}\nCounter ${a.ctr}.`);else bot(`${s.label} في ${s.q.p.n[0]}\nقدامك ${N(s.ahead)}، حوالي ${N(s.q.eta(s.ahead+1))} دقيقة.`,`${s.label} at ${s.q.p.n[1]}\n${s.ahead} ahead, about ${s.q.eta(s.ahead+1)} min.`);return}
+ if(/دور|حجز|احجز|ticket|book/.test(lo)&&!(cs.s!=='idle'&&n)){
+  if(myActive()){bot('عندك دور شغال بالفعل. ابعت "فين" تعرف مكانك.','You already have an active ticket. Send "status" to see your place.');return}
+  cs={s:'place'};bot('اختار المكان (ابعت الرقم):\n'+P.map((p,i)=>`${N(i+1)}. ${p.n[0]}`).join('\n'),'Pick the place (send the number):\n'+P.map((p,i)=>`${i+1}. ${p.n[1]}`).join('\n'));return}
+ if(cs.s==='place'&&n>=1&&n<=P.length){const p=P[n-1];cs={s:'svc',pid:p.id};bot(`${p.n[0]}\nاختار الخدمة:\n`+p.s.map((s,i)=>`${N(i+1)}. ${s[1]}`).join('\n'),`${p.n[1]}\nPick the service:\n`+p.s.map((s,i)=>`${i+1}. ${s[2]}`).join('\n'));return}
+ if(cs.s==='svc'&&n>=1){const p=PL(cs.pid);if(n<=p.s.length){cs={s:'idle'};const x=await take(p.id,p.s[n-1][0],'wa');if(x){const s=status(x);const rc=chain(s.q.all).find(r=>r.t.id===x.id);bot(`تم حجز دورك ${s.label}\n${p.n[0]} – ${p.s[n-1][1]}\nقدامك ${N(s.ahead)}، حوالي ${N(s.q.eta(s.ahead+1))} دقيقة.\nهنبعتلك لما يفضل ٣.\nكود الإيصال: ${rc?rc.h:''}`,`Your ticket is ${s.label}\n${p.n[1]} – ${p.s[n-1][2]}\n${s.ahead} ahead, about ${s.q.eta(s.ahead+1)} min.\nWe'll message you when 3 are left.\nReceipt code: ${rc?rc.h:''}`)}return}}
+ bot('مش فاهم. ابعت "دور" أو "فين" أو "إلغاء".','Sorry, I didn\'t get that. Send "ticket", "status" or "cancel".');
+}
+function waQuick(){if(cs.s==='place')return P.map((p,i)=>[String(i+1),String(i+1)]);if(cs.s==='svc'){const p=PL(cs.pid);return p.s.map((s,i)=>[String(i+1),(i+1)+'. '+sName(s)])}return [[L('دور','ticket'),L('احجز دور','Book')],[L('فين','status'),L('دوري فين؟','Where am I?')],[L('إلغاء','cancel'),L('إلغاء','Cancel')]]}
+
+/* ---------- live mode boot ---------- */
+let unsub=null;
+async function boot(){
+ if(!window.claude||!window.claude.use){setMode();return}
+ try{
+  const db=await window.claude.use('db');const user=await window.claude.use('user');
+  if(user){try{S.uid=await user.id()}catch(e){}}
+  if(!db){S.liveErr='nodb';setMode();return}
+  let cw=null;try{cw=user?await user.can('data.write'):null}catch(e){}
+  S.canWrite=cw!==false;S.db=db;setMode();
+ }catch(e){S.liveErr='err';setMode()}
+}
+function setMode(){
+ const m=(S.db&&S.canWrite&&S.want==='live')?'live':'demo';
+ if(m===S.mode&&(m==='demo'||unsub)){render();return}
+ S.mode=m;
+ if(m==='live'&&!unsub){
+  const tm=setTimeout(()=>{S.liveErr='slow';render()},10000);
+  const cb=snap=>{clearTimeout(tm);S.liveErr='';S.live=snap.docs.map(d=>Object.assign({},d.data(),{id:d.id}));render()};
+  const er=()=>{clearTimeout(tm);S.liveErr='read';render()};
+  try{unsub=S.db.collection('tk').where('day','==',dayOf(Date.now())).onSnapshot(cb,er)}catch(e){try{unsub=S.db.collection('tk').onSnapshot(cb,er)}catch(e2){er()}}
+ }
+ render();
+}
+
+/* ---------- rendering ---------- */
+let view='site',tab=ls.get('nx_tab','home'),filt='all';
+function modebar(){
+ const live=S.mode==='live';
+ let h=`<span class="dot ${live?'live':''}"></span><b>${live?L('مباشر','Live'):L('وضع تجريبي','Demo mode')}</b> `;
+ h+=live?`<span class="mut">${S.liveErr==='slow'?L('بيحمّل…','Loading…'):S.liveErr==='read'?L('مش قادر يقرا البيانات','Cannot read shared data'):L('متزامن بين كل الأجهزة','Synced across devices')}</span>`:`<span class="mut">${L('ساعة المحاكاة','Sim clock')} ${hm(demo.clock)}</span>`+[1,10,60].map(s=>`<button data-speed="${s}" class="${demo.speed===s?'on':''}">×${N(s)}</button>`).join('');
+ if(S.db&&S.canWrite)h+=`<button data-mode="${live?'demo':'live'}" style="margin-inline-start:auto">${live?L('جرّب بزحمة وهمية','Try with simulated crowd'):L('ارجع للمباشر','Back to live')}</button>`;
+ else h+=`<span class="mut small" style="margin-inline-start:auto">${S.db?L('التجربة شغالة على جهازك. المزامنة بين الأجهزة للمختبرين المدعوين.','Runs on your device. Cross-device sync is for invited testers.'):L('التجربة شغالة على جهازك.','Runs on your device.')}</span>`;
+ if(!live)h+=`<button data-reset>${L('إعادة','Reset')}</button>`;
+ return h;
+}
+function render(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+ if(view==='app'){$('#modebar').innerHTML=modebar();renderApp()}
+ if(view==='staff'){$('#modebar2').innerHTML=modebar();renderStaff()}
+ if(view==='screen')renderScreen();
+ if(view==='site')renderSite();
+}
+function renderSite(){
+ const F=[['now','تذاكر من واتساب','WhatsApp tickets','ابعت رسالة وخد دورك. من غير تطبيق.','Send a message and get your turn. No app.'],
+ ['now','على كمبيوتر المكتب','Runs on the office PC','شاشة الموظف وشاشة الصالة في المتصفح.','Staff console and hall screen in a browser.'],
+ ['now','فرد من العيلة يمسك دورك','Family holds your turn','ابعت الكود لحد يتابع الدور مكانك.','Send a code so someone follows your turn for you.'],
+ ['now','ضمان الدور العادل','Fair-line guarantee','سجل متسلسل يكشف أي تخطي.','A chained log that exposes any skipping.'],
+ ['2','أولوية في المستشفى','Hospital triage','طوارئ وكبار سن وحوامل الأول، والسبب متسجل.','Emergency, elderly and pregnant first, with the reason logged.'],
+ ['3','"ورقك جاهز؟" بالذكاء الاصطناعي','AI "paper ready" check','صوّر ورقك وتعرف لو ناقصك حاجة قبل ما تنزل.','Photograph your papers and learn what is missing before you go.'],
+ ['3','احجز بصوتك بالمصري','Voice tickets in Egyptian Arabic','ابعت ڤويس نوت والنظام يفهمه.','Send a voice note and the system understands it.'],
+ ['3','تنبيه "انزل دلوقتي"','Leave-home alert','حسب زحمة الطريق في القاهرة.','Based on Cairo traffic.'],
+ ['4','خريطة الزحمة للمسؤولين','Crowd heat map for officials','الزحمة في كل فرع، ساعة بساعة.','Crowding at every branch, hour by hour.']];
+ $('#featList').innerHTML=F.map(f=>`<div class="feat"><span class="tag ${f[0]==='now'?'now':''}">${f[0]==='now'?L('شغالة دلوقتي','Working now'):L('المرحلة '+N(f[0]),'Phase '+f[0])}</span><h3>${L(f[1],f[2])}</h3><p>${L(f[3],f[4])}</p></div>`).join('');
+ let prev='000000000000';$('#chainDemo').innerHTML=['A-041','A-042','B-017','A-043'].map((x,i)=>{const h=H(i+x+prev);const s=`<div class="blk"><b>${x}</b><code>prev ${prev.slice(0,6)}</code><br><code>#${h.slice(0,6)}</code></div>`;prev=h;return (i?'<span class="lnk"></span>':'')+s}).join('');
+}
+function placeCard(p){
+ const q=Q(p.id);const w=q.wait.length,load=Math.min(100,Math.round(w/(p.c*8)*100));
+ return `<button class="place" data-place="${p.id}"><div class="r"><b>${esc(pName(p))}</b><span class="tag">${p.k==='gov'?L('حكومي','Gov'):L('مستشفى','Hospital')}</span></div>
+ <div class="nums"><span><b>${N(w)}</b> ${L('مستني','waiting')}</span><span>~<b>${N(q.eta(w+1))}</b> ${L('دقيقة','min')}</span><span>${N(p.c)} ${L('شبابيك','counters')}</span></div>
+ <div class="meter"><i class="${load>70?'hi':''}" style="width:${Math.max(4,load)}%"></i></div></button>`;
+}
+function ticketCard(t,mine){
+ const s=status(t),p=s.q.p,tot=Math.max(1,(t._tot||(s.ahead+1)));
+ if(!t._tot&&s.ahead>=0)t._tot=s.ahead+1;
+ const turn=t.st==='c',done=t.st==='s',x=t.st==='x';
+ const pct=turn||done?100:Math.round((1-(s.ahead)/(t._tot||1))*100);
+ const now1=s.q.called.slice().sort((a,b)=>b.ct-a.ct)[0];
+ const rc=chain(s.q.all).find(r=>r.t.id===t.id);
+ let st=turn?L(`دورك! اتفضل على شباك ${N(t.ctr)}`,`Your turn! Go to counter ${t.ctr}`):done?L('تمت الخدمة. شكراً','Served. Thank you'):x?L('اتلغى','Cancelled'):L(`قدامك ${N(s.ahead)}`,`${s.ahead} ahead of you`);
+ return `<div class="tk ${turn?'turn':''}"><div class="r" style="display:flex;justify-content:space-between;gap:8px"><span>${esc(pName(p))}</span><span>${esc(sName(sv(p,t.svc)))}</span></div>
+ <div class="big">${s.label}</div><div class="st">${st}</div>
+ ${t.st==='w'?`<div class="row"><div><b>${N(s.ahead)}</b><span>${L('قدامك','ahead')}</span></div><div><b>~${N(s.q.eta(s.ahead+1))}</b><span>${L('دقيقة','min')}</span></div><div><b style="direction:ltr">${now1?lab(now1):'–'}</b><span>${L('بيتخدم دلوقتي','now serving')}</span></div></div><div class="bar"><i style="width:${Math.max(3,pct)}%"></i></div>`:''}
+ <div class="rc">${L('كود الإيصال','Receipt')} #${rc?rc.h:''} · ${L('اتحجز','taken')} ${hm(t.t)} · ${t.ch==='wa'?'WhatsApp':t.ch==='door'?L('الباب','door'):L('الموقع','web')}</div></div>
+ ${t.held?`<div class="held">${L('ماسك الدور: ','Holding this turn: ')}<b>${esc(t.held)}</b></div>`:''}
+ ${mine&&t.st==='w'?`<div class="acts2"><button class="btn line" data-hold="${t.id}">${t.held?L('غيّر اللي ماسك','Change holder'):L('حد من العيلة يمسك دوري','Family member holds my turn')}</button><button class="btn line" data-cancel="${t.id}">${L('إلغاء الدور','Cancel ticket')}</button></div>`:''}`;
+}
+function renderApp(){
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
+ const pg=$('#apage');
+ if(tab==='wa'){if(!pg.querySelector('.chat')){pg.innerHTML=`<div class="chat"><div class="top"><i>N1</i><div><b>NEX1</b><br><small>${L('واتساب','WhatsApp')} <span class="sim" style="color:#fff">${L('محاكاة','simulated')}</span></small></div></div><div class="msgs" id="msgs"></div><div class="qr" id="qr"></div><form id="waf"><input id="wa-in" autocomplete="off" placeholder="${L('اكتب رسالة','Type a message')}"><button aria-label="send">➤</button></form></div>`}renderChat();return}
+ if(tab==='home'){
+  const a=myActive();
+  let h=`<div><h2 style="font-size:26px;margin:0">${L('احجز دورك','Take your turn')}</h2><p class="mut small" style="margin:0">${L('الأماكن أمثلة للتجربة.','Places are examples for testing.')}</p></div>`;
+  if(a){const s=status(a);h+=`<button class="place" data-tab="ticket" style="background:var(--em);color:#fff;border:0"><div class="r"><b>${L('دورك','Your ticket')} <span style="direction:ltr;display:inline-block">${s.label}</span></b><span>${a.st==='c'?L('دورك جه!','Your turn!'):L(`قدامك ${N(s.ahead)}`,`${s.ahead} ahead`)}</span></div><span class="small" style="color:#cfe3da">${esc(pName(s.q.p))}</span></button>`}
+  h+=`<div class="acts2"><button class="btn" data-tab="wa">${L('احجز من واتساب','Book on WhatsApp')}</button><button class="btn line" data-track>${L('تابع دور حد بكود','Follow a turn by code')}</button></div>`;
+  h+=`<div class="chips">${[['all','الكل','All'],['gov','جهات حكومية','Government'],['hosp','مستشفيات','Hospitals']].map(f=>`<button class="chip ${filt===f[0]?'on':''}" data-filt="${f[0]}">${L(f[1],f[2])}</button>`).join('')}</div>`;
+  h+=P.filter(p=>filt==='all'||p.k===filt).map(placeCard).join('');
+  const tr=trk.map(id=>T().find(t=>t.id===id)).filter(t=>t&&(t.st==='w'||t.st==='c'));
+  if(tr.length)h+=`<h3>${L('أدوار بتتابعها','Turns you follow')}</h3>`+tr.map(t=>ticketCard(t,false)).join('');
+  pg.innerHTML=h;return}
+ if(tab==='ticket'){const a=myActive()||myLast();pg.innerHTML=a?ticketCard(a,true)+(a.st==='s'||a.st==='x'?`<button class="btn" data-tab="home">${L('احجز دور جديد','Take a new ticket')}</button>`:`<p class="small mut">${L('هنبعتلك على واتساب لما يفضل 3 قدامك، ولما دورك ييجي. تنبيه "انزل دلوقتي" حسب زحمة الطريق جاي في المرحلة 3.','We message you on WhatsApp at 3 left and when your turn comes. A leave-home alert based on traffic comes in phase 3.')}</p>`):`<div class="empty"><p>${L('معندكش دور دلوقتي.','You have no ticket yet.')}</p><button class="btn" data-tab="home">${L('احجز دور','Take a ticket')}</button></div>`;return}
+ if(tab==='log'){
+  const a=myActive()||myLast();const pid=logPid||(a?a.pid:P[0].id);const q=Q(pid);
+  let rows=chain(q.all);if(tamper&&rows.length>3){const i=Math.floor(rows.length/2);rows=rows.map(r=>Object.assign({},r,{t:Object.assign({},r.t)}));const tmp=rows[i].t.t;rows[i].t.t=rows[i-1].t.t-60000;rows[i-1].t.t=tmp}
+  const bad=verify(rows),sk=skips(q.all);
+  pg.innerHTML=`<div><h2 style="font-size:24px;margin:0">${L('سجل الدور العادل','Fair-line log')}</h2><p class="small mut" style="margin:0">${L('كل تذكرة مربوطة باللي قبلها ببصمة.','Each ticket is linked to the one before by a fingerprint.')}</p></div>
+  <label for="lg-place" class="small"><b>${L('المكان','Place')}</b><select id="lg-place">${P.map(p=>`<option value="${p.id}" ${p.id===pid?'selected':''}>${esc(pName(p))}</option>`).join('')}</select></label>
+  <div class="card" style="display:grid;gap:6px"><div>${bad?`<span class="bad">${L(`في تلاعب عند الحلقة رقم ${N(bad)}`,`Tampering detected at link ${bad}`)}</span>`:`<span class="ok">${L(`السلسلة سليمة: ${N(rows.length)} تذكرة`,`Chain intact: ${rows.length} tickets`)}</span>`}</div><div>${sk?`<span class="bad">${L(`${N(sk)} حالة تخطي`,`${sk} skips`)}</span>`:`<span class="ok">${L('صفر تخطي: كله اتنادى بالترتيب','Zero skips: everyone was called in order')}</span>`}</div>
+  <button class="btn ${tamper?'':'line'} sm" data-tamper>${tamper?L('رجّع السجل الأصلي','Restore the real log'):L('جرّب تلاعب: قدّم تذكرة','Try tampering: move a ticket ahead')}</button></div>
+  <div class="scroll"><table class="log"><thead><tr><th>#</th><th>${L('التذكرة','Ticket')}</th><th>${L('الحالة','Status')}</th><th>${L('الوقت','Time')}</th><th>${L('البصمة','Fingerprint')}</th></tr></thead><tbody>${rows.slice().reverse().slice(0,80).map(r=>`<tr class="${bad&&r.seq>=bad?'bad':''}"><td>${N(r.seq)}</td><td style="direction:ltr;text-align:start"><b>${lab(r.t)}</b>${my.includes(r.t.id)?' ★':''}</td><td>${({w:L('مستني','waiting'),c:L('عند الشباك','at counter'),s:L('اتخدم','served'),x:L('اتلغى','cancelled')})[r.t.st]||''}</td><td>${hm(r.t.t)}</td><td class="h">${r.h}</td></tr>`).join('')}</tbody></table></div>`;
+ }
+}
+let logPid=null,tamper=false;
+function renderChat(){
+ const m=$('#msgs');if(!m)return;if(!chat.length)greet();
+ m.innerHTML=chat.map(c=>`<div class="b ${c.w==='m'?'me':''}">${esc(c.w==='m'?c.x:L(c.ar,c.en))}<small>${hm(c.t)}</small></div>`).join('');
+ m.scrollTop=m.scrollHeight;
+ $('#qr').innerHTML=waQuick().map(q=>`<button data-wa="${esc(q[0])}">${esc(q[1])}</button>`).join('');
+}
+/* staff */
+let stP=ls.get('nx_stp','g1'),stC=ls.get('nx_stc',1);
+function fillSel(){
+ const o=P.map(p=>`<option value="${p.id}">${esc(pName(p))}</option>`).join('');
+ $('#st-place').innerHTML=o;$('#st-place').value=stP;$('#tv-place').innerHTML=o;$('#tv-place').value=tvP;
+ const p=PL(stP);$('#st-ctr').innerHTML=Array.from({length:p.c},(_,i)=>`<option value="${i+1}">${L('شباك','Counter')} ${N(i+1)}</option>`).join('');if(stC>p.c)stC=1;$('#st-ctr').value=stC;
+}
+function renderStaff(){
+ const q=Q(stP),p=q.p;const cur=q.called.find(t=>t.ctr===stC);
+ $('#callbox').innerHTML=`<div class="small" style="color:#cfe3da">${L('شباك','Counter')} ${N(stC)} · ${esc(pName(p))}</div><div class="big">${cur?lab(cur):'—'}</div><div>${cur?esc(sName(sv(p,cur.svc)))+(cur.held?' · '+L('ماسك الدور: ','held by ')+esc(cur.held):''):L('الشباك فاضي','Counter is free')}</div>
+ <div class="btns">${cur?`<button class="btn gold" data-st="s">${L('تم','Served')}</button><button class="btn ghost" data-st="n">${L('ما حضرش','No-show')}</button><button class="btn ghost" data-st="r">${L('نادي تاني','Call again')}</button>`:''}<button class="btn ${cur?'ghost':'gold'}" data-st="next" ${q.wait.length?'':'disabled'}>${L('نادي التالي','Call next')}${q.wait[0]?' · '+lab(q.wait[0]):''}</button></div>`;
+ $('#stkpi').innerHTML=`<div><b>${N(q.wait.length)}</b><span class="small mut">${L('مستني','waiting')}</span></div><div><b>${N(q.all.filter(t=>t.st==='s').length)}</b><span class="small mut">${L('اتخدم النهارده','served today')}</span></div><div><b>${N(q.avg.toFixed(1))}</b><span class="small mut">${L('دقيقة/شخص','min per person')}</span></div>`;
+ $('#qcount').textContent='· '+N(q.wait.length);
+ $('#stq').innerHTML=q.wait.length?q.wait.map((t,i)=>`<div class="qi"><span>${N(i+1)}.</span><b>${lab(t)}</b><span class="small mut" style="flex:1">${esc(sName(sv(p,t.svc)))}${t.held?' · '+esc(t.held):''}</span><span class="small">${t.ch==='wa'?'WhatsApp':t.ch==='door'?L('باب','door'):L('موقع','web')} · ${hm(t.t)}</span></div>`).join(''):`<div class="empty">${L('مفيش حد مستني.','Nobody is waiting.')}</div>`;
+ if(!$('#doorSvcs').children.length||$('#doorSvcs').dataset.p!==stP+lang){$('#doorSvcs').dataset.p=stP+lang;$('#doorSvcs').innerHTML=p.s.map(s=>`<button class="chip" data-door="${s[0]}">${esc(sName(s))}</button>`).join('')}
+}
+/* screen */
+let tvP=ls.get('nx_tvp','h1'),tvLast='';
+function renderScreen(){
+ const q=Q(tvP);const rec=q.all.filter(t=>t.ct&&(t.st==='c'||t.st==='s')).sort((a,b)=>b.ct-a.ct);const top=q.called.slice().sort((a,b)=>b.ct-a.ct)[0];
+ const key=top?top.id+top.ct:'';
+ $('#tvNow').innerHTML=top?`<div><div class="ct">${L('رقم','Number')}</div><div class="big">${lab(top)}</div><div class="ct">${L('شباك','Counter')} ${N(top.ctr)}</div></div>`:`<div class="ct">${L('في انتظار أول نداء','Waiting for the first call')}</div>`;
+ if(key&&key!==tvLast){if(tvLast){$('#tvNow').classList.remove('flash');void $('#tvNow').offsetWidth;$('#tvNow').classList.add('flash');beep()}tvLast=key}
+ $('#tvRec').innerHTML=`<h2 style="margin:0 0 4px">${L('آخر الأرقام','Recent numbers')}</h2>`+rec.slice(top?1:0,7).map(t=>`<div><b>${lab(t)}</b><span>${L('شباك','Counter')} ${N(t.ctr)}</span></div>`).join('');
+ $('#tvFoot').innerHTML=`<span>${esc(pName(q.p))} · ${L('مستني','Waiting')} ${N(q.wait.length)} · ${L('وقت الانتظار للي جاي','Wait for a new ticket')} ~${N(q.eta(q.wait.length+1))} ${L('دقيقة','min')}</span><span>${L('احجز دورك: ابعت "دور" على واتساب NEX1','Get your turn: send "ticket" to NEX1 on WhatsApp')}</span>`;
+}
+
+/* ---------- sheets ---------- */
+function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').hidden=false}
+function closeSheet(){$('#sheet').hidden=true}
+function placeSheet(pid){const p=PL(pid),q=Q(pid);sheet(`<h3 style="margin:0">${esc(pName(p))}</h3><p class="mut small" style="margin:0">${L(`${N(q.wait.length)} مستني · حوالي ${N(q.eta(q.wait.length+1))} دقيقة لو حجزت دلوقتي`,`${q.wait.length} waiting · about ${q.eta(q.wait.length+1)} min if you book now`)}</p><b>${L('اختار الخدمة','Pick the service')}</b>${p.s.map(s=>`<button class="btn line" data-takes="${p.id}|${s[0]}" style="justify-content:space-between"><span>${esc(sName(s))}</span><span class="mut small">~${N(s[3])} ${L('د/شخص','min each')}</span></button>`).join('')}<button class="btn ghost" data-close>${L('رجوع','Back')}</button>`)}
+function holdSheet(id){const t=T().find(x=>x.id===id);const code=id.slice(0,6).toUpperCase();
+ sheet(`<h3 style="margin:0">${L('حد من العيلة يمسك دورك','A family member holds your turn')}</h3><p class="small mut" style="margin:0">${L('اكتب اسمه، وابعتله الكود. هيتابع الدور من عنده وهيوصله التنبيه زيك.','Write their name and send them the code. They follow the turn on their phone and get the same alerts.')}</p>
+ <label for="hold-name" class="small"><b>${L('الاسم','Name')}</b><input id="hold-name" maxlength="30" value="${esc(t&&t.held||'')}"></label>
+ <div class="card"><div class="small mut">${L('كود المتابعة','Follow code')}</div><div style="font-size:30px;font-weight:700;direction:ltr;letter-spacing:.1em">${code}</div><div class="small mut">${L('في التطبيق: "تابع دور حد بكود"','In the app: "Follow a turn by code"')}</div></div>
+ <div class="acts2"><button class="btn" data-holdsave="${id}">${L('احفظ','Save')}</button><button class="btn line" data-copy="${code}">${L('انسخ الرسالة','Copy message')}</button></div>${t&&t.held?`<button class="btn ghost" data-holdclear="${id}">${L('رجّع الدور ليا','Take my turn back')}</button>`:''}<button class="btn ghost" data-close>${L('رجوع','Back')}</button>`)}
+function trackSheet(){sheet(`<h3 style="margin:0">${L('تابع دور حد','Follow someone\'s turn')}</h3><label for="trk-code" class="small"><b>${L('الكود (6 حروف)','Code (6 characters)')}</b><input id="trk-code" maxlength="6" dir="ltr" style="text-transform:uppercase;letter-spacing:.1em"></label><p id="trk-msg" class="small bad"></p><button class="btn" data-trkgo>${L('تابع','Follow')}</button><button class="btn ghost" data-close>${L('رجوع','Back')}</button>`)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+ if(d.lang!==undefined){lang=lang==='ar'?'en':'ar';ls.set('nx_lang',lang);if(view==='app'&&tab==='wa')$('#apage').innerHTML='';fillSel();$('#doorSvcs').innerHTML='';render();return}
+ if(d.go){e.preventDefault();document.getElementById(d.go).scrollIntoView({behavior:'smooth'});return}
+ if(d.tab){if(b.tagName==='A'){ls.set('nx_tab',d.tab);tab=d.tab;return}tab=d.tab;ls.set('nx_tab',tab);$('#apage').innerHTML='';render();return}
+ if(d.speed){demo.speed=+d.speed;saveDemo();render();return}
+ if(d.mode){S.want=d.mode;ls.set('nx_mode',S.want);$('#apage').innerHTML='';setMode();return}
+ if(d.reset!==undefined){demo=seedDemo();saveT=0;saveDemo();render();toast(L('اتعملت إعادة للمحاكاة.','Simulation reset.'));return}
+ if(d.filt){filt=d.filt;render();return}
+ if(d.place){placeSheet(d.place);return}
+ if(d.close!==undefined){closeSheet();return}
+ if(d.takes){const [pid,s]=d.takes.split('|');closeSheet();const x=await take(pid,s,'app');if(x){const st=status(x);bot(`تم حجز دورك ${st.label} من الموقع.\n${PL(pid).n[0]}\nقدامك ${N(st.ahead)}.`,`Ticket ${st.label} booked on the website.\n${PL(pid).n[1]}\n${st.ahead} ahead.`);tab='ticket';ls.set('nx_tab',tab);render()}return}
+ if(d.cancel){await updT(d.cancel,{st:'x',xt:now()});bot('تم إلغاء دورك.','Your ticket is cancelled.');return}
+ if(d.hold){holdSheet(d.hold);return}
+ if(d.holdsave){const n=$('#hold-name').value.trim().slice(0,30);if(!n){$('#hold-name').focus();return}await updT(d.holdsave,{held:n,ht:now()});closeSheet();toast(L(`${n} ماسك دورك دلوقتي.`,`${n} is holding your turn now.`));return}
+ if(d.holdclear){await updT(d.holdclear,{held:'',ht:now()});closeSheet();return}
+ if(d.copy){const t=myActive();const s=t?status(t):null;const txt=L(`امسكلي دوري في NEX1: ${s?s.label:''} في ${s?s.q.p.n[0]:''}. افتح التطبيق واختار "تابع دور حد بكود" واكتب ${d.copy}`,`Please hold my turn on NEX1: ${s?s.label:''} at ${s?s.q.p.n[1]:''}. Open the app, choose "Follow a turn by code" and enter ${d.copy}`);try{await navigator.clipboard.writeText(txt);toast(L('اتنسخت الرسالة.','Message copied.'))}catch(err){toast(txt)}return}
+ if(d.track!==undefined){trackSheet();return}
+ if(d.trkgo!==undefined){const c=$('#trk-code').value.trim().toLowerCase();const t=c.length===6&&T().find(x=>x.id.slice(0,6)===c&&(x.st==='w'||x.st==='c'));if(!t){$('#trk-msg').textContent=L('مفيش دور شغال بالكود ده.','No active turn has that code.');return}if(!trk.includes(t.id)){trk.push(t.id);ls.set('nx_trk',trk)}closeSheet();render();return}
+ if(d.wa){waIn(d.wa);return}
+ if(d.tamper!==undefined){tamper=!tamper;render();return}
+ if(d.st){const q=Q(stP);const cur=q.called.find(t=>t.ctr===stC);
+  if(d.st==='s'&&cur)await updT(cur.id,{st:'s',et:now()});
+  if(d.st==='n'&&cur)await updT(cur.id,{st:'x',xt:now(),ns:1});
+  if(d.st==='r'&&cur){toast(L(`نداء تاني: ${lab(cur)} شباك ${N(stC)}`,`Calling again: ${lab(cur)} counter ${stC}`));return}
+  if(d.st==='next'){if(cur&&cur.st==='c')await updT(cur.id,{st:'s',et:now()});const nx=Q(stP).wait[0];if(nx)await updT(nx.id,{st:'c',ctr:stC,ct:now(),due:now()+9e9})}
+  return}
+ if(d.door){const x={id:rid(),pid:stP,day:dayOf(now()),svc:d.door,t:now(),st:'w',ch:'door'};await addT(x);const s=status(x);$('#doorMsg').innerHTML=`${L('تذكرة','Ticket')} <b style="font-size:26px;direction:ltr;display:inline-block">${s.label}</b> · ${L('قدامه','ahead')} ${N(s.ahead)}`;return}
+ if(b.id==='tvSound'){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();beep();b.hidden=true}catch(err){}return}
+});
+document.addEventListener('submit',e=>{e.preventDefault();
+ if(e.target.id==='waf'){const i=$('#wa-in');const v=i.value;i.value='';waIn(v);return}
+ if(e.target.id==='pilotForm'){const r={n:$('#pf-name').value,o:$('#pf-org').value,k:$('#pf-type').value,ph:$('#pf-phone').value,t:Date.now()};const a=ls.get('nx_pilot',[]);a.push(r);ls.set('nx_pilot',a);$('#pf-msg').innerHTML=`<span class="ok">${L('اتحفظ الطلب على جهازك. (نموذج تجريبي: مفيش حاجة اتبعتت.)','Request saved on this device. (Prototype: nothing was sent.)')}</span>`;e.target.reset()}
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='st-place'){stP=e.target.value;ls.set('nx_stp',stP);stC=1;fillSel();render()}
+ if(e.target.id==='st-ctr'){stC=+e.target.value;ls.set('nx_stc',stC);render()}
+ if(e.target.id==='tv-place'){tvP=e.target.value;ls.set('nx_tvp',tvP);tvLast='';render()}
+ if(e.target.id==='lg-place'){logPid=e.target.value;tamper=false;render()}
+});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+
+/* ---------- routing ---------- */
+function route(){
+ const h=location.hash.slice(1);view=['app','staff','screen'].includes(h)?h:'site';
+ for(const v of ['site','app','staff','screen'])$('#v-'+v).hidden=v!==view;
+ $('#apage').innerHTML='';fillSel();render();if(view!=='site')window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+setInterval(()=>{sim();checkAlerts();if(view==='app'&&tab==='wa'){const ae=document.activeElement;if(ae&&ae.id==='wa-in')return}if(view==='app'&&tab==='log'&&document.activeElement&&document.activeElement.id==='lg-place')return;if(!$('#sheet').hidden&&view==='app'){$('#modebar').innerHTML=modebar();return}render()},1000);
+boot();
+if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>

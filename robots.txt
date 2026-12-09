@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://seifgadd.github.io/nex1/sitemap.xml
