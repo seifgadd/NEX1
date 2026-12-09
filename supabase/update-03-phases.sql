@@ -95,3 +95,22 @@ end $$;
 grant execute on function set_level(uuid,int), set_doctor(text,text,boolean), branch_stats(date,date) to authenticated;
 grant execute on function set_level(uuid,int), set_doctor(text,text,boolean), branch_stats(date,date), call_next(text,int,text), set_priority(uuid,boolean) to service_role;
 revoke execute on function set_level(uuid,int), set_doctor(text,text,boolean), branch_stats(date,date) from anon, public;
+
+-- ---------- pilot requests from the website form. Anyone can send one; only managers can read them. ----------
+create table if not exists pilot_requests(
+  id bigserial primary key,
+  name text not null check (length(name) between 1 and 100),
+  org text not null check (length(org) between 1 and 150),
+  kind text not null check (kind in ('hosp','traffic','bank','ins','reg','other')),
+  phone text not null check (length(phone) between 5 and 20),
+  created_at timestamptz not null default now()
+);
+alter table pilot_requests enable row level security;
+drop policy if exists "anyone sends a pilot request" on pilot_requests;
+create policy "anyone sends a pilot request" on pilot_requests for insert to anon, authenticated with check (true);
+drop policy if exists "managers read pilot requests" on pilot_requests;
+create policy "managers read pilot requests" on pilot_requests for select to authenticated using (is_manager());
+grant insert on pilot_requests to anon, authenticated;
+grant select on pilot_requests to authenticated;
+grant usage on sequence pilot_requests_id_seq to anon, authenticated;
+grant all on pilot_requests to service_role;

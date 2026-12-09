@@ -269,12 +269,12 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
 <nav class="nav">
   <a class="logo" href="#" aria-label="NEX1"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#0b3d2e"/><circle cx="30" cy="16" r="3.5" fill="#0b3d2e"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a>
   <div class="links">
-    <button class="hide" data-go="how"><span lang="ar">غرفة الانتظار</span><span lang="en">Waiting room</span></button>
+    <button class="hide" data-go="how"><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></button>
     <button class="hide" data-go="sectors"><span lang="ar">القطاعات</span><span lang="en">Sectors</span></button>
-    <button class="hide" data-go="feats"><span lang="ar">المميزات</span><span lang="en">Features</span></button>
     <button class="hide" data-go="inst"><span lang="ar">للجهات</span><span lang="en">For institutions</span></button>
+    <button class="hide" data-go="faq"><span lang="ar">أسئلة</span><span lang="en">FAQ</span></button>
     <button class="lang" data-lang><span lang="ar">English</span><span lang="en">عربي</span></button>
-    <a class="btn gold sm" href="#app"><span lang="ar">افتح التطبيق</span><span lang="en">Open the app</span></a>
+    <a class="btn gold sm" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a>
   </div>
 </nav>
 
@@ -282,12 +282,11 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
  <div class="wrap hgrid">
   <div>
    <h1><span lang="ar">دورك محجوز.. وانت لسه في البيت</span><span lang="en">Your place in line, kept while you're still at home</span></h1>
-   <p class="lead"><span lang="ar">تطبيق واحد لكل الطوابير: العيادات الخارجية في المستشفيات، المرور، البنوك، التأمينات والمعاشات، والشهر العقاري. احجز دورك، اعرف ورقك قبل ما تنزل، وخد تنبيه لحظة ما الدكتور يوصل.</span><span lang="en">One app for every line: hospital outpatient clinics, traffic units, banks, social insurance and pensions, and the real estate registry. Book your turn, know your papers before you leave home, and get an alert the moment the doctor arrives.</span></p>
+   <p class="lead"><span lang="ar">احجز دورك في المستشفيات والمرور والبنوك والتأمينات والشهر العقاري، تابع الطابور لايف من موبايلك، وادخل في ميعادك بالظبط.</span><span lang="en">Book your turn at hospitals, traffic units, banks, social insurance and the real estate registry, follow the line live on your phone, and walk in right on time.</span></p>
    <div class="acts">
-    <a class="btn gold" href="#app"><span lang="ar">جرّب احجز دور</span><span lang="en">Try taking a ticket</span></a>
-    <button class="btn ghost" data-go="inst"><span lang="ar">للجهات والبنوك والمستشفيات</span><span lang="en">For offices, banks and hospitals</span></button>
+    <a class="btn gold" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a>
+    <button class="btn ghost" data-go="inst"><span lang="ar">للجهات والمؤسسات</span><span lang="en">For institutions</span></button>
    </div>
-   <p class="note"><span lang="ar">نموذج أولي للتجربة. الأماكن والأرقام أمثلة، وواتساب هنا محاكاة.</span><span lang="en">Working prototype for testing. Places and numbers are examples, and WhatsApp is simulated here.</span></p>
   </div>
   <div class="scene" aria-hidden="true">
    <div class="ph"><div class="scr">
@@ -296,7 +295,7 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
      <div class="b me"><span lang="ar">دور</span><span lang="en">ticket</span></div>
      <div class="b"><span lang="ar">اختار المكان:<br>1. مرور – مدينة نصر<br>2. مستشفى عام – المعادي</span><span lang="en">Pick a place:<br>1. Traffic – Nasr City<br>2. General hospital – Maadi</span></div>
      <div class="b me">2</div>
-     <div class="b"><span lang="ar">تم حجز دورك <b>B-047</b><br>قدامك 9 أشخاص، حوالي 25 دقيقة.<br>هنبعتلك لما يفضل 3.</span><span lang="en">Your ticket is <b>B-047</b><br>9 people ahead, about 25 min.<br>We'll message you at 3 left.</span></div>
+     <div class="b"><span lang="ar">تم حجز دورك <b>B-047</b><br>قدامك 9 أشخاص، حوالي 25 دقيقة.</span><span lang="en">Your ticket is <b>B-047</b><br>9 people ahead, about 25 min.</span></div>
      <div class="b"><span lang="ar">الدكتور وصل العيادة. فاضل 3 قدامك، اتحرك دلوقتي.</span><span lang="en">The doctor has arrived. 3 people left, time to head out.</span></div>
     </div>
    </div></div>
@@ -305,108 +304,73 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
  </div>
 </header>
 
-<section class="band"><div class="wrap two">
- <div><h2><span lang="ar">الوقت اللي بيضيع في الطابور ملوش لازمة</span><span lang="en">Time lost standing in line helps nobody</span></h2>
- <p class="mut"><span lang="ar">في المستشفيات والمرور والبنوك والتأمينات والشهر العقاري، الناس بتيجي بدري جداً عشان تلحق دور، والصالة بتتزحم، والموظف مضغوط. NEX1 بيوزّع الزحمة على اليوم بدل ما تتكوم الصبح.</span><span lang="en">At hospitals, traffic units, banks, insurance offices and the real estate registry, people arrive very early to be sure of a turn, the hall fills up, and staff are under pressure. NEX1 spreads the crowd across the day instead of piling it up in the morning.</span></p></div>
- <div class="pains">
-  <div class="pain"><h3><span lang="ar">طابور من الفجر</span><span lang="en">Lines from dawn</span></h3><p class="mut"><span lang="ar">مفيش طريقة تعرف بيها دورك إمتى، فالكل بيجي بدري ويستنى واقف.</span><span lang="en">Nobody can tell when their turn will come, so everyone arrives early and waits standing.</span></p></div>
-  <div class="pain"><h3><span lang="ar">صالة زحمة ومرضى تعبانين</span><span lang="en">Crowded halls, tired patients</span></h3><p class="mut"><span lang="ar">في المستشفى، الكبار والحوامل والحالات الطارئة بيستنوا في نفس الزحمة.</span><span lang="en">In hospitals, elderly, pregnant and urgent patients wait in the same crush.</span></p></div>
-  <div class="pain"><h3><span lang="ar">ترجع عشان ورقة ناقصة</span><span lang="en">Sent home for one missing paper</span></h3><p class="mut"><span lang="ar">بتستنى ساعات وفي الآخر الموظف يقولك "هات صورة البطاقة وتعالى بكرة".</span><span lang="en">You wait for hours, then hear "bring a copy of your ID and come back tomorrow".</span></p></div>
-  <div class="pain"><h3><span lang="ar">"ده دخل قبلي!"</span><span lang="en">"He went in before me!"</span></h3><p class="mut"><span lang="ar">لما مفيش ترتيب واضح، فيه تخطي ووسايط وخناقات.</span><span lang="en">Without a visible order, people skip, use connections, and arguments start.</span></p></div>
- </div>
-</div></section>
-
 <section class="band" id="how" style="background:var(--card)"><div class="wrap">
- <h2><span lang="ar">غرفة الانتظار الافتراضية</span><span lang="en">The virtual waiting room</span></h2>
- <p class="mut" style="max-width:46em"><span lang="ar">بدل ما تقف في صالة زحمة، شاشة الانتظار اللي جوه الفرع بتظهر على موبايلك لايف. تستنى في أي حتة بره، وتدخل في الوقت المظبوط.</span><span lang="en">Instead of standing in a crowded hall, the waiting screen inside the branch shows live on your phone. You wait anywhere outside and walk in right on time.</span></p>
+ <h2><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></h2>
+ <p class="mut" style="max-width:46em"><span lang="ar">شاشة الانتظار اللي جوه الفرع، على موبايلك. تستنى في أي مكان، وتدخل مع دورك.</span><span lang="en">The waiting screen inside the branch, on your phone. Wait anywhere, and walk in when it's your turn.</span></p>
  <div class="jgrid">
   <div class="jph" aria-hidden="true"><div class="scr">
-   <div class="live"><span class="dot live"></span><span lang="ar">شاشة الفرع لايف · بنك – فرع الدقي</span><span lang="en">Live branch screen · Bank – Dokki</span></div>
+   <div class="live"><span class="dot live"></span><span lang="ar">شاشة الفرع لايف</span><span lang="en">Live branch screen</span></div>
    <div class="trio"><div><b>#42</b><span lang="ar">بيتخدم الآن</span><span lang="en">Now serving</span></div><div class="me"><b>#47</b><span lang="ar">رقمك</span><span lang="en">Your number</span></div><div><b>5</b><span lang="ar">قدامك</span><span lang="en">Ahead of you</span></div></div>
    <div class="mctr"><div class="hot"><b>#42</b><span lang="ar">شباك 1</span><span lang="en">Counter 1</span></div><div><b>#41</b><span lang="ar">شباك 2</span><span lang="en">Counter 2</span></div><div><b>#40</b><span lang="ar">شباك 3</span><span lang="en">Counter 3</span></div></div>
-   <div style="background:#ffffff14;border-radius:12px;padding:10px;font-size:13px"><span lang="ar">قرّب دورك: فاضل 5 قدامك، حوالي 12 دقيقة. ابدأ اتحرك.</span><span lang="en">Your turn is close: 5 ahead, about 12 min. Start heading over.</span></div>
-   <div style="font-size:12px;color:#a9cbbd"><span lang="ar">مثال للتوضيح</span><span lang="en">Illustrative example</span></div>
+   <div style="background:#ffffff14;border-radius:12px;padding:10px;font-size:13px"><span lang="ar">قرّب دورك: فاضل 5 قدامك، حوالي 12 دقيقة.</span><span lang="en">Your turn is close: 5 ahead, about 12 min.</span></div>
   </div></div>
   <ol class="jsteps">
-   <li><div><b><span lang="ar">ادخل</span><span lang="en">Access</span></b><span lang="ar">افتح التطبيق أو الموقع، أو ابعت "دور" على واتساب.</span><span lang="en">Open the app or website, or send "ticket" on WhatsApp.</span></div></li>
-   <li><div><b><span lang="ar">اختار</span><span lang="en">Select</span></b><span lang="ar">اختار الجهة والفرع والخدمة، وشوف الورق المطلوب.</span><span lang="en">Choose the service entity, the branch and the service, and see the papers you need.</span></div></li>
-   <li><div><b><span lang="ar">شوف شاشة الفرع</span><span lang="en">Mirror</span></b><span lang="ar">نفس شاشة الانتظار اللي جوه الفرع، لايف على موبايلك.</span><span lang="en">The same waiting screen that hangs inside the branch, live on your phone.</span></div></li>
-   <li><div><b><span lang="ar">تابع اللي بيتخدم</span><span lang="en">Track current</span></b><span lang="ar">تعرف الرقم اللي على الشباك دلوقتي.</span><span lang="en">See the ticket number being served at the window now.</span></div></li>
-   <li><div><b><span lang="ar">تابع مكانك</span><span lang="en">Track position</span></b><span lang="ar">رقمك، وكام واحد بالظبط قدامك.</span><span lang="en">Your number, and exactly how many people are ahead of you.</span></div></li>
-   <li><div><b><span lang="ar">تنبيه ذكي</span><span lang="en">Smart alert</span></b><span lang="ar">رسالة أوتوماتيك لما دورك يقرب، ولما الدكتور يوصل.</span><span lang="en">An automatic message when your turn is close, and when the doctor arrives.</span></div></li>
-   <li><div><b><span lang="ar">ادخل في ميعادك</span><span lang="en">Arrive on time</span></b><span lang="ar">تستنى مرتاح بره، وتدخل مع دورك بالظبط.</span><span lang="en">Wait comfortably outside and walk in right when your turn comes.</span></div></li>
+   <li><div><b><span lang="ar">احجز</span><span lang="en">Book</span></b><span lang="ar">من الموقع أو بكلمة "دور" على واتساب. اختار المكان والخدمة، وشوف الورق المطلوب.</span><span lang="en">On the website, or send "ticket" on WhatsApp. Pick the place and service, and see the papers you need.</span></div></li>
+   <li><div><b><span lang="ar">تابع لايف</span><span lang="en">Follow live</span></b><span lang="ar">الرقم اللي بيتخدم، رقمك، وكام واحد قدامك بالظبط.</span><span lang="en">The number being served, your number, and exactly how many are ahead of you.</span></div></li>
+   <li><div><b><span lang="ar">ادخل في ميعادك</span><span lang="en">Arrive on time</span></b><span lang="ar">بنبعتلك لما دورك يقرب، ولما الدكتور يوصل، ووقت ما لازم تنزل من البيت.</span><span lang="en">We message you when your turn is close, when the doctor arrives, and when to leave home.</span></div></li>
   </ol>
  </div>
- <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#app"><span lang="ar">جرّب غرفة الانتظار</span><span lang="en">Try the waiting room</span></a></div>
 </div></section>
 
 <section class="band" id="sectors"><div class="wrap">
- <h2><span lang="ar">تطبيق واحد، خمس قطاعات من أول يوم</span><span lang="en">One app, five sectors from day one</span></h2>
- <p class="mut"><span lang="ar">دي الأماكن اللي الناس بتضيع فيها أكتر وقت. كل قطاع ليه طريقته، وNEX1 بيتعامل مع كل واحد على مقاسه.</span><span lang="en">These are the places where people lose the most time. Each works differently, and NEX1 fits each one.</span></p>
+ <h2><span lang="ar">القطاعات</span><span lang="en">Sectors</span></h2>
+ <p class="mut"><span lang="ar">الأماكن اللي الناس بتضيع فيها أكتر وقت.</span><span lang="en">The places where people lose the most time.</span></p>
  <div class="secs" id="secList"></div>
 </div></section>
 
 <section class="band" id="feats" style="background:var(--card)"><div class="wrap">
- <h2><span lang="ar">4 مميزات أساسية</span><span lang="en">Four core features</span></h2>
- <p class="mut"><span lang="ar">الأربعة شغالين دلوقتي في التطبيق، جرّبهم.</span><span lang="en">All four work in the app today. Try them.</span></p>
- <div class="feats" id="featList" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))"></div>
- <h3 style="margin-top:28px"><span lang="ar">وكمان في NEX1</span><span lang="en">Also in NEX1</span></h3>
- <div class="more" id="moreList"></div>
-</div></section>
-
-<section class="band" id="eco"><div class="wrap">
- <h2><span lang="ar">8 قطاعات تغطيها المنصة</span><span lang="en">Eight sectors on one platform</span></h2>
- <p class="mut" style="max-width:46em"><span lang="ar">نبدأ بالخمس قطاعات اللي فوق، وبعدها نكبر لكل مكان فيه طابور. نفس التطبيق ونفس الحساب.</span><span lang="en">We launch with the five sectors above, then grow to every place with a line. Same app, same account.</span></p>
- <div class="pil" id="pilList"></div>
-</div></section>
-
-<section class="band" style="background:var(--card)"><div class="wrap two">
- <div><h2><span lang="ar">ضمان الدور العادل</span><span lang="en">The fair-line guarantee</span></h2>
- <p><span lang="ar">كل تذكرة بتتسجل في سلسلة: كل حلقة فيها بصمة (كود) محسوبة من اللي قبلها. لو حد حاول يغيّر ترتيب أو يدخّل حد قبل دوره، البصمات بتبوظ وده بيبان فوراً.</span><span lang="en">Every ticket is written into a chain: each link carries a fingerprint (code) calculated from the one before it. If anyone tries to change the order or slip someone in early, the fingerprints break and it shows at once.</span></p>
- <p class="mut"><span lang="ar">كل مواطن بياخد كود إيصال على تذكرته، والمسؤول يشوف تقرير "صفر تخطي" كل يوم.</span><span lang="en">Each citizen gets a receipt code on their ticket, and officials see a daily "zero skips" report.</span></p>
- <a class="btn" href="#app" data-tab="log"><span lang="ar">شوف السجل وجرّب تلاعب</span><span lang="en">See the log and try tampering</span></a></div>
- <div><div class="chain" id="chainDemo"></div><p class="small mut"><span lang="ar">مثال لأربع تذاكر متسلسلة.</span><span lang="en">Example of four chained tickets.</span></p></div>
+ <h2><span lang="ar">ليه NEX1</span><span lang="en">Why NEX1</span></h2>
+ <div class="feats" id="featList"></div>
 </div></section>
 
 <section class="band gband" id="inst"><div class="wrap two">
  <div>
-  <h2><span lang="ar">للمصالح والبنوك والمستشفيات</span><span lang="en">For offices, banks and hospitals</span></h2>
-  <p><span lang="ar">NEX1 بيشتغل في المتصفح على الكمبيوتر والشاشة اللي عندكم. مفيش ماكينة تذاكر ولا تركيب.</span><span lang="en">NEX1 runs in a browser on the PC and screen you already have. No ticket machine and no installation.</span></p>
+  <h2><span lang="ar">للجهات والمؤسسات</span><span lang="en">For institutions</span></h2>
+  <p><span lang="ar">NEX1 بيشتغل في المتصفح على الكمبيوتر والشاشة اللي عندكم. من غير ماكينة تذاكر ومن غير تركيب.</span><span lang="en">NEX1 runs in a browser on the PC and screen you already have. No ticket machine, no installation.</span></p>
   <ul>
-   <li><span lang="ar">شاشة موظف: نادي التالي، تم، ما حضرش. وتذكرة على الباب للي معهوش موبايل.</span><span lang="en">Staff console: call next, served, no-show. Plus a door ticket for people without a phone.</span></li>
+   <li><span lang="ar">شاشة الموظف: نادي التالي، تم، ما حضرش، أولوية وحالات عاجلة، وتذكرة على الباب.</span><span lang="en">Staff console: call next, served, no-show, priority and urgent cases, and door tickets.</span></li>
    <li><span lang="ar">شاشة الصالة: الرقم الحالي ورقم الشباك بخط كبير.</span><span lang="en">Hall screen: the current number and counter in large type.</span></li>
-   <li><span lang="ar">لوحة للمسؤولين: خريطة الزحمة وتقرير العدالة (المرحلة 4).</span><span lang="en">Officials dashboard: crowd map and fairness report (phase 4).</span></li>
+   <li><span lang="ar">لوحة الإدارة: خريطة الزحمة بالساعة، أداء كل فرع، وسجل دور عادل ضد التلاعب.</span><span lang="en">Management dashboard: hourly crowding map, branch performance, and a tamper-proof fair-line log.</span></li>
   </ul>
-  <p class="mut"><span lang="ar">الخدمة مجانية للمواطن. الجهة، أو الوزارة أو جهة مانحة نيابة عنها، بتدفع اشتراك اللوحة.</span><span lang="en">Free for citizens. The institution, or a ministry or donor on its behalf, pays for the dashboard.</span></p>
-  <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="#staff"><span lang="ar">افتح شاشة الموظف</span><span lang="en">Open staff console</span></a><a class="btn ghost" href="#screen"><span lang="ar">شاشة الصالة</span><span lang="en">Hall screen</span></a></div>
+  <p class="mut"><span lang="ar">مجاني للمواطن. الجهة بتشترك في لوحة الإدارة.</span><span lang="en">Free for citizens. Institutions subscribe to the management dashboard.</span></p>
+  <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">دخول الموظفين</span><span lang="en">Staff sign in</span></a><a class="btn ghost" href="https://seifgadd.github.io/NEX1/live/officials.html"><span lang="ar">لوحة الإدارة</span><span lang="en">Management</span></a></div>
  </div>
  <form class="form" id="pilotForm">
-  <h3><span lang="ar">اطلب تجربة مجانية</span><span lang="en">Request a free pilot</span></h3>
-  <label for="pf-name"><span lang="ar">الاسم</span><span lang="en">Name</span><input id="pf-name" required></label>
-  <label for="pf-org"><span lang="ar">الجهة</span><span lang="en">Institution</span><input id="pf-org" required></label>
+  <h3><span lang="ar">اطلب تجربة لجهتك</span><span lang="en">Request a pilot</span></h3>
+  <label for="pf-name"><span lang="ar">الاسم</span><span lang="en">Name</span><input id="pf-name" required maxlength="100"></label>
+  <label for="pf-org"><span lang="ar">الجهة</span><span lang="en">Institution</span><input id="pf-org" required maxlength="150"></label>
   <label for="pf-type"><span lang="ar">النوع</span><span lang="en">Type</span><select id="pf-type"><option value="hosp">مستشفى / Hospital</option><option value="traffic">مرور / Traffic</option><option value="bank">بنك / Bank</option><option value="ins">تأمينات ومعاشات / Insurance &amp; pensions</option><option value="reg">شهر عقاري / Shahr Aqari</option><option value="other">غير ذلك / Other</option></select></label>
-  <label for="pf-phone"><span lang="ar">موبايل</span><span lang="en">Mobile</span><input id="pf-phone" inputmode="tel" dir="ltr"></label>
-  <button class="btn" type="submit"><span lang="ar">سجّل الطلب</span><span lang="en">Save request</span></button>
-  <p class="small mut" id="pf-msg"><span lang="ar">نموذج تجريبي: الطلب بيتحفظ على جهازك بس ومش بيتبعت لحد.</span><span lang="en">Prototype: the request is saved on this device only and is not sent anywhere.</span></p>
+  <label for="pf-phone"><span lang="ar">موبايل</span><span lang="en">Mobile</span><input id="pf-phone" inputmode="tel" dir="ltr" required maxlength="20"></label>
+  <button class="btn" type="submit"><span lang="ar">ابعت الطلب</span><span lang="en">Send request</span></button>
+  <p class="small mut" id="pf-msg"><span lang="ar">هنتواصل معاك خلال يومين عمل.</span><span lang="en">We'll get back to you within two working days.</span></p>
  </form>
 </div></section>
 
-<section class="band"><div class="wrap two">
+<section class="band" id="faq"><div class="wrap two">
  <h2><span lang="ar">أسئلة شائعة</span><span lang="en">Questions</span></h2>
  <div>
-  <details open><summary><span lang="ar">لازم أنزّل تطبيق؟</span><span lang="en">Do I need to download an app?</span></summary><p class="mut"><span lang="ar">لأ. واتساب كفاية، والموقع بيتحط على الشاشة الرئيسية زي التطبيق لو حبيت.</span><span lang="en">No. WhatsApp is enough, and the website can be added to your home screen like an app if you like.</span></p></details>
-  <details><summary><span lang="ar">أعرف منين الورق المطلوب؟</span><span lang="en">How do I know which papers to bring?</span></summary><p class="mut"><span lang="ar">لما تختار الخدمة، NEX1 بيوريك قائمة الورق، وتقدر تعلّم على اللي جهزته. القوائم في النموذج ده استرشادية.</span><span lang="en">When you pick a service, NEX1 shows the paper list and you tick what you have ready. Lists in this prototype are examples.</span></p></details>
-  <details><summary><span lang="ar">لو مش هلحق دوري؟</span><span lang="en">What if I can't make my turn?</span></summary><p class="mut"><span lang="ar">اضغط "اعتذر وغيّر الدور": دورك يروح للي بعدك، وتحجز غيره بضغطة.</span><span lang="en">Press "Apologise and rebook": your place goes to the next person and you book a new one in one tap.</span></p></details>
-  <details><summary><span lang="ar">ومعنديش موبايل ذكي؟</span><span lang="en">What if I don't have a smartphone?</span></summary><p class="mut"><span lang="ar">الموظف يطلعلك تذكرة على الباب وتدخل نفس الطابور بنفس الترتيب. والحجز بالصوت جاي في المرحلة 3.</span><span lang="en">Staff issue you a door ticket and you join the same line in the same order. Voice booking comes in phase 3.</span></p></details>
-  <details><summary><span lang="ar">حد يقدر يدخل قبل دوره؟</span><span lang="en">Can someone jump the line?</span></summary><p class="mut"><span lang="ar">الموظف بينادي "التالي" بس، بالترتيب. أي أولوية (طوارئ، كبار، حوامل) بتتسجل بسببها في السجل.</span><span lang="en">Staff can only call "next", in order. Any priority (emergency, elderly, pregnant) is logged with its reason.</span></p></details>
-  <details><summary><span lang="ar">بياناتي في أمان؟</span><span lang="en">Is my data safe?</span></summary><p class="mut"><span lang="ar">بنحتفظ بأقل حاجة محتاجينها للتذكرة. قبل أي تجربة حقيقية هنراجع قانون حماية البيانات الشخصية رقم 151 لسنة 2020.</span><span lang="en">We keep only what the ticket needs. Before any real pilot we'll review Egypt's Personal Data Protection Law 151 of 2020.</span></p></details>
-  <details><summary><span lang="ar">بكام؟</span><span lang="en">What does it cost?</span></summary><p class="mut"><span lang="ar">ببلاش للمواطن.</span><span lang="en">Free for citizens.</span></p></details>
+  <details open><summary><span lang="ar">لازم أنزّل تطبيق؟</span><span lang="en">Do I need to download an app?</span></summary><p class="mut"><span lang="ar">لأ. واتساب كفاية، أو الموقع من أي موبايل.</span><span lang="en">No. WhatsApp is enough, or the website from any phone.</span></p></details>
+  <details><summary><span lang="ar">لو مش هلحق دوري؟</span><span lang="en">What if I'm running late?</span></summary><p class="mut"><span lang="ar">ألغي أو احجز دور جديد بضغطة، أو ابعت "تاني" على واتساب.</span><span lang="en">Cancel or rebook in one tap, or send "rebook" on WhatsApp.</span></p></details>
+  <details><summary><span lang="ar">ومعنديش موبايل ذكي؟</span><span lang="en">What if I don't have a smartphone?</span></summary><p class="mut"><span lang="ar">الموظف يطلعلك تذكرة على الباب، وتدخل نفس الطابور بنفس الترتيب.</span><span lang="en">Staff print you a ticket at the door, and you join the same line in the same order.</span></p></details>
+  <details><summary><span lang="ar">حد يقدر يدخل قبل دوره؟</span><span lang="en">Can someone jump the line?</span></summary><p class="mut"><span lang="ar">لأ. الترتيب بيتسجل في سجل ضد التلاعب، والحالات العاجلة بس هي اللي بتتقدّم، وده كمان بيتسجل.</span><span lang="en">No. The order is kept in a tamper-proof log. Only urgent cases move ahead, and that is logged too.</span></p></details>
+  <details><summary><span lang="ar">بياناتي في أمان؟</span><span lang="en">Is my data safe?</span></summary><p class="mut"><span lang="ar">بنحتفظ بأقل حاجة محتاجينها للتذكرة، ومش بنسجل أي بيانات طبية. اقرأ <a href="https://seifgadd.github.io/NEX1/privacy.html">سياسة الخصوصية</a>.</span><span lang="en">We keep only what the ticket needs and never store medical details. Read our <a href="https://seifgadd.github.io/NEX1/privacy.html">privacy policy</a>.</span></p></details>
+  <details><summary><span lang="ar">بكام؟</span><span lang="en">What does it cost?</span></summary><p class="mut"><span lang="ar">مجاني للمواطن.</span><span lang="en">Free for citizens.</span></p></details>
  </div>
 </div></section>
 
 <footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
- <span><b style="color:#fff">NEX1</b> · <span lang="ar">نموذج أولي للتجربة، مصر 2026</span><span lang="en">Prototype for testing, Egypt 2026</span></span>
- <span><a href="#app"><span lang="ar">التطبيق</span><span lang="en">App</span></a> · <a href="#staff"><span lang="ar">الموظف</span><span lang="en">Staff</span></a> · <a href="#screen"><span lang="ar">شاشة الصالة</span><span lang="en">Hall screen</span></a></span>
+ <span><b style="color:#fff">NEX1</b> · © 2026 · <span lang="ar">مصر</span><span lang="en">Egypt</span></span>
+ <span><a href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a> · <a href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">الموظفين</span><span lang="en">Staff</span></a> · <a href="https://seifgadd.github.io/NEX1/privacy.html"><span lang="ar">الخصوصية</span><span lang="en">Privacy</span></a></span>
 </div></footer>
 </div>
 
@@ -678,25 +642,14 @@ function renderSite(){
  ['bank','البنوك','Banks','خدمة العملاء، الشبابيك، فتح الحسابات.','Customer service, tellers and account opening.','احجز الشباك أو خدمة العملاء من البيت، والفرع يشوف زحمته لايف.','Book the teller or customer service from home; the branch sees its crowd live.'],
  ['ins','التأمينات الاجتماعية والمعاشات','Social insurance and pensions','صرف المعاش، برنت التأمينات، التسجيل.','Pension payments, insurance statements, registration.','أصحاب المعاشات مايقفوش في الشمس، وفرد من العيلة يقدر يمسك الدور.','Pensioners don\'t stand in the sun, and a family member can hold the turn.'],
  ['reg','الشهر العقاري','Real estate registry (Al-Shahr Al-Aqari)','التوكيلات، توثيق العقود، تسجيل العقارات.','Powers of attorney, contract notarization, property registration.','مستندات كل معاملة قدامك، وكل الأطراف يوصلهم نفس التنبيه.','Each transaction\'s documents up front, and every party gets the same alert.']];
- $('#secList').innerHTML=SD.map(x=>`<div class="sec"><div class="ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></div><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p><p class="how">${L(x[5],x[6])}</p><a href="#app" data-f="${x[0]}">${L('جرّب الحجز ←','Try booking →')}</a></div>`).join('');
- const F=[['حجز موحد للطوابير','Unified queue booking','تطبيق واحد للحكومة والبنوك والمستشفيات والخدمات التجارية، بدل تطبيق لكل جهة.','One app for government, banking, medical and commercial services, instead of one app per place.'],
- ['قائمة الورق قبل الزيارة','Pre-visit document checklist','تعرف كل الورق المطلوب وتعلّم على اللي جهزته قبل ما تنزل، فمترجعش عشان ورقة ناقصة.','See every paper you need and tick off what is ready before you leave, so you are never turned away.'],
- ['تنبيهات لحظية ذكية','Smart live notifications','"الدكتور وصل العيادة"، "فاضل 3 قدامك"، "دورك جه، شباك 2". على واتساب وفي التطبيق.','"The doctor has arrived", "3 people left", "Your turn, counter 2". On WhatsApp and in the app.'],
- ['إلغاء وتغيير بضغطة','One-tap cancel and rebook','مش هتلحق؟ اعتذر بضغطة، دورك يروح للي بعدك، واحجز غيره على طول.','Can\'t make it? Apologise in one tap, your place goes to the next person, and you rebook straight away.']];
- $('#featList').innerHTML=F.map(f=>`<div class="feat core"><span class="tag tnow">${L('شغالة دلوقتي','Working now')}</span><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');
- const M=[['now','تذاكر من واتساب من غير تطبيق','WhatsApp tickets, no app needed'],['now','فرد من العيلة يمسك دورك','A family member holds your turn'],['now','ضمان الدور العادل (سجل ضد التلاعب)','Fair-line guarantee (tamper-proof log)'],['now','شاشة موظف وشاشة صالة على كمبيوتر المكتب','Staff console and hall screen on the office PC'],['2','أولوية للطوارئ وكبار السن والحوامل','Priority for emergencies, elderly and pregnant'],['3','فحص الورق من صورة بالذكاء الاصطناعي','AI paper check from a photo'],['3','احجز بصوتك بالمصري','Voice booking in Egyptian Arabic'],['3','تنبيه "انزل دلوقتي" حسب زحمة الطريق','Leave-home alert based on traffic'],['4','خريطة الزحمة للمسؤولين','Crowd heat map for officials']];
- $('#moreList').innerHTML=M.map(m=>`<div><span class="tag ${m[0]==='now'?'tnow':''}">${m[0]==='now'?L('دلوقتي','Now'):L('مرحلة '+m[0],'Phase '+m[0])}</span><span>${L(m[1],m[2])}</span></div>`).join('');
- const ic2={gov:'<path d="M3 21h18M4 10h16M12 3l8 5H4zM6 10v9M10 10v9M14 10v9M18 10v9" stroke="#c9a961" stroke-width="2" fill="none" stroke-linecap="round"/>',bank:'<rect x="2" y="6" width="20" height="13" rx="2" stroke="#c9a961" stroke-width="2" fill="none"/><path d="M2 10h20M6 15h4" stroke="#c9a961" stroke-width="2"/>',med:'<path d="M12 4v16M4 12h16" stroke="#c9a961" stroke-width="4" stroke-linecap="round"/>',tel:'<rect x="7" y="2" width="10" height="20" rx="2" stroke="#c9a961" stroke-width="2" fill="none"/><path d="M10 18h4" stroke="#c9a961" stroke-width="2"/>',com:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8z" stroke="#c9a961" stroke-width="2" fill="none" stroke-linejoin="round"/>',edu:'<path d="M2 9l10-5 10 5-10 5z" stroke="#c9a961" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M6 11v5c3 2 9 2 12 0v-5" stroke="#c9a961" stroke-width="2" fill="none"/>',utl:'<path d="M13 2L5 13h6l-1 9 8-11h-6z" stroke="#c9a961" stroke-width="2" fill="none" stroke-linejoin="round"/>',pub:'<rect x="3" y="6" width="18" height="13" rx="2" stroke="#c9a961" stroke-width="2" fill="none"/><path d="M3 7l9 6 9-6" stroke="#c9a961" stroke-width="2" fill="none"/>'};
- const PI=[['gov',1,'حكومي','Government','الشهر العقاري، المرور، التأمينات والمعاشات، والأحوال المدنية.','Real estate registry (Shahr Aqari), Traffic Department, social insurance and pensions, civil status.'],
- ['bank',1,'بنوك','Banking','البنوك ومراكز خدمة العملاء.','Banks and customer service centres.'],
- ['med',1,'طبي','Medical','المستشفيات والعيادات والمعامل.','Hospitals, clinics and labs.'],
- ['tel',0,'اتصالات','Telecom','فروع شركات المحمول والإنترنت.','Mobile and internet operator branches.'],
- ['com',0,'تجاري','Commercial','مراكز صيانة السيارات والأجهزة.','Car maintenance and appliance repair centres.'],
- ['edu',0,'تعليمي','Educational','الجامعات وشؤون الطلبة.','Universities and student affairs.'],
- ['utl',0,'مرافق','Utilities','شركات الكهربا والمية والغاز الطبيعي.','Electricity, water and natural gas companies.'],
- ['pub',0,'خدمات عامة','Public services','مكاتب البريد ومراكز خدمة المواطنين.','Post offices and citizen service centres.']];
- $('#pilList').innerHTML=PI.map(x=>`<div class="${x[1]?'on':''}"><div class="ic"><svg viewBox="0 0 24 24">${ic2[x[0]]}</svg></div><span class="tag ${x[1]?'tnow':''}">${x[1]?L('في الإطلاق','At launch'):L('التوسع الجاي','Next expansion')}</span><h3>${L(x[2],x[3])}</h3><p>${L(x[4],x[5])}</p></div>`).join('');
- let prev='000000000000';$('#chainDemo').innerHTML=['A-041','A-042','B-017','A-043'].map((x,i)=>{const h=H(i+x+prev);const s=`<div class="blk"><b>${x}</b><code>prev ${prev.slice(0,6)}</code><br><code>#${h.slice(0,6)}</code></div>`;prev=h;return (i?'<span class="lnk"></span>':'')+s}).join('');
+ $('#secList').innerHTML=SD.map(x=>`<div class="sec"><div class="ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></div><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p><p class="how">${L(x[5],x[6])}</p><a href="https://seifgadd.github.io/NEX1/live/">${L('احجز ←','Book →')}</a></div>`).join('');
+ const F=[['كل الطوابير في مكان واحد','Every line in one place','مستشفيات، مرور، بنوك، تأمينات وشهر عقاري. من الموقع أو واتساب.','Hospitals, traffic, banks, insurance and the registry. On the website or WhatsApp.'],
+ ['الورق قبل ما تنزل','Papers before you leave','قائمة المستندات لكل خدمة، فمترجعش عشان ورقة ناقصة.','The document list for every service, so you are never sent back for a missing paper.'],
+ ['تنبيهات في وقتها','Alerts that matter','"الدكتور وصل"، "فاضل 3 قدامك"، "انزل من البيت دلوقتي".','"The doctor has arrived", "3 people left", "Leave home now".'],
+ ['إلغاء وتغيير بضغطة','One-tap cancel and rebook','مش هتلحق؟ دورك يروح للي بعدك، واحجز غيره على طول.','Running late? Your place goes to the next person and you rebook at once.'],
+ ['دور عادل ومعلن','A fair, visible line','كل تذكرة في سجل ضد التلاعب. الحالات العاجلة بس بتتقدّم، من غير ما نسجل أي بيانات طبية.','Every ticket sits in a tamper-proof log. Only urgent cases move ahead, with no medical details stored.'],
+ ['من غير أجهزة جديدة','No new hardware','شاشة الموظف وشاشة الصالة ولوحة الإدارة على الكمبيوتر اللي عندكم.','Staff console, hall screen and management dashboard on the PC you already have.']];
+ $('#featList').innerHTML=F.map(f=>`<div class="feat"><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');
 }
 function placeCard(p){
  const q=Q(p.id);const w=q.wait.length,load=Math.min(100,Math.round(w/(p.c*8)*100));
@@ -836,7 +789,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='waf'){const i=$('#wa-in');const v=i.value;i.value='';waIn(v);return}
- if(e.target.id==='pilotForm'){const r={n:$('#pf-name').value,o:$('#pf-org').value,k:$('#pf-type').value,ph:$('#pf-phone').value,t:Date.now()};const a=ls.get('nx_pilot',[]);a.push(r);ls.set('nx_pilot',a);$('#pf-msg').innerHTML=`<span class="ok">${L('اتحفظ الطلب على جهازك. (نموذج تجريبي: مفيش حاجة اتبعتت.)','Request saved on this device. (Prototype: nothing was sent.)')}</span>`;e.target.reset()}
+ if(e.target.id==='pilotForm'){const f=e.target,btn=f.querySelector('button');btn.disabled=true;const r={name:$('#pf-name').value.trim(),org:$('#pf-org').value.trim(),kind:$('#pf-type').value,phone:$('#pf-phone').value.trim()};fetch('https://mztkzuzmyhhidwarxgit.supabase.co/rest/v1/pilot_requests',{method:'POST',headers:{apikey:'sb_publishable_aV-6pqDLJxLR9hV_5yDZqA_6aIj2wEO','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(r)}).then(x=>{if(!x.ok)throw 0;$('#pf-msg').innerHTML=`<span class="ok">${L('وصلنا طلبك. هنكلمك قريب.','Thanks, we received your request and will be in touch soon.')}</span>`;f.reset()}).catch(()=>{$('#pf-msg').innerHTML=`<span class="bad">${L('الطلب مااتبعتش. جرّب تاني بعد شوية.','The request did not go through. Please try again shortly.')}</span>`}).finally(()=>{btn.disabled=false})}
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='st-place'){stP=e.target.value;ls.set('nx_stp',stP);stC=1;fillSel();render()}
