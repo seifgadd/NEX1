@@ -260,6 +260,34 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
 @media (prefers-reduced-motion:reduce){.now.flash{animation:none}.tk .bar i{transition:none}}
 @media(max-width:860px){.hgrid,.two,.stgrid,.tvg{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{min-height:400px}}
 @media(max-width:600px){.steps,.feats{grid-template-columns:minmax(0,1fr)}.nav .links .hide{display:none}.paper{width:150px;inset-inline-start:0}.paper b{font-size:36px}.ph{width:230px}.ph .scr{height:380px}}
+
+/* ---- motion ---- */
+html{scroll-behavior:smooth}
+@keyframes nxUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes nxPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes nxFloat{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-4deg) translateY(-10px)}}
+@keyframes nxGlow{0%{box-shadow:0 0 0 0 #c9a961aa}100%{box-shadow:0 0 0 14px #c9a96100}}
+@keyframes nxFade{from{opacity:.25}to{opacity:1}}
+@keyframes nxTick{0%{transform:translateY(-40%);opacity:0}100%{transform:none;opacity:1}}
+.hero .slogan{animation:nxPop .6s ease both}
+.hero h1{animation:nxUp .7s .1s ease both}
+.hero .lead{animation:nxUp .7s .25s ease both}
+.hero .acts{animation:nxUp .7s .4s ease both}
+.hero .ph{animation:nxUp .9s .3s ease both}
+.hero .paper{animation:nxPop .6s 1.6s ease both,nxFloat 6s 2.2s ease-in-out infinite}
+.hero .msgs .b{animation:nxUp .45s ease both}
+.hero .msgs .b:nth-child(1){animation-delay:.7s}.hero .msgs .b:nth-child(2){animation-delay:1s}.hero .msgs .b:nth-child(3){animation-delay:1.3s}.hero .msgs .b:nth-child(4){animation-delay:1.6s}.hero .msgs .b:nth-child(5){animation-delay:2.1s}
+.nxa .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.nxa .rv.in{opacity:1;transform:none}
+.sec,.feat,.btn,details,.form{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s}
+.sec:hover,.feat:hover{transform:translateY(-6px);box-shadow:0 14px 30px #0b3d2e22;border-color:var(--gold)}
+.sec .ic{transition:transform .35s ease}.sec:hover .ic{transform:scale(1.12) rotate(-6deg)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px #0003}.btn:active{transform:translateY(0) scale(.98)}
+.jsteps li:hover::before{animation:nxGlow .8s ease}
+.tick{display:inline-block;animation:nxTick .45s ease}
+.mctr .hot.flash{animation:nxGlow .9s ease}
+body.lfade #v-site{animation:nxFade .35s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.nxa .rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -311,9 +339,9 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
  <div class="jgrid">
   <div class="jph" aria-hidden="true"><div class="scr">
    <div class="live"><span class="dot live"></span><span lang="ar">شاشة الفرع لايف</span><span lang="en">Live branch screen</span></div>
-   <div class="trio"><div><b>#42</b><span lang="ar">بيتخدم الآن</span><span lang="en">Now serving</span></div><div class="me"><b>#47</b><span lang="ar">رقمك</span><span lang="en">Your number</span></div><div><b>5</b><span lang="ar">قدامك</span><span lang="en">Ahead of you</span></div></div>
-   <div class="mctr"><div class="hot"><b>#42</b><span lang="ar">شباك 1</span><span lang="en">Counter 1</span></div><div><b>#41</b><span lang="ar">شباك 2</span><span lang="en">Counter 2</span></div><div><b>#40</b><span lang="ar">شباك 3</span><span lang="en">Counter 3</span></div></div>
-   <div style="background:#ffffff14;border-radius:12px;padding:10px;font-size:13px"><span lang="ar">قرّب دورك: 5 قدامك.</span><span lang="en">Almost your turn: 5 ahead.</span></div>
+   <div class="trio"><div><b id="an-srv">#42</b><span lang="ar">بيتخدم الآن</span><span lang="en">Now serving</span></div><div class="me"><b>#47</b><span lang="ar">رقمك</span><span lang="en">Your number</span></div><div><b id="an-ahd">5</b><span lang="ar">قدامك</span><span lang="en">Ahead of you</span></div></div>
+   <div class="mctr"><div class="hot" id="an-hot"><b id="an-c1">#42</b><span lang="ar">شباك 1</span><span lang="en">Counter 1</span></div><div><b>#41</b><span lang="ar">شباك 2</span><span lang="en">Counter 2</span></div><div><b>#40</b><span lang="ar">شباك 3</span><span lang="en">Counter 3</span></div></div>
+   <div style="background:#ffffff14;border-radius:12px;padding:10px;font-size:13px"><span lang="ar">قرّب دورك: <i class="an-n">5</i> قدامك.</span><span lang="en">Almost your turn: <i class="an-n">5</i> ahead.</span></div>
   </div></div>
   <ol class="jsteps">
    <li><div><b><span lang="ar">احجز</span><span lang="en">Book</span></b><span lang="ar">من الموقع أو واتساب.</span><span lang="en">On the website or WhatsApp.</span></div></li>
@@ -641,14 +669,14 @@ function renderSite(){
  ['bank','البنوك','Banks','الشبابيك وخدمة العملاء','Tellers and customer service'],
  ['ins','التأمينات والمعاشات','Insurance and pensions','المعاشات والبرنت','Pensions and statements'],
  ['reg','الشهر العقاري','Real estate registry','التوكيلات والعقود','Powers of attorney and contracts']];
- $('#secList').innerHTML=SD.map(x=>`<div class="sec"><div class="ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></div><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p></div>`).join('');
+ {const el=$('#secList'),h=SD.map(x=>`<div class="sec"><div class="ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></div><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
  const F=[['كل الطوابير في مكان واحد','Every line, one app','موقع أو واتساب.','Website or WhatsApp.'],
  ['الورق قبل ما تنزل','Papers first','متترجعش عشان ورقة.','No missing papers.'],
  ['تنبيهات في وقتها','Timely alerts','"الدكتور وصل". "انزل دلوقتي".','"Doctor arrived." "Leave now."'],
  ['تغيير بضغطة','One-tap rebook','اتأخرت؟ غيّر دورك.','Late? Rebook.'],
  ['دور عادل','A fair line','مفيش تخطي.','No line-jumping.'],
  ['من غير أجهزة','No hardware','على الكمبيوتر اللي عندك.','Runs on your PC.']];
- $('#featList').innerHTML=F.map(f=>`<div class="feat"><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');
+ {const el=$('#featList'),h=F.map(f=>`<div class="feat"><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
 }
 function placeCard(p){
  const q=Q(p.id);const w=q.wait.length,load=Math.min(100,Math.round(w/(p.c*8)*100));
@@ -811,6 +839,31 @@ setInterval(()=>{sim();checkAlerts();if(view==='app'&&tab==='wa'){const ae=docum
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
+</script>
+<script>
+/* motion for the public site */
+(function(){
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var site=document.getElementById('v-site'); if(!site)return;
+ if(!RM&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('nxa');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  var SEL='#v-site section h2,#v-site .jph,#v-site .jsteps li,#v-site .sec,#v-site .feat,#v-site #inst ul li,#v-site #inst p,#v-site #inst .acts,#v-site .form,#v-site details';
+  var scan=function(){var n=0;site.querySelectorAll(SEL).forEach(function(el){if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;el.style.transitionDelay=Math.min(sib,6)*80+'ms';io.observe(el);n++})};
+  scan(); new MutationObserver(function(){clearTimeout(scan.t);scan.t=setTimeout(scan,30)}).observe(site,{childList:true,subtree:true});
+ }
+ document.addEventListener('click',function(e){if(e.target.closest('[data-lang]')){document.body.classList.remove('lfade');void document.body.offsetWidth;document.body.classList.add('lfade')}},true);
+ if(RM)return;
+ var srv=42,ahd=5;
+ setInterval(function(){
+  if(!document.getElementById('an-srv')||document.hidden)return;
+  srv++;ahd--; if(ahd<1){srv=42;ahd=5}
+  var set=function(el,v){if(!el)return;el.innerHTML='<span class="tick">'+v+'</span>'};
+  set(document.getElementById('an-srv'),'#'+srv);set(document.getElementById('an-c1'),'#'+srv);set(document.getElementById('an-ahd'),ahd);
+  document.querySelectorAll('.an-n').forEach(function(x){x.textContent=ahd});
+  var h=document.getElementById('an-hot');if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}
+ },2600);
+})();
 </script>
 </body>
 </html>
