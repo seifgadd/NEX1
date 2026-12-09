@@ -278,7 +278,7 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
 .glass:hover::after{opacity:1}
 .nav{background:#0b3d2ea6!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-bottom:1px solid #ffffff22;box-shadow:0 8px 30px #0003}
 .hero{background:#06231a!important;min-height:min(92vh,760px);display:flex;align-items:center}
-.hero .hbg{position:absolute;inset:-8% 0 0 0;width:100%;height:116%;object-fit:cover;object-position:center 30%;will-change:transform}
+.hero{isolation:isolate}.hero .hbg{z-index:-1;position:absolute;inset:-8% 0 0 0;width:100%;height:116%;object-fit:cover;object-position:center 30%;will-change:transform}
 .hero::before{z-index:0;background:linear-gradient(105deg,#06231af2 0%,#0b3d2ed9 42%,#0b3d2e8c 70%,#0b3d2e4d 100%),radial-gradient(50% 70% at 10% 20%,#1b7a5a66,transparent 70%)!important}
 :root[dir=rtl] .hero::before,html[dir=rtl] .hero::before{background:linear-gradient(255deg,#06231af2 0%,#0b3d2ed9 42%,#0b3d2e8c 70%,#0b3d2e4d 100%),radial-gradient(50% 70% at 90% 20%,#1b7a5a66,transparent 70%)!important}
 .hero .wrap{position:relative;z-index:1;width:100%}
