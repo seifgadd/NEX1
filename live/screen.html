@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<title>NEX1 – شاشة الصالة</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script>
+<style>body{background:#06231a;color:#fff}.tvg{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;padding:24px}.now{background:var(--gold);color:#1b1607;border-radius:24px;display:grid;place-items:center;text-align:center;padding:24px;min-height:60vh}.now .n{font-size:clamp(80px,14vw,180px);font-weight:700;direction:ltr;line-height:1}.now .c{font-size:clamp(24px,3vw,40px);font-weight:600}.rec{display:grid;gap:10px;align-content:start}.rec div{display:flex;justify-content:space-between;background:#ffffff12;border-radius:14px;padding:14px 20px;font-size:clamp(22px,2.6vw,34px)}.rec b{direction:ltr}.ft{padding:0 24px 18px;color:#a9cbbd;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}@media(max-width:800px){.tvg{grid-template-columns:minmax(0,1fr)}}</style>
+</head><body>
+<div class="bar"><a class="logo" href="../">NEX1</a><select id="pl" style="width:auto;max-width:60vw;color:#000"></select><div class="sp"><button id="snd"></button><button id="lang"></button></div></div>
+<div id="main"></div>
+<script>
+{
+const {sb,L,esc}=NX;const main=document.getElementById('main');let P=[],B=new URLSearchParams(location.search).get('b'),last='',sound=false;
+document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');lab();tick()};
+document.getElementById('snd').onclick=()=>{sound=true;NX.beep();document.getElementById('snd').hidden=true};
+function lab(){document.getElementById('lang').textContent=L('EN','ع');document.getElementById('snd').textContent=L('شغّل الصوت','Turn on sound')}
+lab();
+if(!NX.ready)NX.setupNotice(main);else boot();
+async function boot(){P=await NX.places();if(!P.find(b=>b.id===B))B=P[0]&&P[0].id;const s=document.getElementById('pl');s.innerHTML=P.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.name_ar)+'</option>').join('');s.value=B;s.onchange=()=>{B=s.value;history.replaceState(null,'','?b='+encodeURIComponent(B));last='';tick()};tick();setInterval(tick,3000)}
+async function tick(){let q;try{q=await NX.queue(B)}catch(e){return}const rec=q.filter(t=>t.called_at&&(t.status==='called'||t.status==='served')).sort((a,b)=>b.called_at.localeCompare(a.called_at));const top=rec.find(t=>t.status==='called');
+ if(top&&top.id+top.called_at!==last){if(last&&sound)NX.beep();last=top.id+top.called_at}
+ main.innerHTML='<div class="tvg"><div class="now">'+(top?'<div><div class="c">'+L('رقم','Number')+'</div><div class="n">'+esc(top.label)+'</div><div class="c">'+L('شباك','Counter')+' '+top.counter+'</div></div>':'<div class="c">'+L('في انتظار أول نداء','Waiting for the first call')+'</div>')+'</div><div class="rec"><h2>'+L('آخر الأرقام','Recent numbers')+'</h2>'+rec.filter(t=>t!==top).slice(0,6).map(t=>'<div><b>'+esc(t.label)+'</b><span>'+L('شباك','Counter')+' '+t.counter+'</span></div>').join('')+'</div></div><div class="ft"><span>'+L('مستني','Waiting')+': '+NX.order(q).length+'</span><span>'+L('احجز دورك: ابعت "دور" على واتساب NEX1','Get your turn: send "ticket" to NEX1 on WhatsApp')+'</span></div>'}
+}
+</script>
+</body></html>

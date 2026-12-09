@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<title>NEX1 – احجز دورك</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script>
+</head><body>
+<div class="bar"><a class="logo" href="../">NEX1</a><span id="ttl"></span><div class="sp"><button id="lang"></button><a class="b" href="../" id="site"></a></div></div>
+<main class="wrap" id="main"></main>
+<script>
+{
+const {sb,L,esc,hm,ls}=NX;const main=document.getElementById('main');
+let P=[],mine=ls.get('nx_live_t',null),view='list',selB=null,lastSt='',warned=ls.get('nx_live_w',{});
+function hdr(){document.getElementById('ttl').textContent=L('احجز دورك','Take your turn');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('site').textContent=L('الموقع','Website')}
+document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
+hdr();
+if(!NX.ready){NX.setupNotice(main)}else{boot()}
+async function boot(){try{P=await NX.places()}catch(e){main.innerHTML='<div class="warn">'+esc(NX.errText(e))+'</div>';return}draw();setInterval(()=>{if(view==='ticket'||view==='mirror')draw()},4000)}
+const nm=x=>L(x.name_ar,x.name_en);
+async function draw(){
+ if(mine&&mine.day!==NX.today()){mine=null;ls.set('nx_live_t',null)}
+ if(mine&&view==='list')view='ticket';
+ if(view==='list'){main.innerHTML='<h1>'+L('اختار المكان','Pick a place')+'</h1><p class="mut small">'+L('شوف شاشة الفرع لايف، واحجز من هنا أو من واتساب.','Watch the branch screen live, and book here or on WhatsApp.')+'</p><div class="list">'+P.map(b=>'<button class="item" data-b="'+esc(b.id)+'"><b>'+esc(nm(b))+'</b><span class="mut small">'+L('افتح','Open')+'</span></button>').join('')+'</div><div class="card"><h3>'+L('تابع دور حد بكود','Follow a turn by code')+'</h3><div class="row"><input id="code" maxlength="6" dir="ltr" style="flex:1;text-transform:uppercase"><button class="btn" id="follow">'+L('تابع','Follow')+'</button></div></div>';return}
+ if(view==='mirror'||view==='svc'){const b=P.find(x=>x.id===selB);const q=await NX.queue(b.id);main.innerHTML='<button class="btn line" data-back>'+L('رجوع','Back')+'</button><h1>'+esc(nm(b))+'</h1>'+mirror(b,q,null)+'<h2>'+L('اختار الخدمة','Pick the service')+'</h2><div class="list">'+b.services.map(s=>'<div class="card"><div class="row" style="justify-content:space-between"><b>'+esc(nm(s))+'</b><button class="btn" data-take="'+esc(s.code)+'">'+L('احجز','Book')+'</button></div><p class="small mut" style="margin:8px 0 0">'+L('الورق المطلوب: ','Papers to bring: ')+esc((s.docs||[]).map(d=>L(d[0],d[1])).join('، '))+'</p></div>').join('')+'</div>';return}
+ if(view==='ticket'){let q;try{q=await NX.queue(mine.branch)}catch(e){return}const b=P.find(x=>x.id===mine.branch);const t=q.find(x=>x.id===mine.id);if(!t){mine=null;ls.set('nx_live_t',null);view='list';return draw()}
+  const ord=NX.order(q),ahead=ord.findIndex(x=>x.id===t.id);const s=b.services.find(x=>x.code===t.service_code)||{};const eta=Math.max(1,Math.round((ahead+1)*(s.avg_min||8)/(b.counters||1)));
+  if(t.status==='waiting'&&ahead<=3&&!warned[t.id+'n']){warned[t.id+'n']=1;alertMe(L('دورك قرّب! فاضل '+ahead+' قدامك. ابدأ اتحرك.','Your turn is close! '+ahead+' ahead. Start heading over.'))}
+  if(t.status==='called'&&!warned[t.id+'c']){warned[t.id+'c']=1;alertMe(L('دورك جه! اتفضل على شباك '+t.counter,"It's your turn! Counter "+t.counter))}
+  ls.set('nx_live_w',warned);
+  let st=t.status==='called'?L('دورك! اتفضل على شباك '+t.counter,'Your turn! Counter '+t.counter):t.status==='served'?L('تمت الخدمة','Served'):t.status==='waiting'?L('قدامك '+ahead+' · حوالي '+eta+' دقيقة','Ahead of you: '+ahead+' · about '+eta+' min'):L('الدور انتهى','This ticket has ended');
+  main.innerHTML='<div class="panel" style="'+(t.status==='called'?'background:var(--coral)':'')+'"><div class="row" style="justify-content:space-between"><span>'+esc(nm(b))+'</span><span>'+esc(nm(s))+'</span></div><div class="big">'+esc(t.label)+'</div><p style="text-align:center;font-weight:600;font-size:18px;margin:6px 0">'+st+'</p><p class="mut small" style="text-align:center;margin:0">'+L('كود المتابعة','Follow code')+': <b dir="ltr">'+esc(mine.code)+'</b> · '+L('اتحجز','taken')+' '+hm(t.created_at)+'</p></div>'+mirror(b,q,t)+(t.status==='waiting'?'<div class="row"><button class="btn line" id="cancel">'+L('إلغاء الدور','Cancel ticket')+'</button><button class="btn line" id="notif">'+L('شغّل التنبيهات','Turn on alerts')+'</button></div>':'<button class="btn" id="new">'+L('احجز دور جديد','Take a new ticket')+'</button>')+'<p class="small mut">'+L('خلّي الصفحة مفتوحة عشان التنبيه. أو احجز من واتساب وهنبعتلك هناك.','Keep this page open for alerts, or book on WhatsApp and we will message you there.')+'</p>';
+ }
+}
+function mirror(b,q,t){const ord=NX.order(q);const called=q.filter(x=>x.status==='called');const cur=c=>called.find(x=>x.counter===c);const last=q.filter(x=>x.called_at).sort((a,c)=>c.called_at.localeCompare(a.called_at))[0];
+ let trio='';if(t&&t.status==='waiting'){trio='<div class="trio"><div><b>'+esc(last?last.label:'–')+'</b><span>'+L('بيتخدم الآن','Now serving')+'</span></div><div class="me"><b>'+esc(t.label)+'</b><span>'+L('رقمك','Your number')+'</span></div><div><b>'+ord.findIndex(x=>x.id===t.id)+'</b><span>'+L('قدامك','Ahead of you')+'</span></div></div>'}
+ return '<div class="panel" style="background:#06231a;display:grid;gap:10px"><div class="row mut small" style="justify-content:space-between"><span>● '+L('شاشة الفرع لايف','Live branch screen')+'</span><span>'+L('مستني','Waiting')+': '+ord.length+'</span></div>'+trio+'<div class="ctrs">'+Array.from({length:b.counters},(_,i)=>{const x=cur(i+1);return '<div><b>'+esc(x?x.label:'—')+'</b>'+L('شباك','Counter')+' '+(i+1)+'</div>'}).join('')+'</div></div>'}
+function alertMe(m){NX.toast(m);NX.beep();try{if(Notification.permission==='granted')new Notification('NEX1',{body:m})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+main.addEventListener('click',async e=>{const x=e.target.closest('button');if(!x)return;
+ if(x.dataset.b){selB=x.dataset.b;view='mirror';draw();return}
+ if(x.dataset.back!==undefined){view='list';draw();return}
+ if(x.dataset.take){x.disabled=true;const {data,error}=await sb.rpc('take_ticket',{p_branch:selB,p_service:x.dataset.take,p_channel:'web'});if(error){NX.toast(NX.errText(error));x.disabled=false;return}mine={id:data[0].id,code:data[0].code,branch:selB,day:NX.today()};ls.set('nx_live_t',mine);view='ticket';draw();return}
+ if(x.id==='cancel'){const {error}=await sb.rpc('cancel_ticket',{p_ticket:mine.id,p_code:mine.code});if(error)NX.toast(NX.errText(error));draw();return}
+ if(x.id==='new'){mine=null;ls.set('nx_live_t',null);view='list';draw();return}
+ if(x.id==='notif'){try{await Notification.requestPermission();NX.toast(L('التنبيهات شغالة.','Alerts are on.'))}catch(err){}return}
+ if(x.id==='follow'){const c=document.getElementById('code').value.trim();const {data}=await sb.rpc('find_ticket',{p_code:c});if(!data||!data[0]){NX.toast(L('مفيش دور شغال بالكود ده.','No active ticket has that code.'));return}mine={id:data[0].id,code:c.toUpperCase(),branch:data[0].branch_id,day:NX.today()};ls.set('nx_live_t',mine);view='ticket';draw();return}
+});
+}
+</script>
+</body></html>

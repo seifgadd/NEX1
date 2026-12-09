@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<title>NEX1 – لوحة المدير</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script>
+</head><body>
+<div class="bar"><a class="logo" href="../">NEX1</a><b id="ttl"></b><div class="sp"><button id="lang"></button><button id="out" hidden></button></div></div>
+<main class="wrap" id="main"></main>
+<script>
+{
+const {sb,L,esc,hm}=NX;const main=document.getElementById('main');let P=[],B=null,D=NX.today(),rows=[],tks=[],ver=null;
+function hdr(){document.getElementById('ttl').textContent=L('لوحة المدير','Manager dashboard');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('out').textContent=L('خروج','Sign out')}
+document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
+document.getElementById('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+hdr();
+if(!NX.ready)NX.setupNotice(main);else boot();
+async function boot(){const {data}=await sb.auth.getSession();if(!data.session)return login();document.getElementById('out').hidden=false;P=await NX.places();B=P[0]&&P[0].id;await load()}
+function login(){main.innerHTML='<form class="card" id="lf" style="max-width:420px;display:grid;gap:12px"><h2>'+L('دخول المدير','Manager sign in')+'</h2><label>'+L('الإيميل','Email')+'<input id="em" type="email" required dir="ltr" autocomplete="username"></label><label>'+L('كلمة السر','Password')+'<input id="pw" type="password" required autocomplete="current-password"></label><button class="btn">'+L('دخول','Sign in')+'</button><p class="small mut" id="lm"></p></form>';
+ document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:document.getElementById('em').value,password:document.getElementById('pw').value});if(error){document.getElementById('lm').textContent=NX.errText(error);return}boot()}}
+async function load(){ver=null;const r=await sb.from('log').select('*').eq('branch_id',B).eq('day',D).order('id');if(r.error){main.innerHTML='<div class="warn">'+esc(NX.errText(r.error))+'</div>';return}rows=r.data;
+ tks=D===NX.today()?await NX.queue(B):[];draw()}
+const nm=x=>L(x.name_ar,x.name_en);
+function draw(){const iss=rows.filter(r=>r.kind==='issued'),cal=rows.filter(r=>r.kind==='called'),srv=rows.filter(r=>r.kind==='served'),skp=rows.filter(r=>r.kind==='skipped'),can=rows.filter(r=>r.kind==='cancelled'),pri=rows.filter(r=>r.kind==='priority_on');
+ const byT={};rows.forEach(r=>{(byT[r.ticket_id]=byT[r.ticket_id]||{})[r.kind]=r.at});const waits=Object.values(byT).filter(x=>x.issued&&x.called).map(x=>(new Date(x.called)-new Date(x.issued))/60000);const avgW=waits.length?(waits.reduce((a,b)=>a+b,0)/waits.length):0;
+ const ch={};iss.forEach(r=>{const c=r.detail.split(' ')[1]||'';ch[c]=(ch[c]||0)+1});
+ const hours={};iss.forEach(r=>{const h=new Date(r.at).toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:'Africa/Cairo'});hours[h]=(hours[h]||0)+1});const hk=Object.keys(hours).sort();const mx=Math.max(1,...Object.values(hours));
+ main.innerHTML='<div class="card row"><label style="flex:2">'+L('المكان','Place')+'<select id="mb">'+P.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===B?' selected':'')+'>'+esc(nm(x))+'</option>').join('')+'</select></label><label style="flex:1">'+L('اليوم','Day')+'<input id="md" type="date" value="'+D+'"></label><button class="btn line" id="rl">'+L('تحديث','Refresh')+'</button></div>'+
+ '<div class="ctrs" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">'+[[L('تذاكر','Tickets'),iss.length],[L('اتخدم','Served'),srv.length],[L('ما حضرش','No-show'),skp.length],[L('اتلغى','Cancelled'),can.length],[L('أولوية','Priority'),pri.length],[L('متوسط الانتظار','Avg wait'),avgW?avgW.toFixed(0)+' '+L('د','min'):'–']].map(k=>'<div class="card" style="text-align:start"><b style="font-size:28px;direction:ltr;display:block">'+k[1]+'</b><span class="small mut">'+k[0]+'</span></div>').join('')+'</div>'+
+ '<div class="grid2"><div class="card"><h3>'+L('التذاكر حسب الساعة','Tickets by hour')+'</h3>'+(hk.length?hk.map(h=>'<div class="row" style="align-items:center;flex-wrap:nowrap"><span style="width:3em;direction:ltr">'+h+':00</span><div style="flex:1;background:var(--line);border-radius:6px;height:14px"><div style="width:'+(hours[h]/mx*100)+'%;background:var(--em2);height:100%;border-radius:6px"></div></div><span style="width:2.5em;text-align:end">'+hours[h]+'</span></div>').join(''):'<p class="mut">'+L('مفيش بيانات.','No data.')+'</p>')+'</div><div class="card"><h3>'+L('منين جت التذاكر','Where tickets came from')+'</h3>'+Object.entries(ch).map(([k,v])=>'<p style="margin:4px 0">'+esc(k)+': <b>'+v+'</b></p>').join('')+(D===NX.today()?'<p class="small mut">'+L('مستني دلوقتي','Waiting now')+': '+NX.order(tks).length+'</p>':'')+'</div></div>'+
+ '<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">'+L('سجل الدور العادل','Fair-line log')+' ('+rows.length+')</h3><div class="row"><button class="btn" id="vf">'+L('افحص السلسلة','Check the chain')+'</button><button class="btn line" id="csv">CSV</button></div></div><p id="vr" style="margin:8px 0">'+(ver===null?'':ver===0?'<span class="ok">'+L('السلسلة سليمة. محدش غيّر في الترتيب.','Chain intact. Nobody changed the order.')+'</span>':'<span class="bad">'+L('في تعديل عند السطر رقم ','Tampering found at entry ')+ver+'</span>')+'</p><div class="scroll"><table><thead><tr><th>#</th><th>'+L('الوقت','Time')+'</th><th>'+L('الحدث','Event')+'</th><th>'+L('التفاصيل','Detail')+'</th><th>'+L('البصمة','Fingerprint')+'</th></tr></thead><tbody>'+rows.slice().reverse().map(r=>'<tr><td>'+r.id+'</td><td>'+hm(r.at)+'</td><td>'+esc(r.kind)+'</td><td dir="ltr" style="text-align:start">'+esc(r.detail)+'</td><td class="h">'+esc((r.hash||'').slice(0,16))+'</td></tr>').join('')+'</tbody></table></div></div>';
+}
+main.addEventListener('change',e=>{if(e.target.id==='mb'){B=e.target.value;load()}if(e.target.id==='md'){D=e.target.value;load()}});
+main.addEventListener('click',async e=>{const x=e.target.closest('button');if(!x)return;
+ if(x.id==='rl')load();
+ if(x.id==='vf'){const {data,error}=await sb.rpc('verify_log',{p_branch:B,p_day:D});if(error){NX.toast(NX.errText(error));return}ver=data===null?0:data;draw()}
+ if(x.id==='csv'){const lines=[['id','time','event','detail','prev_hash','hash']].concat(rows.map(r=>[r.id,r.at,r.kind,r.detail,r.prev_hash,r.hash])).map(a=>a.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+lines],{type:'text/csv'}));a.download='nex1-log-'+B+'-'+D+'.csv';a.click()}
+});
+}
+</script>
+</body></html>

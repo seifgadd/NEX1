@@ -1,0 +1,35 @@
+// Shared helpers for the live NEX1 pages.
+window.NX = (() => {
+  const cfg = window.NEX1 || {};
+  const ready = !!(cfg.url && cfg.anonKey && window.supabase);
+  const sb = ready ? window.supabase.createClient(cfg.url, cfg.anonKey) : null;
+  let lang = (() => { try { return localStorage.getItem("nx_lang") || "ar"; } catch (e) { return "ar"; } })();
+  const L = (a, e) => (lang === "ar" ? a : e);
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hm = (iso) => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" }); };
+  const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+  const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  function setLang(l) { lang = l; try { localStorage.setItem("nx_lang", l); } catch (e) {} document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; }
+  setLang(lang);
+  let tt; function toast(m) { let el = document.getElementById("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; document.body.appendChild(el); } el.textContent = m; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => (el.hidden = true), 4500); }
+  async function places() {
+    const [b, s] = await Promise.all([sb.from("branches").select("*").eq("active", true).order("id"), sb.from("services").select("*").order("code")]);
+    if (b.error) throw b.error; if (s.error) throw s.error;
+    return b.data.map((x) => ({ ...x, services: s.data.filter((y) => y.branch_id === x.id) }));
+  }
+  async function queue(branch) {
+    const { data, error } = await sb.from("public_tickets").select("*").eq("branch_id", branch).order("seq");
+    if (error) throw error; return data;
+  }
+  // line order: priority first, then arrival
+  const order = (list) => list.filter((t) => t.status === "waiting").sort((a, b) => (Number(b.priority) - Number(a.priority)) || a.seq - b.seq);
+  function setupNotice(el) { el.innerHTML = `<div class="warn">${L("الصفحة دي لسه مش متوصلة بقاعدة البيانات. لازم نحط عنوان Supabase والمفتاح العام في config.js.", "This page is not connected to the database yet. The Supabase address and public key go in config.js.")}</div>`; }
+  function errText(e) { return (e && (e.message || e.error_description)) || String(e); }
+  async function notify(ticketId) {
+    try { const { data } = await sb.auth.getSession(); const tok = data.session?.access_token; if (!tok) return;
+      await fetch(`${cfg.url}/functions/v1/whatsapp/notify`, { method: "POST", headers: { Authorization: `Bearer ${tok}`, apikey: cfg.anonKey, "Content-Type": "application/json" }, body: JSON.stringify({ ticket_id: ticketId }) });
+    } catch (e) { console.warn("notify failed", e); }
+  }
+  let ac = null; function beep() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .7); o.start(); o.stop(ac.currentTime + .7); } catch (e) {} }
+  return { cfg, ready, sb, L, esc, hm, today, ls, setLang, get lang() { return lang; }, toast, places, queue, order, setupNotice, errText, notify, beep };
+})();

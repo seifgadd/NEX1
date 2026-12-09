@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<title>NEX1 – شاشة الموظف</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script>
+</head><body>
+<div class="bar"><a class="logo" href="../">NEX1</a><b id="ttl"></b><div class="sp"><button id="lang"></button><a class="b" id="tv" target="_blank"></a><button id="out" hidden></button></div></div>
+<main class="wrap" id="main"></main>
+<script>
+{
+const {sb,L,esc,hm,ls}=NX;const main=document.getElementById('main');
+let P=[],me=null,B=ls.get('nx_st_b',null),C=ls.get('nx_st_c',1),SV=ls.get('nx_st_s',''),q=[],busy=false,lastWalk=null;
+function hdr(){document.getElementById('ttl').textContent=L('شاشة الموظف','Staff console');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('out').textContent=L('خروج','Sign out');const t=document.getElementById('tv');t.textContent=L('شاشة الصالة','Hall screen');t.href='screen.html'+(B?'?b='+encodeURIComponent(B):'')}
+document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
+document.getElementById('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
+hdr();
+if(!NX.ready)NX.setupNotice(main);else boot();
+async function boot(){const {data}=await sb.auth.getSession();if(!data.session)return login();const st=await sb.from('staff').select('*').eq('user_id',data.session.user.id).maybeSingle();if(!st.data){main.innerHTML='<div class="warn">'+L('الحساب ده مش متسجل كموظف. المدير لازم يضيفه في جدول staff.','This account is not registered as staff. The manager must add it to the staff table.')+'</div>';document.getElementById('out').hidden=false;return}
+ me=st.data;document.getElementById('out').hidden=false;P=await NX.places();if(me.branch_id)P=P.filter(b=>b.id===me.branch_id);if(!P.find(b=>b.id===B))B=P[0]&&P[0].id;hdr();await refresh();setInterval(refresh,3000)}
+function login(){main.innerHTML='<form class="card" id="lf" style="max-width:420px;display:grid;gap:12px"><h2>'+L('دخول الموظفين','Staff sign in')+'</h2><label>'+L('الإيميل','Email')+'<input id="em" type="email" required dir="ltr" autocomplete="username"></label><label>'+L('كلمة السر','Password')+'<input id="pw" type="password" required autocomplete="current-password"></label><button class="btn">'+L('دخول','Sign in')+'</button><p class="small mut" id="lm"></p></form>';
+ document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:document.getElementById('em').value,password:document.getElementById('pw').value});if(error){document.getElementById('lm').textContent=NX.errText(error);return}boot()}}
+async function refresh(){if(busy||!B)return;try{q=await NX.queue(B)}catch(e){return}draw()}
+const nm=x=>L(x.name_ar,x.name_en);
+function draw(){if(!me)return;const b=P.find(x=>x.id===B);if(!b)return;const ord=NX.order(q).filter(t=>!SV||t.service_code===SV);const cur=q.find(t=>t.status==='called'&&t.counter===C);
+ const served=q.filter(t=>t.status==='served'&&t.called_at&&t.done_at);const avg=served.length?served.reduce((a,t)=>a+(new Date(t.done_at)-new Date(t.called_at)),0)/served.length/60000:0;
+ const focus=document.activeElement&&document.activeElement.tagName==='SELECT';if(focus)return;
+ main.innerHTML='<div class="card row"><label style="flex:2">'+L('المكان','Place')+'<select id="sb">'+P.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===B?' selected':'')+'>'+esc(nm(x))+'</option>').join('')+'</select></label><label style="flex:1">'+L('الشباك','Counter')+'<select id="sc">'+Array.from({length:b.counters},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===C?' selected':'')+'>'+(i+1)+'</option>').join('')+'</select></label><label style="flex:2">'+L('الخدمة اللي بتخدمها','Service you handle')+'<select id="ss"><option value="">'+L('كل الخدمات','All services')+'</option>'+b.services.map(s=>'<option value="'+esc(s.code)+'"'+(s.code===SV?' selected':'')+'>'+esc(s.code+' · '+nm(s))+'</option>').join('')+'</select></label></div>'+
+ '<div class="grid2"><div style="display:grid;gap:14px;align-content:start"><div class="panel" style="text-align:center"><div class="mut small">'+L('شباك','Counter')+' '+C+'</div><div class="big">'+esc(cur?cur.label:'—')+'</div><p>'+(cur?(cur.priority?'<span class="tag">'+L('أولوية','Priority')+'</span> ':'')+esc(cur.channel):L('الشباك فاضي','Counter is free'))+'</p><div class="row" style="justify-content:center">'+(cur?'<button class="btn gold" data-fin="served">'+L('تم','Served')+'</button><button class="btn line" style="color:#fff" data-fin="skipped">'+L('ما حضرش','No-show')+'</button>':'')+'<button class="btn '+(cur?'line':'gold')+'" '+(cur?'style="color:#fff"':'')+' id="next" '+(ord.length?'':'disabled')+'>'+L('نادي التالي','Call next')+(ord[0]?' · '+esc(ord[0].label):'')+'</button></div></div>'+
+ '<div class="card"><b>'+L('النهارده','Today')+':</b> '+L('مستني','waiting')+' '+NX.order(q).length+' · '+L('اتخدم','served')+' '+q.filter(t=>t.status==='served').length+' · '+L('ما حضرش','no-show')+' '+q.filter(t=>t.status==='skipped').length+(avg?' · '+avg.toFixed(1)+' '+L('دقيقة/شخص','min each'):'')+'</div>'+
+ '<div class="card"><h3>'+L('تذكرة على الباب','Walk-in ticket')+'</h3><p class="small mut">'+L('للي جه من غير حجز. بيدخل نفس الطابور بالترتيب.','For people who came without booking. Joins the same line in order.')+'</p><div class="row">'+b.services.map(s=>'<button class="btn line" data-walk="'+esc(s.code)+'">'+esc(nm(s))+'</button>').join('')+'</div>'+(lastWalk?'<div style="margin-top:12px;text-align:center"><div class="big" style="font-size:56px">'+esc(lastWalk.label)+'</div><p class="small">'+L('قدامه','Ahead')+' '+lastWalk.ahead+'</p><button class="btn line noprint" id="print">'+L('اطبع التذكرة','Print ticket')+'</button></div>':'')+'</div></div>'+
+ '<div class="card"><h3>'+L('الطابور','Queue')+' ('+ord.length+')</h3><p class="small mut">'+L('الأولوية بتقدّم التذكرة، والسبب مش بيتسجل. كل تغيير بيتسجل في السجل.','Priority moves a ticket ahead; no reason is stored. Every change is logged.')+'</p><div class="list">'+(ord.length?ord.map((t,i)=>'<div class="item"><span>'+(i+1)+'.</span><span class="lbl">'+esc(t.label)+'</span><span class="small mut" style="flex:1">'+esc(t.channel)+' · '+hm(t.created_at)+'</span><button class="btn '+(t.priority?'gold':'line')+'" style="min-height:38px" data-pri="'+t.id+'" data-on="'+(t.priority?0:1)+'">'+(t.priority?L('أولوية ✓','Priority ✓'):L('أولوية','Priority'))+'</button></div>').join(''):'<p class="mut">'+L('مفيش حد مستني.','Nobody is waiting.')+'</p>')+'</div></div></div>';
+}
+main.addEventListener('change',e=>{if(e.target.id==='sb'){B=e.target.value;ls.set('nx_st_b',B);C=1;SV='';hdr();refresh()}if(e.target.id==='sc'){C=+e.target.value;ls.set('nx_st_c',C);e.target.blur();draw()}if(e.target.id==='ss'){SV=e.target.value;ls.set('nx_st_s',SV);e.target.blur();draw()}});
+main.addEventListener('click',async e=>{const x=e.target.closest('button');if(!x||busy)return;busy=true;try{
+ if(x.id==='next'){const {data,error}=await sb.rpc('call_next',{p_branch:B,p_counter:C,p_service:SV||null});if(error)throw error;if(data&&data[0]){NX.notify(data[0].id)}}
+ if(x.dataset.fin){const cur=q.find(t=>t.status==='called'&&t.counter===C);if(cur){const {error}=await sb.rpc('finish_ticket',{p_ticket:cur.id,p_status:x.dataset.fin});if(error)throw error}}
+ if(x.dataset.pri){const {error}=await sb.rpc('set_priority',{p_ticket:x.dataset.pri,p_on:x.dataset.on==='1'});if(error)throw error}
+ if(x.dataset.walk){const {data,error}=await sb.rpc('take_ticket',{p_branch:B,p_service:x.dataset.walk,p_channel:'walkin'});if(error)throw error;lastWalk=data[0]}
+ if(x.id==='print'){window.print()}
+}catch(err){NX.toast(NX.errText(err))}finally{busy=false}refresh()});
+}
+</script>
+</body></html>
