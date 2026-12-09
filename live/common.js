@@ -22,14 +22,17 @@ window.NX = (() => {
     if (error) throw error; return data;
   }
   // line order: priority first, then arrival
-  const order = (list) => list.filter((t) => t.status === "waiting").sort((a, b) => (Number(b.priority) - Number(a.priority)) || a.seq - b.seq);
+  const order = (list) => list.filter((t) => t.status === "waiting").sort((a, b) => ((b.level || 0) - (a.level || 0)) || (Number(b.priority) - Number(a.priority)) || a.seq - b.seq);
+  // doctor status per clinic, today only
+  async function doctors(branch) { const { data } = await sb.from("service_status").select("*").eq("branch_id", branch); return (data || []).filter((x) => x.day === today()); }
+  const lvlName = (n) => [L("عادي", "Normal"), L("أولوية", "Priority"), L("عاجل", "Urgent")][n || 0];
   function setupNotice(el) { el.innerHTML = `<div class="warn">${L("الصفحة دي لسه مش متوصلة بقاعدة البيانات. لازم نحط عنوان Supabase والمفتاح العام في config.js.", "This page is not connected to the database yet. The Supabase address and public key go in config.js.")}</div>`; }
   function errText(e) { return (e && (e.message || e.error_description)) || String(e); }
-  async function notify(ticketId) {
+  async function notify(ticketId, extra) {
     try { const { data } = await sb.auth.getSession(); const tok = data.session?.access_token; if (!tok) return;
-      await fetch(`${cfg.url}/functions/v1/${cfg.fn || "whatsapp"}/notify`, { method: "POST", headers: { Authorization: `Bearer ${tok}`, apikey: cfg.anonKey, "Content-Type": "application/json" }, body: JSON.stringify({ ticket_id: ticketId }) });
+      await fetch(`${cfg.url}/functions/v1/${cfg.fn || "whatsapp"}/notify`, { method: "POST", headers: { Authorization: `Bearer ${tok}`, apikey: cfg.anonKey, "Content-Type": "application/json" }, body: JSON.stringify(extra || { ticket_id: ticketId }) });
     } catch (e) { console.warn("notify failed", e); }
   }
   let ac = null; function beep() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .7); o.start(); o.stop(ac.currentTime + .7); } catch (e) {} }
-  return { cfg, ready, sb, L, esc, hm, today, ls, setLang, get lang() { return lang; }, toast, places, queue, order, setupNotice, errText, notify, beep };
+  return { cfg, ready, sb, L, esc, hm, today, ls, setLang, get lang() { return lang; }, toast, places, queue, order, doctors, lvlName, setupNotice, errText, notify, beep };
 })();

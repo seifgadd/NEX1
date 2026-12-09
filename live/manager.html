@@ -5,12 +5,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css"><link rel="icon" href="../icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script>
 </head><body>
-<div class="bar"><a class="logo" href="../">NEX1</a><b id="ttl"></b><div class="sp"><button id="lang"></button><button id="out" hidden></button></div></div>
+<div class="bar"><a class="logo" href="../">NEX1</a><b id="ttl"></b><div class="sp"><a class="b" href="officials.html" id="off"></a><button id="lang"></button><button id="out" hidden></button></div></div>
 <main class="wrap" id="main"></main>
 <script>
 {
 const {sb,L,esc,hm}=NX;const main=document.getElementById('main');let P=[],B=null,D=NX.today(),rows=[],tks=[],ver=null;
-function hdr(){document.getElementById('ttl').textContent=L('لوحة المدير','Manager dashboard');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('out').textContent=L('خروج','Sign out')}
+function hdr(){document.getElementById('ttl').textContent=L('لوحة المدير','Manager dashboard');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('out').textContent=L('خروج','Sign out');document.getElementById('off').textContent=L('لوحة المسؤولين','Officials view')}
 document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
 document.getElementById('out').onclick=async()=>{await sb.auth.signOut();location.reload()};
 hdr();
@@ -21,7 +21,7 @@ function login(){main.innerHTML='<form class="card" id="lf" style="max-width:420
 async function load(){ver=null;const r=await sb.from('log').select('*').eq('branch_id',B).eq('day',D).order('id');if(r.error){main.innerHTML='<div class="warn">'+esc(NX.errText(r.error))+'</div>';return}rows=r.data;
  tks=D===NX.today()?await NX.queue(B):[];draw()}
 const nm=x=>L(x.name_ar,x.name_en);
-function draw(){const iss=rows.filter(r=>r.kind==='issued'),cal=rows.filter(r=>r.kind==='called'),srv=rows.filter(r=>r.kind==='served'),skp=rows.filter(r=>r.kind==='skipped'),can=rows.filter(r=>r.kind==='cancelled'),pri=rows.filter(r=>r.kind==='priority_on');
+function draw(){const iss=rows.filter(r=>r.kind==='issued'),cal=rows.filter(r=>r.kind==='called'),srv=rows.filter(r=>r.kind==='served'),skp=rows.filter(r=>r.kind==='skipped'),can=rows.filter(r=>r.kind==='cancelled'),pri=rows.filter(r=>r.kind==='priority_on'||r.kind==='level_1'||r.kind==='level_2');
  const byT={};rows.forEach(r=>{(byT[r.ticket_id]=byT[r.ticket_id]||{})[r.kind]=r.at});const waits=Object.values(byT).filter(x=>x.issued&&x.called).map(x=>(new Date(x.called)-new Date(x.issued))/60000);const avgW=waits.length?(waits.reduce((a,b)=>a+b,0)/waits.length):0;
  const ch={};iss.forEach(r=>{const c=r.detail.split(' ')[1]||'';ch[c]=(ch[c]||0)+1});
  const hours={};iss.forEach(r=>{const h=new Date(r.at).toLocaleString('en-GB',{hour:'2-digit',hour12:false,timeZone:'Africa/Cairo'});hours[h]=(hours[h]||0)+1});const hk=Object.keys(hours).sort();const mx=Math.max(1,...Object.values(hours));

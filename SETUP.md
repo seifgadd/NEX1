@@ -19,3 +19,11 @@ The marketing site and simulator are `index.html`. The real, working MVP is in `
 6. Meta app > WhatsApp > Configuration: callback URL `https://<project>.supabase.co/functions/v1/whatsapp`, verify token = `WA_VERIFY_TOKEN`, subscribe to `messages`.
 
 Secrets never go in this repository.
+
+## Update 3 (triage, doctor alerts, leave-home alerts, officials dashboard)
+1. Supabase > SQL Editor > New query: paste all of `supabase/update-03-phases.sql`, press Run. Safe to run twice.
+2. Supabase > Edge Functions > swift-processor > Code: replace everything with `supabase/functions/whatsapp/index.ts`, press Deploy.
+3. New pages: `live/officials.html` (managers only: heat map, branch table, CSV).
+
+New WhatsApp words: "ورق"/"papers" (documents), "تاني"/"rebook" (cancel and rebook at the end of the line, or book the last service again), "بعيد 30"/"away 30" (trip minutes; the bot says when to leave home). After booking, a plain number sets the trip minutes.
+Staff page: Priority / Urgent buttons on each ticket (urgent is called first; no reason stored), and for hospitals a "Doctor arrived" button per clinic that alerts everyone booked.
