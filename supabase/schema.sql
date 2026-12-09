@@ -180,6 +180,12 @@ drop policy if exists "staff read own row" on staff; create policy "staff read o
 drop policy if exists "managers read log" on log; create policy "managers read log" on log for select using (is_manager() or is_staff(branch_id));
 revoke all on tickets, ticket_contacts, wa_sessions, log from anon, authenticated;
 grant select on log to authenticated;
+grant usage on schema public to anon, authenticated, service_role;
+grant select on branches, services to anon, authenticated;
+grant select on staff to authenticated;
+grant all on all tables in schema public to service_role;
+grant usage, select on all sequences in schema public to service_role;
+grant execute on all functions in schema public to service_role;
 grant select on public_tickets to anon, authenticated;
 revoke execute on function take_ticket(text,text,text,text) from public;
 grant execute on function take_ticket(text,text,text,text) to anon, authenticated, service_role;
