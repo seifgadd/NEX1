@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEX1 | احجز دورك في المستشفيات والمرور والبنوك والتأمينات</title>
-<meta name="claude:search" content="NEX1 is one queue and booking app for Egypt covering hospital outpatient clinics, traffic units, banks, social insurance offices and the real estate registry, with a website, citizen app, staff console and waiting-hall screen. People take a ticket by simulated WhatsApp, see the papers to bring, get live alerts such as the doctor arriving, cancel and rebook in one tap, and check a fair-line log. Arabic first with English, deep emerald and gold. Also called a queue management system or e-ticketing.">
+<meta name="claude:search" content="NEX1 is a virtual waiting room and booking app for Egypt that mirrors a branch's live queue screen on your phone, launching with hospital clinics, traffic units, banks, social insurance and the real estate registry, with a website, citizen app, staff console and waiting-hall screen. People take a ticket by simulated WhatsApp, see the papers to bring, get live alerts such as the doctor arriving, cancel and rebook in one tap, and check a fair-line log. Arabic first with English, deep emerald and gold. Also called a queue management system or e-ticketing.">
 <meta name="theme-color" content="#0b3d2e">
 <meta name="description" content="NEX1: تطبيق واحد تحجز بيه دورك في المستشفيات والمرور والبنوك والتأمينات والشهر العقاري في مصر. One app to book your turn at hospitals, traffic units, banks, social insurance and the real estate registry in Egypt.">
 <link rel="canonical" href="https://seifgadd.github.io/NEX1/">
@@ -53,7 +53,7 @@ button{cursor:pointer}
 .mut{color:var(--mut)}
 .small{font-size:14px}
 .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--goldi);white-space:nowrap}
-.tag.now{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.tag.tnow{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
 .sim{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:6px;border:1px dashed currentColor;color:var(--goldi);white-space:nowrap}
 .nav{position:sticky;top:0;z-index:20;background:var(--em);color:#fff;padding:10px max(5vw,16px);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:22px;text-decoration:none;color:#fff;direction:ltr}
@@ -130,6 +130,38 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
 .eco div{border:1.5px dashed var(--line);border-radius:16px;padding:16px}
 .eco h3{font-size:17px;margin:6px 0}
 .eco p{margin:0;font-size:15px;color:var(--mut)}
+.jgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:22px}
+.jph{width:270px;margin-inline:auto;border-radius:34px;background:#0d1512;padding:10px;box-shadow:0 24px 50px #0005}
+.jph .scr{border-radius:26px;overflow:hidden;background:#06231a;color:#fff;padding:14px;display:grid;gap:10px}
+.jph .live{font-size:12.5px;color:#a9cbbd;display:flex;gap:6px;align-items:center}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.trio div{background:#ffffff14;border-radius:12px;padding:10px 4px}
+.trio b{display:block;font-size:26px;direction:ltr;line-height:1.1}
+.trio span{font-size:12px;color:#cfe3da}
+.trio .me{background:var(--gold);color:#1b1607}
+.trio .me span{color:#3b3011}
+.mctr{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px}
+.mctr div{background:#ffffff0f;border-radius:10px;padding:6px;text-align:center;font-size:12px;color:#cfe3da}
+.mctr b{display:block;font-size:18px;color:#fff;direction:ltr}
+.mctr div.hot{outline:2px solid var(--gold)}
+.jsteps{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:j}
+.jsteps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:8px 0;position:relative}
+.jsteps li::before{counter-increment:j;content:counter(j);width:40px;height:40px;border-radius:50%;background:var(--em);color:#fff;display:grid;place-items:center;font-weight:700}
+.jsteps li:last-child::before{background:var(--gold);color:#1b1607}
+.jsteps b{display:block}
+.jsteps span{color:var(--mut);font-size:15px}
+.pil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.pil>div{border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pil>div.on{border:2px solid var(--em2);background:var(--card)}
+.pil .ic{width:46px;height:46px;border-radius:12px;background:var(--em);display:grid;place-items:center}
+.pil .ic svg{width:26px;height:26px}
+.pil h3{margin:4px 0 0;font-size:18px}
+.pil p{margin:0;font-size:15px;color:var(--mut)}
+.pil .tag{align-self:flex-start}
+.mirror{background:#06231a;color:#fff;border-radius:16px;padding:14px;display:grid;gap:10px}
+.mirror .hd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#a9cbbd;flex-wrap:wrap}
+@media(max-width:860px){.jgrid{grid-template-columns:minmax(0,1fr)}.pil{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.pil{grid-template-columns:minmax(0,1fr)}}
 /* app */
 .view[hidden]{display:none!important}
 .appwrap{min-height:100svh;background:var(--card);display:flex;justify-content:center}
@@ -237,7 +269,7 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
 <nav class="nav">
   <a class="logo" href="#" aria-label="NEX1"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#0b3d2e"/><circle cx="30" cy="16" r="3.5" fill="#0b3d2e"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a>
   <div class="links">
-    <button class="hide" data-go="how"><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></button>
+    <button class="hide" data-go="how"><span lang="ar">غرفة الانتظار</span><span lang="en">Waiting room</span></button>
     <button class="hide" data-go="sectors"><span lang="ar">القطاعات</span><span lang="en">Sectors</span></button>
     <button class="hide" data-go="feats"><span lang="ar">المميزات</span><span lang="en">Features</span></button>
     <button class="hide" data-go="inst"><span lang="ar">للجهات</span><span lang="en">For institutions</span></button>
@@ -285,12 +317,27 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
 </div></section>
 
 <section class="band" id="how" style="background:var(--card)"><div class="wrap">
- <h2><span lang="ar">3 خطوات، من واتساب للشباك</span><span lang="en">Three steps, from WhatsApp to the counter</span></h2>
- <div class="steps">
-  <div class="step"><div class="art"><svg width="70" height="70" viewBox="0 0 70 70"><rect x="16" y="4" width="38" height="62" rx="8" fill="#fff"/><rect x="21" y="14" width="22" height="9" rx="4" fill="#d9fdd3"/><rect x="27" y="27" width="22" height="13" rx="4" fill="#c9a961"/><rect x="21" y="44" width="18" height="8" rx="4" fill="#d9fdd3"/></svg></div><span class="num">1</span><h3><span lang="ar">ابعت "دور"</span><span lang="en">Send "ticket"</span></h3><p class="mut"><span lang="ar">على واتساب NEX1، اختار المكان والخدمة. أو احجز من الموقع.</span><span lang="en">On NEX1's WhatsApp, pick the place and service. Or book on the website.</span></p></div>
-  <div class="step"><div class="art"><svg width="120" height="70" viewBox="0 0 120 70"><g fill="#fff"><circle cx="14" cy="30" r="8"/><circle cx="38" cy="30" r="8"/><circle cx="62" cy="30" r="8"/></g><circle cx="88" cy="30" r="10" fill="#c9a961"/><g fill="#ffffff66"><rect x="6" y="42" width="16" height="20" rx="6"/><rect x="30" y="42" width="16" height="20" rx="6"/><rect x="54" y="42" width="16" height="20" rx="6"/></g><rect x="78" y="44" width="20" height="22" rx="7" fill="#c9a961"/></svg></div><span class="num">2</span><h3><span lang="ar">تابع دورك لايف</span><span lang="en">Follow your turn live</span></h3><p class="mut"><span lang="ar">تشوف قدامك كام واحد والوقت المتوقع، وفرد من عيلتك يقدر يمسك الدور عنك.</span><span lang="en">See how many are ahead and the expected wait. A family member can hold the turn for you.</span></p></div>
-  <div class="step"><div class="art"><svg width="70" height="70" viewBox="0 0 70 70"><path d="M35 8c-11 0-18 8-18 19v12l-6 9h48l-6-9V27c0-11-7-19-18-19z" fill="#c9a961"/><circle cx="35" cy="56" r="6" fill="#fff"/></svg></div><span class="num">3</span><h3><span lang="ar">انزل في الوقت الصح</span><span lang="en">Leave at the right time</span></h3><p class="mut"><span lang="ar">هنبعتلك لما يفضل 3 قدامك، وتاني لما دورك ييجي ورقم الشباك.</span><span lang="en">We message you when 3 are left, and again when it's your turn, with the counter number.</span></p></div>
+ <h2><span lang="ar">غرفة الانتظار الافتراضية</span><span lang="en">The virtual waiting room</span></h2>
+ <p class="mut" style="max-width:46em"><span lang="ar">بدل ما تقف في صالة زحمة، شاشة الانتظار اللي جوه الفرع بتظهر على موبايلك لايف. تستنى في أي حتة بره، وتدخل في الوقت المظبوط.</span><span lang="en">Instead of standing in a crowded hall, the waiting screen inside the branch shows live on your phone. You wait anywhere outside and walk in right on time.</span></p>
+ <div class="jgrid">
+  <div class="jph" aria-hidden="true"><div class="scr">
+   <div class="live"><span class="dot live"></span><span lang="ar">شاشة الفرع لايف · بنك – فرع الدقي</span><span lang="en">Live branch screen · Bank – Dokki</span></div>
+   <div class="trio"><div><b>#42</b><span lang="ar">بيتخدم الآن</span><span lang="en">Now serving</span></div><div class="me"><b>#47</b><span lang="ar">رقمك</span><span lang="en">Your number</span></div><div><b>5</b><span lang="ar">قدامك</span><span lang="en">Ahead of you</span></div></div>
+   <div class="mctr"><div class="hot"><b>#42</b><span lang="ar">شباك 1</span><span lang="en">Counter 1</span></div><div><b>#41</b><span lang="ar">شباك 2</span><span lang="en">Counter 2</span></div><div><b>#40</b><span lang="ar">شباك 3</span><span lang="en">Counter 3</span></div></div>
+   <div style="background:#ffffff14;border-radius:12px;padding:10px;font-size:13px"><span lang="ar">قرّب دورك: فاضل 5 قدامك، حوالي 12 دقيقة. ابدأ اتحرك.</span><span lang="en">Your turn is close: 5 ahead, about 12 min. Start heading over.</span></div>
+   <div style="font-size:12px;color:#a9cbbd"><span lang="ar">مثال للتوضيح</span><span lang="en">Illustrative example</span></div>
+  </div></div>
+  <ol class="jsteps">
+   <li><div><b><span lang="ar">ادخل</span><span lang="en">Access</span></b><span lang="ar">افتح التطبيق أو الموقع، أو ابعت "دور" على واتساب.</span><span lang="en">Open the app or website, or send "ticket" on WhatsApp.</span></div></li>
+   <li><div><b><span lang="ar">اختار</span><span lang="en">Select</span></b><span lang="ar">اختار الجهة والفرع والخدمة، وشوف الورق المطلوب.</span><span lang="en">Choose the service entity, the branch and the service, and see the papers you need.</span></div></li>
+   <li><div><b><span lang="ar">شوف شاشة الفرع</span><span lang="en">Mirror</span></b><span lang="ar">نفس شاشة الانتظار اللي جوه الفرع، لايف على موبايلك.</span><span lang="en">The same waiting screen that hangs inside the branch, live on your phone.</span></div></li>
+   <li><div><b><span lang="ar">تابع اللي بيتخدم</span><span lang="en">Track current</span></b><span lang="ar">تعرف الرقم اللي على الشباك دلوقتي.</span><span lang="en">See the ticket number being served at the window now.</span></div></li>
+   <li><div><b><span lang="ar">تابع مكانك</span><span lang="en">Track position</span></b><span lang="ar">رقمك، وكام واحد بالظبط قدامك.</span><span lang="en">Your number, and exactly how many people are ahead of you.</span></div></li>
+   <li><div><b><span lang="ar">تنبيه ذكي</span><span lang="en">Smart alert</span></b><span lang="ar">رسالة أوتوماتيك لما دورك يقرب، ولما الدكتور يوصل.</span><span lang="en">An automatic message when your turn is close, and when the doctor arrives.</span></div></li>
+   <li><div><b><span lang="ar">ادخل في ميعادك</span><span lang="en">Arrive on time</span></b><span lang="ar">تستنى مرتاح بره، وتدخل مع دورك بالظبط.</span><span lang="en">Wait comfortably outside and walk in right when your turn comes.</span></div></li>
+  </ol>
  </div>
+ <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="#app"><span lang="ar">جرّب غرفة الانتظار</span><span lang="en">Try the waiting room</span></a></div>
 </div></section>
 
 <section class="band" id="sectors"><div class="wrap">
@@ -308,10 +355,9 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
 </div></section>
 
 <section class="band" id="eco"><div class="wrap">
- <h2><span lang="ar">بعد كده: منظومة كاملة</span><span lang="en">Next: a whole ecosystem</span></h2>
- <p class="mut"><span lang="ar">نفس التطبيق ونفس الحساب، وكل ما قطاع جديد ينضم، يبقى طابور أقل في حياتك.</span><span lang="en">Same app, same account. Every sector that joins is one less line in your life.</span></p>
- <div class="hub" id="hub"></div>
- <div class="eco" id="ecoList"></div>
+ <h2><span lang="ar">8 قطاعات تغطيها المنصة</span><span lang="en">Eight sectors on one platform</span></h2>
+ <p class="mut" style="max-width:46em"><span lang="ar">نبدأ بالخمس قطاعات اللي فوق، وبعدها نكبر لكل مكان فيه طابور. نفس التطبيق ونفس الحساب.</span><span lang="en">We launch with the five sectors above, then grow to every place with a line. Same app, same account.</span></p>
+ <div class="pil" id="pilList"></div>
 </div></section>
 
 <section class="band" style="background:var(--card)"><div class="wrap two">
@@ -637,16 +683,19 @@ function renderSite(){
  ['قائمة الورق قبل الزيارة','Pre-visit document checklist','تعرف كل الورق المطلوب وتعلّم على اللي جهزته قبل ما تنزل، فمترجعش عشان ورقة ناقصة.','See every paper you need and tick off what is ready before you leave, so you are never turned away.'],
  ['تنبيهات لحظية ذكية','Smart live notifications','"الدكتور وصل العيادة"، "فاضل 3 قدامك"، "دورك جه، شباك 2". على واتساب وفي التطبيق.','"The doctor has arrived", "3 people left", "Your turn, counter 2". On WhatsApp and in the app.'],
  ['إلغاء وتغيير بضغطة','One-tap cancel and rebook','مش هتلحق؟ اعتذر بضغطة، دورك يروح للي بعدك، واحجز غيره على طول.','Can\'t make it? Apologise in one tap, your place goes to the next person, and you rebook straight away.']];
- $('#featList').innerHTML=F.map(f=>`<div class="feat core"><span class="tag now">${L('شغالة دلوقتي','Working now')}</span><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');
+ $('#featList').innerHTML=F.map(f=>`<div class="feat core"><span class="tag tnow">${L('شغالة دلوقتي','Working now')}</span><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');
  const M=[['now','تذاكر من واتساب من غير تطبيق','WhatsApp tickets, no app needed'],['now','فرد من العيلة يمسك دورك','A family member holds your turn'],['now','ضمان الدور العادل (سجل ضد التلاعب)','Fair-line guarantee (tamper-proof log)'],['now','شاشة موظف وشاشة صالة على كمبيوتر المكتب','Staff console and hall screen on the office PC'],['2','أولوية للطوارئ وكبار السن والحوامل','Priority for emergencies, elderly and pregnant'],['3','فحص الورق من صورة بالذكاء الاصطناعي','AI paper check from a photo'],['3','احجز بصوتك بالمصري','Voice booking in Egyptian Arabic'],['3','تنبيه "انزل دلوقتي" حسب زحمة الطريق','Leave-home alert based on traffic'],['4','خريطة الزحمة للمسؤولين','Crowd heat map for officials']];
- $('#moreList').innerHTML=M.map(m=>`<div><span class="tag ${m[0]==='now'?'now':''}">${m[0]==='now'?L('دلوقتي','Now'):L('مرحلة '+m[0],'Phase '+m[0])}</span><span>${L(m[1],m[2])}</span></div>`).join('');
- $('#hub').innerHTML=`<span class="core1">NEX1</span>`+SEC.map(x=>`<span class="c">${L(x[1],x[2])}</span>`).join('')+`<span class="small" style="color:#cfe3da;margin-inline-start:auto">${L('القطاعات الخمسة في أول نسخة','The five sectors in the first version')}</span>`;
- const E=[['الحكومة والسجل المدني','Government and civil registry','الجوازات، السجل التجاري، مكاتب الضرائب، التصاريح الأمنية.','Passports, commercial registry, tax offices, security clearances.'],
- ['السيارات والنقل','Automotive and transport','صيانة التوكيلات، الفحص الفني، شحن العربيات الكهربا.','Dealership maintenance, technical inspections, EV charging.'],
- ['الرعاية الصحية','Healthcare','مراكز الأشعة، المعامل، العيادات التخصصية، الغسيل الكلوي.','Radiology centres, labs, specialised clinics, dialysis.'],
- ['الاتصالات والبريد والمرافق','Telecom, post and utilities','فروع شركات المحمول، البريد المصري، الكهربا والغاز والمية.','Mobile operator branches, Egypt Post, electricity, gas and water companies.'],
- ['التعليم والسفر والتجزئة والترفيه','Education, travel, retail and entertainment','شؤون الطلبة في الجامعات، مراكز التأشيرات والبصمة، الأندية الرياضية.','University student affairs, visa and biometric centres, sports clubs.']];
- $('#ecoList').innerHTML=E.map(e=>`<div><span class="tag">${L('توسّع قادم','Coming next')}</span><h3>${L(e[0],e[1])}</h3><p>${L(e[2],e[3])}</p></div>`).join('');
+ $('#moreList').innerHTML=M.map(m=>`<div><span class="tag ${m[0]==='now'?'tnow':''}">${m[0]==='now'?L('دلوقتي','Now'):L('مرحلة '+m[0],'Phase '+m[0])}</span><span>${L(m[1],m[2])}</span></div>`).join('');
+ const ic2={gov:'<path d="M3 21h18M4 10h16M12 3l8 5H4zM6 10v9M10 10v9M14 10v9M18 10v9" stroke="#c9a961" stroke-width="2" fill="none" stroke-linecap="round"/>',bank:'<rect x="2" y="6" width="20" height="13" rx="2" stroke="#c9a961" stroke-width="2" fill="none"/><path d="M2 10h20M6 15h4" stroke="#c9a961" stroke-width="2"/>',med:'<path d="M12 4v16M4 12h16" stroke="#c9a961" stroke-width="4" stroke-linecap="round"/>',tel:'<rect x="7" y="2" width="10" height="20" rx="2" stroke="#c9a961" stroke-width="2" fill="none"/><path d="M10 18h4" stroke="#c9a961" stroke-width="2"/>',com:'<path d="M14 6a4 4 0 0 0 5 5l-8 8a2 2 0 0 1-3-3l8-8z" stroke="#c9a961" stroke-width="2" fill="none" stroke-linejoin="round"/>',edu:'<path d="M2 9l10-5 10 5-10 5z" stroke="#c9a961" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M6 11v5c3 2 9 2 12 0v-5" stroke="#c9a961" stroke-width="2" fill="none"/>',utl:'<path d="M13 2L5 13h6l-1 9 8-11h-6z" stroke="#c9a961" stroke-width="2" fill="none" stroke-linejoin="round"/>',pub:'<rect x="3" y="6" width="18" height="13" rx="2" stroke="#c9a961" stroke-width="2" fill="none"/><path d="M3 7l9 6 9-6" stroke="#c9a961" stroke-width="2" fill="none"/>'};
+ const PI=[['gov',1,'حكومي','Government','الشهر العقاري، المرور، التأمينات والمعاشات، والأحوال المدنية.','Real estate registry (Shahr Aqari), Traffic Department, social insurance and pensions, civil status.'],
+ ['bank',1,'بنوك','Banking','البنوك ومراكز خدمة العملاء.','Banks and customer service centres.'],
+ ['med',1,'طبي','Medical','المستشفيات والعيادات والمعامل.','Hospitals, clinics and labs.'],
+ ['tel',0,'اتصالات','Telecom','فروع شركات المحمول والإنترنت.','Mobile and internet operator branches.'],
+ ['com',0,'تجاري','Commercial','مراكز صيانة السيارات والأجهزة.','Car maintenance and appliance repair centres.'],
+ ['edu',0,'تعليمي','Educational','الجامعات وشؤون الطلبة.','Universities and student affairs.'],
+ ['utl',0,'مرافق','Utilities','شركات الكهربا والمية والغاز الطبيعي.','Electricity, water and natural gas companies.'],
+ ['pub',0,'خدمات عامة','Public services','مكاتب البريد ومراكز خدمة المواطنين.','Post offices and citizen service centres.']];
+ $('#pilList').innerHTML=PI.map(x=>`<div class="${x[1]?'on':''}"><div class="ic"><svg viewBox="0 0 24 24">${ic2[x[0]]}</svg></div><span class="tag ${x[1]?'tnow':''}">${x[1]?L('في الإطلاق','At launch'):L('التوسع الجاي','Next expansion')}</span><h3>${L(x[2],x[3])}</h3><p>${L(x[4],x[5])}</p></div>`).join('');
  let prev='000000000000';$('#chainDemo').innerHTML=['A-041','A-042','B-017','A-043'].map((x,i)=>{const h=H(i+x+prev);const s=`<div class="blk"><b>${x}</b><code>prev ${prev.slice(0,6)}</code><br><code>#${h.slice(0,6)}</code></div>`;prev=h;return (i?'<span class="lnk"></span>':'')+s}).join('');
 }
 function placeCard(p){
@@ -678,7 +727,7 @@ function renderApp(){
  if(tab==='wa'){if(!pg.querySelector('.chat')){pg.innerHTML=`<div class="chat"><div class="top"><i>N1</i><div><b>NEX1</b><br><small>${L('واتساب','WhatsApp')} <span class="sim" style="color:#fff">${L('محاكاة','simulated')}</span></small></div></div><div class="msgs" id="msgs"></div><div class="qr" id="qr"></div><form id="waf"><input id="wa-in" autocomplete="off" placeholder="${L('اكتب رسالة','Type a message')}"><button aria-label="send">➤</button></form></div>`}renderChat();return}
  if(tab==='home'){
   const a=myActive();
-  let h=`<div><h2 style="font-size:26px;margin:0">${L('احجز دورك','Take your turn')}</h2><p class="mut small" style="margin:0">${L('الأماكن أمثلة للتجربة.','Places are examples for testing.')}</p></div>`;
+  let h=`<div><h2 style="font-size:26px;margin:0">${L('احجز دورك','Take your turn')}</h2><p class="mut small" style="margin:0">${L('اختار الفرع وشوف شاشته لايف، واستنى في أي حتة. الأماكن أمثلة للتجربة.','Pick a branch, watch its screen live, and wait anywhere. Places are examples for testing.')}</p></div>`;
   if(a){const s=status(a);h+=`<button class="place" data-tab="ticket" style="background:var(--em);color:#fff;border:0"><div class="r"><b>${L('دورك','Your ticket')} <span style="direction:ltr;display:inline-block">${s.label}</span></b><span>${a.st==='c'?L('دورك جه!','Your turn!'):L(`قدامك ${N(s.ahead)}`,`${s.ahead} ahead`)}</span></div><span class="small" style="color:#cfe3da">${esc(pName(s.q.p))}</span></button>`}
   h+=`<div class="acts2"><button class="btn" data-tab="wa">${L('احجز من واتساب','Book on WhatsApp')}</button><button class="btn line" data-track>${L('تابع دور حد بكود','Follow a turn by code')}</button></div>`;
   h+=`<div class="chips">${[['all','الكل','All'],...SEC].map(f=>`<button class="chip ${filt===f[0]?'on':''}" data-filt="${f[0]}">${L(f[1],f[2])}</button>`).join('')}</div>`;
@@ -686,7 +735,7 @@ function renderApp(){
   const tr=trk.map(id=>T().find(t=>t.id===id)).filter(t=>t&&PL(t.pid)&&(t.st==='w'||t.st==='c'));
   if(tr.length)h+=`<h3>${L('أدوار بتتابعها','Turns you follow')}</h3>`+tr.map(t=>ticketCard(t,false)).join('');
   pg.innerHTML=h;return}
- if(tab==='ticket'){const a=myActive()||myLast();pg.innerHTML=a?ticketCard(a,true)+(a.st==='s'||a.st==='x'?(a.st==='x'?`<button class="btn gold" data-again="${a.pid}|${a.svc}">${L('احجز نفس الخدمة تاني بضغطة','Rebook the same service in one tap')}</button>`:'')+`<button class="btn" data-tab="home">${L('احجز دور جديد','Take a new ticket')}</button>`:`<p class="small mut">${L('هنبعتلك على واتساب لما يفضل 3 قدامك، ولما دورك ييجي. تنبيه "انزل دلوقتي" حسب زحمة الطريق جاي في المرحلة 3.','We message you on WhatsApp at 3 left and when your turn comes. A leave-home alert based on traffic comes in phase 3.')}</p>`):`<div class="empty"><p>${L('معندكش دور دلوقتي.','You have no ticket yet.')}</p><button class="btn" data-tab="home">${L('احجز دور','Take a ticket')}</button></div>`;return}
+ if(tab==='ticket'){const a=myActive()||myLast();pg.innerHTML=a?ticketCard(a,true)+(a.st==='w'||a.st==='c'?mirror(a.pid,a):'')+(a.st==='s'||a.st==='x'?(a.st==='x'?`<button class="btn gold" data-again="${a.pid}|${a.svc}">${L('احجز نفس الخدمة تاني بضغطة','Rebook the same service in one tap')}</button>`:'')+`<button class="btn" data-tab="home">${L('احجز دور جديد','Take a new ticket')}</button>`:`<p class="small mut">${L('هنبعتلك على واتساب لما يفضل 3 قدامك، ولما دورك ييجي. تنبيه "انزل دلوقتي" حسب زحمة الطريق جاي في المرحلة 3.','We message you on WhatsApp at 3 left and when your turn comes. A leave-home alert based on traffic comes in phase 3.')}</p>`):`<div class="empty"><p>${L('معندكش دور دلوقتي.','You have no ticket yet.')}</p><button class="btn" data-tab="home">${L('احجز دور','Take a ticket')}</button></div>`;return}
  if(tab==='log'){
   const a=myActive()||myLast();const pid=logPid||(a?a.pid:P[0].id);const q=Q(pid);
   let rows=chain(q.all);if(tamper&&rows.length>3){const i=Math.floor(rows.length/2);rows=rows.map(r=>Object.assign({},r,{t:Object.assign({},r.t)}));const tmp=rows[i].t.t;rows[i].t.t=rows[i-1].t.t-60000;rows[i-1].t.t=tmp}
@@ -699,6 +748,9 @@ function renderApp(){
  }
 }
 let logPid=null,tamper=false;
+function mirror(pid,mine){const q=Q(pid),p=q.p,h=p.k==='hosp';const cur=c=>q.called.find(t=>t.ctr===c);const last=q.called.slice().sort((a,b)=>b.ct-a.ct)[0];
+ let trio='';if(mine&&mine.st==='w'){const s=status(mine);const now1=q.called.filter(x=>!h||x.svc===mine.svc).sort((a,b)=>b.ct-a.ct)[0];trio=`<div class="trio"><div><b>${now1?lab(now1):'–'}</b><span>${L('بيتخدم الآن','Now serving')}</span></div><div class="me"><b>${s.label}</b><span>${L('رقمك','Your number')}</span></div><div><b>${N(s.ahead)}</b><span>${L('قدامك','Ahead of you')}</span></div></div>`}
+ return `<div class="mirror"><div class="hd"><span><span class="dot live"></span> ${L('شاشة الفرع لايف','Live branch screen')}</span><span>${esc(pName(p))}</span></div>${trio}<div class="mctr">${Array.from({length:p.c},(_,i)=>{const t=cur(i+1);return `<div class="${t&&last&&t.id===last.id?'hot':''}"><b>${t?lab(t):'—'}</b>${h?esc(sName(p.s[i])):L('شباك','Counter')+' '+N(i+1)}</div>`}).join('')}</div><div class="hd"><span>${L('مستني في الصالة','Waiting in the hall')}: ${N(q.wait.length)}</span><span>${hm(now())}</span></div></div>`}
 let dck=ls.get('nx_dck',{});
 function docsBox(t){const s=sv(PL(t.pid),t.svc);const d=s[4]||[];if(!d.length)return '';const ck=dck[t.id]||[];return `<details class="card" ${ck.length<d.length?'open':''}><summary>${L('ورقك جاهز؟','Papers ready?')} <span class="mut small">${N(ck.length)}/${N(d.length)}</span></summary><div style="display:grid;gap:6px;margin-top:8px">${d.map((x,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:36px"><input type="checkbox" data-dck="${t.id}|${i}" ${ck.includes(i)?'checked':''} style="width:22px;min-height:22px;height:22px;flex:none">${esc(L(x[0],x[1]))}</label>`).join('')}<p class="small mut" style="margin:0">${L('قائمة استرشادية للتجربة. اتأكد من الجهة قبل ما تنزل.','Example list for testing. Confirm with the office before you go.')}</p></div></details>`}
 function renderChat(){
@@ -737,7 +789,7 @@ function renderScreen(){
 /* ---------- sheets ---------- */
 function sheet(h){$('#sheetIn').innerHTML=h;$('#sheet').hidden=false}
 function closeSheet(){$('#sheet').hidden=true}
-function placeSheet(pid){const p=PL(pid),q=Q(pid);sheet(`<h3 style="margin:0">${esc(pName(p))}</h3><p class="mut small" style="margin:0">${L(`${N(q.wait.length)} مستني · حوالي ${N(q.eta(q.wait.length+1))} دقيقة لو حجزت دلوقتي`,`${q.wait.length} waiting · about ${q.eta(q.wait.length+1)} min if you book now`)}</p><b>${L('اختار الخدمة','Pick the service')}</b>${p.s.map(s=>`<button class="btn line" data-pick="${p.id}|${s[0]}" style="justify-content:space-between"><span>${esc(sName(s))}</span><span class="mut small">~${N(s[3])} ${L('د/شخص','min each')}</span></button>`).join('')}<button class="btn ghost" data-close>${L('رجوع','Back')}</button>`)}
+function placeSheet(pid){const p=PL(pid),q=Q(pid);sheet(`<h3 style="margin:0">${esc(pName(p))}</h3><div id="sheetMirror" data-p="${pid}">${mirror(pid)}</div><p class="mut small" style="margin:0">${L(`${N(q.wait.length)} مستني · حوالي ${N(q.eta(q.wait.length+1))} دقيقة لو حجزت دلوقتي`,`${q.wait.length} waiting · about ${q.eta(q.wait.length+1)} min if you book now`)}</p><b>${L('اختار الخدمة','Pick the service')}</b>${p.s.map(s=>`<button class="btn line" data-pick="${p.id}|${s[0]}" style="justify-content:space-between"><span>${esc(sName(s))}</span><span class="mut small">~${N(s[3])} ${L('د/شخص','min each')}</span></button>`).join('')}<button class="btn ghost" data-close>${L('رجوع','Back')}</button>`)}
 function holdSheet(id){const t=T().find(x=>x.id===id);const code=id.slice(0,6).toUpperCase();
  sheet(`<h3 style="margin:0">${L('حد من العيلة يمسك دورك','A family member holds your turn')}</h3><p class="small mut" style="margin:0">${L('اكتب اسمه، وابعتله الكود. هيتابع الدور من عنده وهيوصله التنبيه زيك.','Write their name and send them the code. They follow the turn on their phone and get the same alerts.')}</p>
  <label for="hold-name" class="small"><b>${L('الاسم','Name')}</b><input id="hold-name" maxlength="30" value="${esc(t&&t.held||'')}"></label>
@@ -803,7 +855,7 @@ function route(){
 }
 window.addEventListener('hashchange',route);
 route();
-setInterval(()=>{sim();checkAlerts();if(view==='app'&&tab==='wa'){const ae=document.activeElement;if(ae&&ae.id==='wa-in')return}if(view==='app'&&tab==='log'&&document.activeElement&&document.activeElement.id==='lg-place')return;if(!$('#sheet').hidden&&view==='app'){$('#modebar').innerHTML=modebar();return}render()},1000);
+setInterval(()=>{sim();checkAlerts();if(view==='app'&&tab==='wa'){const ae=document.activeElement;if(ae&&ae.id==='wa-in')return}if(view==='app'&&tab==='log'&&document.activeElement&&document.activeElement.id==='lg-place')return;if(!$('#sheet').hidden&&view==='app'){$('#modebar').innerHTML=modebar();const sm=$('#sheetMirror');if(sm&&sm.dataset.p)sm.innerHTML=mirror(sm.dataset.p);return}render()},1000);
 boot();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 }
