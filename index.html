@@ -261,6 +261,52 @@ footer{background:#06231a;color:#b9d5c9;padding:28px max(5vw,16px);font-size:14p
 @media(max-width:860px){.hgrid,.two,.stgrid,.tvg{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{min-height:400px}}
 @media(max-width:600px){.steps,.feats{grid-template-columns:minmax(0,1fr)}.nav .links .hide{display:none}.paper{width:150px;inset-inline-start:0}.paper b{font-size:36px}.ph{width:230px}.ph .scr{height:380px}}
 
+
+/* ---- liquid glass ---- */
+#v-site{position:relative;isolation:isolate}
+.liquid{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:light-dark(#f4f8f6,#06110c)}
+.liquid i{position:absolute;width:52vmax;height:52vmax;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.liquid i:nth-child(1){background:radial-gradient(circle,#1b7a5a,transparent 65%);top:-18vmax;inset-inline-start:-12vmax;animation:lq1 22s ease-in-out infinite alternate}
+.liquid i:nth-child(2){background:radial-gradient(circle,#c9a961,transparent 65%);top:30vh;inset-inline-end:-18vmax;opacity:.42;animation:lq2 26s ease-in-out infinite alternate}
+.liquid i:nth-child(3){background:radial-gradient(circle,#2bb6a3,transparent 65%);bottom:-22vmax;inset-inline-start:20vw;opacity:.35;animation:lq3 30s ease-in-out infinite alternate}
+.liquid i:nth-child(4){background:radial-gradient(circle,#0b3d2e,transparent 65%);top:45vh;inset-inline-start:-20vmax;opacity:.3;animation:lq2 34s ease-in-out infinite alternate-reverse}
+@keyframes lq1{to{transform:translate(18vw,22vh) scale(1.2)}}
+@keyframes lq2{to{transform:translate(-20vw,-18vh) scale(.85)}}
+@keyframes lq3{to{transform:translate(12vw,-30vh) scale(1.15)}}
+.glass{position:relative;background:linear-gradient(135deg,light-dark(#ffffffa6,#ffffff1c),light-dark(#ffffff40,#ffffff08));border:1px solid light-dark(#ffffffcc,#ffffff2e)!important;box-shadow:0 10px 36px light-dark(#0b3d2e1f,#0006),inset 0 1px 0 light-dark(#fff,#ffffff40),inset 0 -1px 0 light-dark(#ffffff55,#ffffff10);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);overflow:hidden}
+.glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(220px circle at var(--mx,30%) var(--my,0%),#ffffff59,transparent 60%);opacity:.0;transition:opacity .35s}
+.glass:hover::after{opacity:1}
+.nav{background:#0b3d2ea6!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-bottom:1px solid #ffffff22;box-shadow:0 8px 30px #0003}
+.hero{background:#06231a!important;min-height:min(92vh,760px);display:flex;align-items:center}
+.hero .hbg{position:absolute;inset:-8% 0 0 0;width:100%;height:116%;object-fit:cover;object-position:center 30%;will-change:transform}
+.hero::before{z-index:0;background:linear-gradient(105deg,#06231af2 0%,#0b3d2ed9 42%,#0b3d2e8c 70%,#0b3d2e4d 100%),radial-gradient(50% 70% at 10% 20%,#1b7a5a66,transparent 70%)!important}
+:root[dir=rtl] .hero::before,html[dir=rtl] .hero::before{background:linear-gradient(255deg,#06231af2 0%,#0b3d2ed9 42%,#0b3d2e8c 70%,#0b3d2e4d 100%),radial-gradient(50% 70% at 90% 20%,#1b7a5a66,transparent 70%)!important}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero .ph{box-shadow:0 40px 80px #000a,inset 0 0 0 2px #ffffff30}
+.slogan.glass{background:linear-gradient(135deg,#ffffff2e,#c9a9611f);border:1px solid #ffffff4d!important;color:#f3dfa6;box-shadow:inset 0 1px 0 #ffffff55,0 6px 20px #0003}
+.band:not(.hero):not(.gband){background:transparent!important}
+.sec.glass{padding:0;gap:0;border-radius:22px}
+.sec .sph{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.sec:hover .sph{transform:scale(1.07)}
+.sec .ic{margin:-28px 16px 6px;position:relative;z-index:1;box-shadow:0 8px 20px #0b3d2e55,inset 0 1px 0 #ffffff40;border:2px solid light-dark(#fff,#0f2119)}
+.sec h3,.sec p{padding-inline:16px}.sec p{padding-bottom:18px;color:var(--mut)}
+.feat.glass{border-radius:20px;padding:20px}
+.feat.glass h3::before{content:"";display:block;width:34px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),#1b7a5a);margin-bottom:10px}
+.jph{box-shadow:0 30px 70px #0b3d2e55,inset 0 0 0 2px #ffffff22}
+#how .jsteps li{background:linear-gradient(135deg,light-dark(#ffffff99,#ffffff14),light-dark(#ffffff33,#ffffff05));border:1px solid light-dark(#ffffffcc,#ffffff22);border-radius:18px;padding:14px;margin-bottom:8px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.gband{position:relative;overflow:hidden;background:#06231a!important}
+.gband::before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#06231ae6,#0b3d2ecc),var(--ibg) center/cover;z-index:0}
+.gband>.wrap{position:relative;z-index:1}
+.form.glass{background:linear-gradient(135deg,#ffffff2b,#ffffff0d)!important;color:#fff;border-radius:22px}
+.form.glass input,.form.glass select{background:#ffffff1f;border:1px solid #ffffff40;color:#fff}
+.form.glass select option{color:#000}
+.form.glass .mut{color:#cfe3da}
+#faq details{background:linear-gradient(135deg,light-dark(#ffffff99,#ffffff12),light-dark(#ffffff33,#ffffff05));border:1px solid light-dark(#ffffffcc,#ffffff22);border-radius:16px;padding:14px 18px;margin-bottom:10px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn.gold{background:linear-gradient(135deg,#e2c784,#c9a961 55%,#b08d45);box-shadow:inset 0 1px 0 #fff8,0 8px 22px #c9a96155}
+.btn.ghost{background:#ffffff14;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid #ffffff55}
+footer{background:#06231ae6!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+@media (prefers-reduced-motion:reduce){.liquid i{animation:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:light-dark(#ffffffee,#0f2119ee)}}
 /* ---- motion ---- */
 html{scroll-behavior:smooth}
 @keyframes nxUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
@@ -295,6 +341,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
 
 <!-- ============ WEBSITE ============ -->
 <div id="v-site" class="view">
+<div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <nav class="nav">
   <a class="logo" href="#" aria-label="NEX1"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#0b3d2e"/><circle cx="30" cy="16" r="3.5" fill="#0b3d2e"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a>
   <div class="links">
@@ -307,10 +354,10 @@ body.lfade #v-site{animation:nxFade .35s ease}
   </div>
 </nav>
 
-<header class="hero band">
+<header class="hero band"><img class="hbg" src="https://images.unsplash.com/photo-1790749871520-25b238a7ce94?w=1600&h=1000&fit=crop&auto=format&q=70" alt="" fetchpriority="high">
  <div class="wrap hgrid">
   <div>
-   <p class="slogan"><bdi>خلّي الطابور يستناك</bdi> · <bdi>Let the line wait for you</bdi></p>
+   <p class="slogan glass"><bdi>خلّي الطابور يستناك</bdi> · <bdi>Let the line wait for you</bdi></p>
    <h1><span lang="ar">دورك محجوز.. وانت لسه في البيت</span><span lang="en">Your place in line, kept while you're still at home</span></h1>
    <p class="lead"><span lang="ar">احجز. تابع. ادخل في ميعادك.</span><span lang="en">Book. Track. Arrive on time.</span></p>
    <div class="acts">
@@ -334,7 +381,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
  </div>
 </header>
 
-<section class="band" id="how" style="background:var(--card)"><div class="wrap">
+<section class="band" id="how"><div class="wrap">
  <h2><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></h2>
  <div class="jgrid">
   <div class="jph" aria-hidden="true"><div class="scr">
@@ -356,12 +403,12 @@ body.lfade #v-site{animation:nxFade .35s ease}
  <div class="secs" id="secList"></div>
 </div></section>
 
-<section class="band" id="feats" style="background:var(--card)"><div class="wrap">
+<section class="band" id="feats"><div class="wrap">
  <h2><span lang="ar">ليه NEX1</span><span lang="en">Why NEX1</span></h2>
  <div class="feats" id="featList"></div>
 </div></section>
 
-<section class="band gband" id="inst"><div class="wrap two">
+<section class="band gband" id="inst" style="--ibg:url('https://images.unsplash.com/photo-1495658013006-a2069f54d3d7?w=1600&h=900&fit=crop&auto=format&q=70')"><div class="wrap two">
  <div>
   <h2><span lang="ar">للجهات والمؤسسات</span><span lang="en">For institutions</span></h2>
   <p><span lang="ar">على الكمبيوتر اللي عندكم. من غير أجهزة.</span><span lang="en">On your existing PC. No hardware.</span></p>
@@ -372,7 +419,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
   </ul>
   <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">دخول الموظفين</span><span lang="en">Staff sign in</span></a><a class="btn ghost" href="https://seifgadd.github.io/NEX1/live/officials.html"><span lang="ar">لوحة الإدارة</span><span lang="en">Management</span></a></div>
  </div>
- <form class="form" id="pilotForm">
+ <form class="form glass" id="pilotForm">
   <h3><span lang="ar">اطلب تجربة لجهتك</span><span lang="en">Request a pilot</span></h3>
   <label for="pf-name"><span lang="ar">الاسم</span><span lang="en">Name</span><input id="pf-name" required maxlength="100"></label>
   <label for="pf-org"><span lang="ar">الجهة</span><span lang="en">Institution</span><input id="pf-org" required maxlength="150"></label>
@@ -669,14 +716,14 @@ function renderSite(){
  ['bank','البنوك','Banks','الشبابيك وخدمة العملاء','Tellers and customer service'],
  ['ins','التأمينات والمعاشات','Insurance and pensions','المعاشات والبرنت','Pensions and statements'],
  ['reg','الشهر العقاري','Real estate registry','التوكيلات والعقود','Powers of attorney and contracts']];
- {const el=$('#secList'),h=SD.map(x=>`<div class="sec"><div class="ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></div><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
+ {const el=$('#secList'),PH={"hosp": "1517120026326-d87759a7b63b", "traffic": "1591541152215-c9702ca85cf4", "bank": "1758691737278-3af15b37af48", "ins": "1758691030887-cd65ed177034", "reg": "1763729805496-b5dbf7f00c79"},h=SD.map(x=>`<div class="sec glass"><img class="sph" loading="lazy" alt="" src="https://images.unsplash.com/photo-${PH[x[0]]}?w=640&h=400&fit=crop&auto=format&q=70"><div class="ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></div><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
  const F=[['كل الطوابير في مكان واحد','Every line, one app','موقع أو واتساب.','Website or WhatsApp.'],
  ['الورق قبل ما تنزل','Papers first','متترجعش عشان ورقة.','No missing papers.'],
  ['تنبيهات في وقتها','Timely alerts','"الدكتور وصل". "انزل دلوقتي".','"Doctor arrived." "Leave now."'],
  ['تغيير بضغطة','One-tap rebook','اتأخرت؟ غيّر دورك.','Late? Rebook.'],
  ['دور عادل','A fair line','مفيش تخطي.','No line-jumping.'],
  ['من غير أجهزة','No hardware','على الكمبيوتر اللي عندك.','Runs on your PC.']];
- {const el=$('#featList'),h=F.map(f=>`<div class="feat"><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
+ {const el=$('#featList'),h=F.map(f=>`<div class="feat glass"><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
 }
 function placeCard(p){
  const q=Q(p.id);const w=q.wait.length,load=Math.min(100,Math.round(w/(p.c*8)*100));
@@ -863,6 +910,15 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
   document.querySelectorAll('.an-n').forEach(function(x){x.textContent=ahd});
   var h=document.getElementById('an-hot');if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}
  },2600);
+})();
+</script>
+<script>
+(function(){
+ var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.addEventListener('pointermove',function(e){var g=e.target.closest&&e.target.closest('.glass');if(!g)return;var r=g.getBoundingClientRect();g.style.setProperty('--mx',(e.clientX-r.left)+'px');g.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
+ if(RM)return;
+ var hb=document.querySelector('.hero .hbg'),lq=document.querySelectorAll('.liquid i'),tk=false;
+ window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var y=window.scrollY;if(hb&&y<1200)hb.style.transform='translateY('+(y*.25)+'px) scale(1.04)';lq.forEach(function(b,i){b.style.translate='0 '+(-y*(.05+i*.03))+'px'});tk=false})},{passive:true});
 })();
 </script>
 </body>
