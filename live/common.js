@@ -27,7 +27,7 @@ window.NX = (() => {
   function errText(e) { return (e && (e.message || e.error_description)) || String(e); }
   async function notify(ticketId) {
     try { const { data } = await sb.auth.getSession(); const tok = data.session?.access_token; if (!tok) return;
-      await fetch(`${cfg.url}/functions/v1/whatsapp/notify`, { method: "POST", headers: { Authorization: `Bearer ${tok}`, apikey: cfg.anonKey, "Content-Type": "application/json" }, body: JSON.stringify({ ticket_id: ticketId }) });
+      await fetch(`${cfg.url}/functions/v1/${cfg.fn || "whatsapp"}/notify`, { method: "POST", headers: { Authorization: `Bearer ${tok}`, apikey: cfg.anonKey, "Content-Type": "application/json" }, body: JSON.stringify({ ticket_id: ticketId }) });
     } catch (e) { console.warn("notify failed", e); }
   }
   let ac = null; function beep() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .7); o.start(); o.stop(ac.currentTime + .7); } catch (e) {} }

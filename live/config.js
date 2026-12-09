@@ -2,5 +2,6 @@
 // Both are safe to publish: the anon key only allows what the database rules allow.
 window.NEX1 = {
   url: "https://mztkzuzmyhhidwarxgit.supabase.co",      // e.g. https://abcdefgh.supabase.co
+  fn: "swift-processor",   // name of the WhatsApp bot function in Supabase
   anonKey: "sb_publishable_aV-6pqDLJxLR9hV_5yDZqA_6aIj2wEO"   // the "anon public" key
 };
