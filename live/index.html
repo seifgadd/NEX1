@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – احجز دورك</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=24"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=24"></script><script src="common.js?v=24"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=25"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=25"></script><script src="common.js?v=25"></script>
 </head><body>
 <div class="bar"><a class="logo" href="../">NEX1</a><span id="ttl"></span><div class="sp"><button id="lang"></button><a class="b" href="account.html" id="acct"></a><a class="b" href="../" id="site"></a></div></div>
 <main class="wrap" id="main"></main>
@@ -16,7 +16,7 @@ let signed=false;if(NX.ready)sb.auth.getSession().then(r=>{signed=!!r.data.sessi
 document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
 hdr();
 if(!NX.ready){NX.setupNotice(main)}else{boot()}
-async function boot(){try{P=await NX.places()}catch(e){main.innerHTML='<div class="warn">'+esc(NX.errText(e))+'</div>';return}draw();setInterval(()=>{const f=document.activeElement;if(f&&f.id==='trav')return;if(view==='ticket'||view==='mirror')draw()},4000)}
+async function boot(){try{P=await NX.places()}catch(e){main.innerHTML='<div class="warn">'+esc(NX.errText(e))+'</div>';return}const nx=ls.get('nx_next',null);if(nx&&Date.now()-nx.at<3600e3&&P.find(b=>b.id===nx.b)&&!mine){selB=nx.b;view='mirror'}ls.set('nx_next',null);draw();setInterval(()=>{const f=document.activeElement;if(f&&f.id==='trav')return;if(view==='ticket'||view==='mirror')draw()},4000)}
 const nm=x=>L(x.name_ar,x.name_en);
 const SE={hosp:'🏥',traffic:'🚗',bank:'🏦',ins:'🧾',reg:'📜'};
 async function draw(){
@@ -45,6 +45,7 @@ main.addEventListener('change',e=>{if(e.target.dataset.chk!==undefined&&mine){co
 main.addEventListener('click',async e=>{const x=e.target.closest('button');if(!x)return;
  if(x.dataset.b){selB=x.dataset.b;view='mirror';draw();return}
  if(x.dataset.back!==undefined){view='list';draw();return}
+ if(x.dataset.take&&!signed){const r=await sb.auth.getSession();signed=!!r.data.session;if(!signed){ls.set('nx_next',{b:selB,at:Date.now()});main.innerHTML='<div class="card" style="max-width:460px;margin:0 auto;text-align:center;display:grid;gap:12px"><div style="font-size:44px">🔐</div><h2 style="margin:0">'+L('ادخل الأول عشان تحجز','Log in to book')+'</h2><p class="mut" style="margin:0">'+L('بعدها هترجع هنا على طول.','You will come right back here.')+'</p><a class="btn gold" href="account.html">'+L('دخول','Log in')+'</a><a class="btn line" href="account.html#signup">'+L('إنشاء حساب','Sign up')+'</a><button class="btn line" data-back>'+L('رجوع','Back')+'</button></div>';return}}
  if(x.dataset.take){x.disabled=true;const {data,error}=await sb.rpc('take_ticket',{p_branch:selB,p_service:x.dataset.take,p_channel:'web'});if(error){NX.toast(NX.errText(error));x.disabled=false;return}mine={id:data[0].id,code:data[0].code,branch:selB,day:NX.today()};ls.set('nx_live_t',mine);view='ticket';draw();return}
  if(x.id==='cancel'){const {error}=await sb.rpc('cancel_ticket',{p_ticket:mine.id,p_code:mine.code});if(error)NX.toast(NX.errText(error));draw();return}
  if(x.id==='travset'){const m=Math.max(1,Math.min(240,parseInt(document.getElementById('trav').value,10)||0));if(m){mine.travel=m;ls.set('nx_live_t',mine);delete warned[mine.id+'l'];NX.toast(L('تمام، هننبهك.','Done, we will alert you.'));draw()}return}
