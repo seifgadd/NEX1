@@ -144,6 +144,7 @@ const B = (en: boolean) => ({
   yes: { id: "cancel_yes", title: en ? "✔️ Yes, cancel" : "✔️ أيوه، ألغي" },
   back: { id: "status", title: en ? "↩️ Back" : "↩️ رجوع" },
   menu: { id: "menu", title: en ? "🏠 Menu" : "🏠 القائمة" },
+  check: { id: "status", title: en ? "🔍 Check my turn" : "🔍 شوف دوري" },
   lang: { id: "lang", title: en ? "🌐 عربي" : "🌐 English" },
 });
 
@@ -151,11 +152,11 @@ async function menu(wa: string, en: boolean) {
   const b = B(en);
   const t = await activeTicket(wa);
   const btns = t
-    ? [{ id: "status", title: en ? `🎫 My ticket ${t.label}` : `🎫 دوري ${t.label}` }, b.more, b.lang]
-    : [b.book, { id: "how", title: en ? "❓ How it works" : "❓ إزاي بيشتغل" }, b.lang];
+    ? [{ id: "status", title: en ? `🔍 My turn ${t.label}` : `🔍 دوري ${t.label}` }, b.more, b.lang]
+    : [b.book, b.check, b.lang];
   return buttons(wa, en
-    ? "👋 *Welcome to NEX1*\n\nBook your turn from home.\nWe'll tell you when to come."
-    : "👋 *أهلاً بيك في NEX1*\n\nاحجز دورك من البيت.\nوإحنا نقولك امتى تيجي.", btns, { footer: en ? SLOGAN.en : SLOGAN.ar });
+    ? `👋 *Welcome to NEX1*\n\nBook your turn from home.\nWe'll tell you when to come.\n${LINE}\n1️⃣ Pick place and service\n2️⃣ Get your number\n3️⃣ Come when we message you`
+    : `👋 *أهلاً بيك في NEX1*\n\nاحجز دورك من البيت.\nوإحنا نقولك امتى تيجي.\n${LINE}\n1️⃣ اختار المكان والخدمة\n2️⃣ خد رقمك\n3️⃣ تعالى لما نبعتلك`, btns, { footer: en ? SLOGAN.en : SLOGAN.ar });
 }
 
 async function how(wa: string, en: boolean) {
@@ -252,7 +253,8 @@ async function leaveCheck(branch: string, day: string) {
 
 async function handle(wa: string, raw: string, id = "") {
   const st = await getState(wa);
-  if (isEn(raw) && !id) st.lang = "en"; else if (isAr(raw) && !id) st.lang = "ar";
+  const looksCode = /^[a-f0-9]{6}$/i.test(raw.trim());
+  if (isEn(raw) && !id && !looksCode) st.lang = "en"; else if (isAr(raw) && !id) st.lang = "ar";
   if (id === "lang") st.lang = st.lang === "en" ? "ar" : "en";
   const en = st.lang === "en";
   const save = (x: Record<string, unknown> = {}) => setState(wa, { lang: st.lang, ...x });
@@ -291,6 +293,14 @@ async function handle(wa: string, raw: string, id = "") {
   }
 
   // typed words (still work)
+  if (st.step === "code" && /^[a-f0-9]{6}$/i.test(raw.trim())) {
+    const { data: f } = await sb.rpc("find_ticket", { p_code: raw.trim() });
+    await save();
+    if (!f?.[0]) return buttons(wa, en ? "❌ No ticket with this code today." : "❌ مفيش دور بالكود ده النهارده.", [b.book, b.menu]);
+    await sb.from("ticket_contacts").upsert({ ticket_id: f[0].id, wa_id: wa }, { onConflict: "ticket_id", ignoreDuplicates: true });
+    const { data: t } = await sb.from("tickets").select("*").eq("id", f[0].id).maybeSingle();
+    return card(wa, t, en, en ? "🔍 *Found your ticket*" : "🔍 *لقينا دورك*");
+  }
   const away = txt.match(/(?:بعيد|مشوار|away|trip)\s*(\d+)/);
   if (away || (st.step === "travel" && n >= 1 && /^\d+$/.test(txt))) return setTrip(away ? parseInt(away[1], 10) : n);
   if (/ورق|اوراق|أوراق|مستندات|papers|documents|docs/.test(txt)) return papers(wa, en);
@@ -314,7 +324,10 @@ async function handle(wa: string, raw: string, id = "") {
   }
   async function status() {
     const t = await activeTicket(wa);
-    if (!t) return buttons(wa, en ? "You have no ticket today." : "معندكش دور النهارده.", [b.book, b.menu]);
+    if (!t) {
+      await save({ step: "code" });
+      return buttons(wa, en ? "🔍 *Check my turn*\n\nNo ticket on this number today.\nBooked on the website? Send your 🔑 code." : "🔍 *شوف دوري*\n\nمفيش دور على الرقم ده النهارده.\nحجزت من الموقع؟ ابعت 🔑 الكود.", [b.book, b.menu]);
+    }
     return card(wa, t, en);
   }
   async function setTrip(mins: number) {
