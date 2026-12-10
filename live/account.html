@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – حسابي</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=20"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=20"></script><script src="common.js?v=20"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=21"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=21"></script><script src="common.js?v=21"></script>
 <style>
 body{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),radial-gradient(800px 600px at -10% 110%,color-mix(in srgb,var(--em2) 35%,transparent),transparent 60%),var(--bg);min-height:100vh}
 .wrap{max-width:560px}
@@ -84,17 +84,17 @@ function drawAuth(){
   if(up){const nm=document.getElementById('nm').value.trim();
    const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,lang:NX.lang},emailRedirectTo:HERE}});
    b.disabled=false;if(error){am.className='msg bad';am.textContent=NX.errText(error);return}
-   if(!data.session){am.className='msg ok';am.textContent=L('📩 ابعتنالك إيميل. افتحه واضغط اللينك.','📩 Check your email and tap the link.');return}
+   if(!data.session){am.className='msg ok';am.textContent=L('📩 بعتنالك إيميل. افتحه ودوس على اللينك.','📩 Check your email and tap the link.');return}
    draw();
   }else{fromLogin=true;const {error}=await sb.auth.signInWithPassword({email:em,password:pw});b.disabled=false;if(error){am.className='msg bad';am.textContent=/invalid/i.test(error.message)?L('الإيميل أو كلمة السر غلط.','Wrong email or password.'):/confirm/i.test(error.message)?L('أكّد إيميلك الأول.','Confirm your email first.'):NX.errText(error);return}draw()}
  };
  const g=document.getElementById('google');if(g)g.onclick=async()=>{fromLogin=true;const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HERE}});if(error){am.className='msg bad';am.textContent=NX.errText(error)}};
- const f=document.getElementById('forgot');if(f)f.onclick=async()=>{const em=document.getElementById('em').value.trim();if(!em){am.className='msg bad';am.textContent=L('اكتب إيميلك الأول.','Type your email first.');return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:HERE});am.className=error?'msg bad':'msg ok';am.textContent=error?NX.errText(error):L('📩 ابعتنالك لينك تغيير كلمة السر.','📩 We sent you a reset link.')};
+ const f=document.getElementById('forgot');if(f)f.onclick=async()=>{const em=document.getElementById('em').value.trim();if(!em){am.className='msg bad';am.textContent=L('اكتب إيميلك الأول.','Type your email first.');return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:HERE});am.className=error?'msg bad':'msg ok';am.textContent=error?NX.errText(error):L('📩 بعتنالك لينك تغيير كلمة السر.','📩 We sent you a reset link.')};
 }
 
 function drawRecovery(){
  main.innerHTML=`<div class="glass"><form id="rf"><h1 style="margin:0">${L('كلمة سر جديدة','New password')}</h1><label>${L('كلمة السر','Password')}<input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="6"></label><button class="btn gold">${L('حفظ','Save')}</button><p class="msg" id="rm"></p></form></div>`;
- document.getElementById('rf').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('np').value;const rm=document.getElementById('rm');if(v.length<6){rm.className='msg bad';rm.textContent=L('6 حروف على الأقل.','6+ characters.');return}const {error}=await sb.auth.updateUser({password:v});if(error){rm.className='msg bad';rm.textContent=NX.errText(error);return}recovery=false;NX.toast(L('اتغيرت.','Password changed.'));draw()};
+ document.getElementById('rf').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('np').value;const rm=document.getElementById('rm');if(v.length<6){rm.className='msg bad';rm.textContent=L('6 حروف على الأقل.','6+ characters.');return}const {error}=await sb.auth.updateUser({password:v});if(error){rm.className='msg bad';rm.textContent=NX.errText(error);return}recovery=false;NX.toast(L('كلمة السر اتغيرت.','Password changed.'));draw()};
 }
 
 async function drawProfile(s){
@@ -107,7 +107,7 @@ async function drawProfile(s){
  const ini=name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
  const bn=id=>{const b=P.find(x=>x.id===id);return b?L(b.name_ar,b.name_en):id};
  const sn=(id,c)=>{const b=P.find(x=>x.id===id);const sv=b&&b.services.find(x=>x.code===c);return sv?L(sv.name_ar,sv.name_en):c};
- const stName={waiting:L('مستني','Waiting'),called:L('دورك!','Your turn!'),served:L('تمت','Served'),skipped:L('فاتك','Missed'),cancelled:L('اتلغى','Cancelled')};
+ const stName={waiting:L('مستني','Waiting'),called:L('دورك!','Your turn!'),served:L('تمت','Served'),skipped:L('ما حضرش','Missed'),cancelled:L('اتلغى','Cancelled')};
  const list=(tk||[]);
  main.innerHTML=`
  <div class="glass me"><div class="av">${esc(ini)}</div><div style="flex:1"><h1 style="margin:0;font-size:24px">${esc(name)}</h1><div class="mut small" dir="ltr" style="text-align:start">${esc(u.email)}</div></div><button class="btn line" id="out" style="min-height:38px">${L('خروج','Log out')}</button></div>
@@ -118,15 +118,15 @@ async function drawProfile(s){
   <label>${L('رقم الواتساب','WhatsApp number')}<input id="ph" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(showPhone(p.phone))}" autocomplete="tel"></label>
   <h2 style="margin-top:6px">⚙️ ${L('الإعدادات','Settings')}</h2>
   <div class="sw"><span>${L('اللغة','Language')}</span><span class="seg"><button type="button" data-l="ar" aria-pressed="${NX.lang!=='en'}">عربي</button><button type="button" data-l="en" aria-pressed="${NX.lang==='en'}">English</button></span></div>
-  <label class="sw"><span>${L('تنبيهات واتساب','WhatsApp alerts')}<br><span class="small mut" style="font-weight:400">${L('لأدوار الموقع','For website bookings')}</span></span><input type="checkbox" id="wa" ${p.wa_alerts!==false?'checked':''}></label>
-  <label>${L('مشوارك المعتاد (دقايق)','Usual trip (minutes)')}<input id="tm" type="number" min="1" max="240" inputmode="numeric" value="${p.trip_min||''}" placeholder="30"></label>
+  <label class="sw"><span>${L('تنبيهات واتساب','WhatsApp alerts')}<br><span class="small mut" style="font-weight:400">${L('للأدوار اللي من الموقع','For website bookings')}</span></span><input type="checkbox" id="wa" ${p.wa_alerts!==false?'checked':''}></label>
+  <label>${L('مدة مشوارك (بالدقايق)','Usual trip (minutes)')}<input id="tm" type="number" min="1" max="240" inputmode="numeric" value="${p.trip_min||''}" placeholder="30"></label>
   <button class="btn gold">${L('حفظ','Save')}</button><p class="msg" id="pm" role="status"></p>
  </form>
  <div class="glass small mut" style="display:grid;gap:8px"><b style="color:var(--ink)">🔒 ${L('الأمان','Security')}</b><button class="btn line" id="reset" style="justify-self:start;min-height:38px">${L('تغيير كلمة السر','Change password')}</button></div>`;
  let lang=NX.lang;
  main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;main.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lang))});
  document.getElementById('out').onclick=async()=>{await sb.auth.signOut();draw()};
- document.getElementById('reset').onclick=async()=>{const {error}=await sb.auth.resetPasswordForEmail(u.email,{redirectTo:HERE});NX.toast(error?NX.errText(error):L('📩 ابعتنالك لينك على إيميلك.','📩 We emailed you a link.'))};
+ document.getElementById('reset').onclick=async()=>{const {error}=await sb.auth.resetPasswordForEmail(u.email,{redirectTo:HERE});NX.toast(error?NX.errText(error):L('📩 بعتنالك لينك على إيميلك.','📩 We emailed you a link.'))};
  document.getElementById('pf').onsubmit=async e=>{e.preventDefault();const pm=document.getElementById('pm');
   const raw=document.getElementById('ph').value.trim();const ph=raw?normPhone(raw):null;
   if(raw&&!/^[0-9]{8,15}$/.test(ph||'')){pm.className='msg bad';pm.textContent=L('رقم الواتساب مش صحيح.','That WhatsApp number looks wrong.');return}

@@ -365,7 +365,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
  <div class="wrap hgrid">
   <div>
    <p class="slogan glass"><bdi>خلّي الطابور يستناك</bdi> · <bdi>Let the line wait for you</bdi></p>
-   <h1><span lang="ar">دورك محجوز.. وانت لسه في البيت</span><span lang="en">Your place in line, kept while you're still at home</span></h1>
+   <h1><span lang="ar">دورك محجوز.. وإنت لسه في البيت</span><span lang="en">Your place in line, kept while you're still at home</span></h1>
    <p class="lead"><span lang="ar">احجز. تابع. ادخل في ميعادك.</span><span lang="en">Book. Track. Arrive on time.</span></p>
    <div class="acts">
     <a class="btn gold" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a>
@@ -394,14 +394,14 @@ body.lfade #v-site{animation:nxFade .35s ease}
  <div class="jgrid">
   <div class="jph" aria-hidden="true"><div class="scr">
    <div class="live"><span class="dot live"></span><span lang="ar">شاشة الفرع لايف</span><span lang="en">Live branch screen</span></div>
-   <div class="trio"><div><b id="an-srv">#42</b><span lang="ar">بيتخدم الآن</span><span lang="en">Now serving</span></div><div class="me"><b>#47</b><span lang="ar">رقمك</span><span lang="en">Your number</span></div><div><b id="an-ahd">5</b><span lang="ar">قدامك</span><span lang="en">Ahead of you</span></div></div>
+   <div class="trio"><div><b id="an-srv">#42</b><span lang="ar">بيتخدم دلوقتي</span><span lang="en">Now serving</span></div><div class="me"><b>#47</b><span lang="ar">رقمك</span><span lang="en">Your number</span></div><div><b id="an-ahd">5</b><span lang="ar">قدامك</span><span lang="en">Ahead of you</span></div></div>
    <div class="mctr"><div class="hot" id="an-hot"><b id="an-c1">#42</b><span lang="ar">شباك 1</span><span lang="en">Counter 1</span></div><div><b>#41</b><span lang="ar">شباك 2</span><span lang="en">Counter 2</span></div><div><b>#40</b><span lang="ar">شباك 3</span><span lang="en">Counter 3</span></div></div>
    <div style="background:#ffffff14;border-radius:12px;padding:10px;font-size:13px"><span lang="ar">قرّب دورك: <i class="an-n">5</i> قدامك.</span><span lang="en">Almost your turn: <i class="an-n">5</i> ahead.</span></div>
   </div></div>
   <ol class="jsteps">
    <li><div><b><span lang="ar">احجز</span><span lang="en">Book</span></b><span lang="ar">من الموقع أو واتساب.</span><span lang="en">On the website or WhatsApp.</span></div></li>
    <li><div><b><span lang="ar">تابع لايف</span><span lang="en">Follow live</span></b><span lang="ar">شوف مين قدامك لايف.</span><span lang="en">See who's ahead, live.</span></div></li>
-   <li><div><b><span lang="ar">ادخل في ميعادك</span><span lang="en">Arrive on time</span></b><span lang="ar">بنبعتلك لما دورك يقرب.</span><span lang="en">We alert you when it's close.</span></div></li>
+   <li><div><b><span lang="ar">ادخل في ميعادك</span><span lang="en">Arrive on time</span></b><span lang="ar">هنبعتلك لما دورك يقرّب.</span><span lang="en">We alert you when it's close.</span></div></li>
   </ol>
  </div>
 </div></section>
@@ -484,7 +484,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
    </div>
    <div class="callbox" id="callbox"></div>
    <div class="kpi" id="stkpi"></div>
-   <div class="card"><h3><span lang="ar">تذكرة على الباب</span><span lang="en">Door ticket</span></h3><p class="small mut"><span lang="ar">للي معهوش موبايل. بيدخل نفس الطابور بالترتيب.</span><span lang="en">For people without a phone. Joins the same line in order.</span></p><div class="chips" id="doorSvcs"></div><p id="doorMsg" class="small" style="margin-top:8px"></p></div>
+   <div class="card"><h3><span lang="ar">تذكرة على الباب</span><span lang="en">Door ticket</span></h3><p class="small mut"><span lang="ar">للي معاهوش موبايل. بيدخل نفس الطابور بالترتيب.</span><span lang="en">For people without a phone. Joins the same line in order.</span></p><div class="chips" id="doorSvcs"></div><p id="doorMsg" class="small" style="margin-top:8px"></p></div>
   </div>
   <div class="card"><h3><span lang="ar">الطابور</span><span lang="en">Queue</span> <span class="mut small" id="qcount"></span></h3><div class="ql" id="stq"></div></div>
  </div>
@@ -519,7 +519,7 @@ const P=[
   ['B','عيادة عظام','Orthopaedic clinic',10,[['بطاقة الرقم القومي','National ID card'],['تذكرة الكشف','Clinic visit ticket'],['أشعة سابقة على مكان الإصابة','Previous X-rays of the injury'],['تقرير طبي لو موجود','Medical report, if any']]],
   ['C','عيادة أطفال','Paediatrics clinic',9,[['شهادة ميلاد الطفل','Child\'s birth certificate'],['بطاقة ولي الأمر','Parent\'s ID card'],['كارت التطعيمات','Vaccination card']]]]},
  {id:'t1',k:'traffic',n:['وحدة مرور – مدينة نصر','Traffic unit – Nasr City'],c:4,s:[
-  ['A','تجديد رخصة قيادة','Renew driving licence',8,[['الرخصة القديمة','Old driving licence'],['بطاقة الرقم القومي سارية وصورة منها','Valid national ID and a copy'],['شهادة الكشف الطبي (نظر وباطنة)','Medical test certificate (eyes and general)'],['سداد المخالفات لو فيه','Any traffic fines paid']]],
+  ['A','تجديد رخصة قيادة','Renew driving licence',8,[['الرخصة القديمة','Old driving licence'],['بطاقة الرقم القومي سارية وصورة منها','Valid national ID and a copy'],['شهادة الكشف الطبي (نظر وباطنة)','Medical test certificate (eyes and general)'],['سداد المخالفات لو موجودة','Any traffic fines paid']]],
   ['B','استخراج رخصة قيادة','New driving licence',12,[['بطاقة الرقم القومي وصورة منها','National ID and a copy'],['شهادة الكشف الطبي','Medical test certificate'],['شهادة مدرسة تعليم القيادة','Driving school certificate'],['صور شخصية','Personal photos'],['موقف التجنيد للذكور','Military service status (men)']]],
   ['C','تجديد رخصة سيارة','Renew car licence',10,[['رخصة السيارة القديمة','Old car licence'],['بطاقة المالك','Owner\'s ID card'],['شهادة الفحص الفني','Technical inspection certificate'],['وثيقة التأمين الإجباري','Compulsory insurance document'],['سداد المخالفات','Traffic fines paid']]]]},
  {id:'b1',k:'bank',n:['بنك – فرع الدقي','Bank – Dokki branch'],c:4,s:[
@@ -570,15 +570,15 @@ const T=()=>S.mode==='live'?S.live:demo.tickets;
 S.drLive={};
 const dkey=(pid,svc)=>pid+'_'+svc+'_'+dayOf(now());
 function docAt(pid,svc){const m=S.mode==='live'?S.drLive:(demo.dr||{});const at=m[dkey(pid,svc)];return at&&at<=now()?at:0}
-async function setDoc(pid,svc){const k=dkey(pid,svc),at=now();if(S.mode==='live'){S.drLive[k]=at;render();try{await S.db.doc('dr/'+k).set({at})}catch(e){toast(L('ماقدرناش نحفظ.','Could not save.'))}}else{demo.dr[k]=at;saveDemo();render()}}
+async function setDoc(pid,svc){const k=dkey(pid,svc),at=now();if(S.mode==='live'){S.drLive[k]=at;render();try{await S.db.doc('dr/'+k).set({at})}catch(e){toast(L('مقدرناش نحفظ.','Could not save.'))}}else{demo.dr[k]=at;saveDemo();render()}}
 
 async function addT(x){
- if(S.mode==='live'){S.live.push(x);render();try{await S.db.doc('tk/'+x.id).set(x)}catch(e){S.live=S.live.filter(t=>t.id!==x.id);toast(L('ماقدرناش نحفظ التذكرة. جرّب تاني.','Could not save the ticket. Try again.'));render()}}
+ if(S.mode==='live'){S.live.push(x);render();try{await S.db.doc('tk/'+x.id).set(x)}catch(e){S.live=S.live.filter(t=>t.id!==x.id);toast(L('مقدرناش نحفظ التذكرة. جرّب تاني.','Could not save the ticket. Try again.'));render()}}
  else{demo.tickets.push(x);saveDemo();render()}
 }
 async function updT(id,patch){
  const t=T().find(t=>t.id===id);if(!t)return;Object.assign(t,patch);render();
- if(S.mode==='live'){try{await S.db.doc('tk/'+id).update(patch)}catch(e){toast(L('ماقدرناش نحفظ التعديل.','Could not save the change.'))}}else saveDemo();
+ if(S.mode==='live'){try{await S.db.doc('tk/'+id).update(patch)}catch(e){toast(L('مقدرناش نحفظ التعديل.','Could not save the change.'))}}else saveDemo();
 }
 
 /* ---------- queue maths ---------- */
@@ -703,7 +703,7 @@ let view='site',tab=ls.get('nx_tab','home'),filt='all';
 function modebar(){
  const live=S.mode==='live';
  let h=`<span class="dot ${live?'live':''}"></span><b>${live?L('مباشر','Live'):L('وضع تجريبي','Demo mode')}</b> `;
- h+=live?`<span class="mut">${S.liveErr==='slow'?L('بيحمّل…','Loading…'):S.liveErr==='read'?L('مش قادر يقرا البيانات','Cannot read shared data'):L('متزامن بين كل الأجهزة','Synced across devices')}</span>`:`<span class="mut">${L('ساعة المحاكاة','Sim clock')} ${hm(demo.clock)}</span>`+[1,10,60].map(s=>`<button data-speed="${s}" class="${demo.speed===s?'on':''}">×${N(s)}</button>`).join('');
+ h+=live?`<span class="mut">${S.liveErr==='slow'?L('بيحمّل…','Loading…'):S.liveErr==='read'?L('مش قادرين نقرا البيانات','Cannot read shared data'):L('متزامن بين كل الأجهزة','Synced across devices')}</span>`:`<span class="mut">${L('ساعة المحاكاة','Sim clock')} ${hm(demo.clock)}</span>`+[1,10,60].map(s=>`<button data-speed="${s}" class="${demo.speed===s?'on':''}">×${N(s)}</button>`).join('');
  if(S.db&&S.canWrite)h+=`<button data-mode="${live?'demo':'live'}" style="margin-inline-start:auto">${live?L('جرّب بزحمة وهمية','Try with simulated crowd'):L('ارجع للمباشر','Back to live')}</button>`;
  else h+=`<span class="mut small" style="margin-inline-start:auto">${S.db?L('التجربة شغالة على جهازك. المزامنة بين الأجهزة للمختبرين المدعوين.','Runs on your device. Cross-device sync is for invited testers.'):L('التجربة شغالة على جهازك.','Runs on your device.')}</span>`;
  if(!live)h+=`<button data-reset>${L('إعادة','Reset')}</button>`;
@@ -725,10 +725,10 @@ function renderSite(){
  ['reg','الشهر العقاري','Real estate registry','التوكيلات والعقود','Powers of attorney and contracts']];
  {const el=$('#secList'),PH={"hosp": "1517120026326-d87759a7b63b", "traffic": "1591541152215-c9702ca85cf4", "bank": "1758691737278-3af15b37af48", "ins": "1758691030887-cd65ed177034", "reg": "1763729805496-b5dbf7f00c79"},h=SD.map(x=>`<div class="sec glass"><img class="sph" loading="lazy" alt="" src="https://images.unsplash.com/photo-${PH[x[0]]}?w=640&h=400&fit=crop&auto=format&q=70"><div class="ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></div><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
  const F=[['كل الطوابير في مكان واحد','Every line, one app','موقع أو واتساب.','Website or WhatsApp.'],
- ['الورق قبل ما تنزل','Papers first','متترجعش عشان ورقة.','No missing papers.'],
+ ['الورق قبل ما تنزل','Papers first','متترجعش عشان ورقة ناقصة.','No missing papers.'],
  ['تنبيهات في وقتها','Timely alerts','"الدكتور وصل". "انزل دلوقتي".','"Doctor arrived." "Leave now."'],
  ['تغيير بضغطة','One-tap rebook','اتأخرت؟ غيّر دورك.','Late? Rebook.'],
- ['دور عادل','A fair line','مفيش تخطي.','No line-jumping.'],
+ ['دور عادل','A fair line','محدش يتخطى دورك.','No line-jumping.'],
  ['من غير أجهزة','No hardware','على الكمبيوتر اللي عندك.','Runs on your PC.']];
  {const el=$('#featList'),h=F.map(f=>`<div class="feat glass"><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
 }
@@ -761,7 +761,7 @@ function renderApp(){
  if(tab==='wa'){if(!pg.querySelector('.chat')){pg.innerHTML=`<div class="chat"><div class="top"><i>N1</i><div><b>NEX1</b><br><small>${L('واتساب','WhatsApp')} <span class="sim" style="color:#fff">${L('محاكاة','simulated')}</span></small></div></div><div class="msgs" id="msgs"></div><div class="qr" id="qr"></div><form id="waf"><input id="wa-in" autocomplete="off" placeholder="${L('اكتب رسالة','Type a message')}"><button aria-label="send">➤</button></form></div>`}renderChat();return}
  if(tab==='home'){
   const a=myActive();
-  let h=`<div><h2 style="font-size:26px;margin:0">${L('احجز دورك','Take your turn')}</h2><p class="mut small" style="margin:0">${L('اختار الفرع وشوف شاشته لايف، واستنى في أي حتة. الأماكن أمثلة للتجربة.','Pick a branch, watch its screen live, and wait anywhere. Places are examples for testing.')}</p></div>`;
+  let h=`<div><h2 style="font-size:26px;margin:0">${L('احجز دورك','Take your turn')}</h2><p class="mut small" style="margin:0">${L('اختار الفرع وشوف شاشته لايف، واستنى في أي حتة.','Pick a branch, watch its screen live, and wait anywhere. Places are examples for testing.')}</p></div>`;
   if(a){const s=status(a);h+=`<button class="place" data-tab="ticket" style="background:var(--em);color:#fff;border:0"><div class="r"><b>${L('دورك','Your ticket')} <span style="direction:ltr;display:inline-block">${s.label}</span></b><span>${a.st==='c'?L('دورك جه!','Your turn!'):L(`قدامك ${N(s.ahead)}`,`${s.ahead} ahead`)}</span></div><span class="small" style="color:#cfe3da">${esc(pName(s.q.p))}</span></button>`}
   h+=`<div class="acts2"><button class="btn" data-tab="wa">${L('احجز من واتساب','Book on WhatsApp')}</button><button class="btn line" data-track>${L('تابع دور حد بكود','Follow a turn by code')}</button></div>`;
   h+=`<div class="chips">${[['all','الكل','All'],...SEC].map(f=>`<button class="chip ${filt===f[0]?'on':''}" data-filt="${f[0]}">${L(f[1],f[2])}</button>`).join('')}</div>`;
@@ -769,7 +769,7 @@ function renderApp(){
   const tr=trk.map(id=>T().find(t=>t.id===id)).filter(t=>t&&PL(t.pid)&&(t.st==='w'||t.st==='c'));
   if(tr.length)h+=`<h3>${L('أدوار بتتابعها','Turns you follow')}</h3>`+tr.map(t=>ticketCard(t,false)).join('');
   pg.innerHTML=h;return}
- if(tab==='ticket'){const a=myActive()||myLast();pg.innerHTML=a?ticketCard(a,true)+(a.st==='w'||a.st==='c'?mirror(a.pid,a):'')+(a.st==='s'||a.st==='x'?(a.st==='x'?`<button class="btn gold" data-again="${a.pid}|${a.svc}">${L('احجز نفس الخدمة تاني بضغطة','Rebook the same service in one tap')}</button>`:'')+`<button class="btn" data-tab="home">${L('احجز دور جديد','Take a new ticket')}</button>`:`<p class="small mut">${L('هنبعتلك على واتساب لما يفضل 3 قدامك، ولما دورك ييجي. تنبيه "انزل دلوقتي" حسب زحمة الطريق جاي في المرحلة 3.','We message you on WhatsApp at 3 left and when your turn comes. A leave-home alert based on traffic comes in phase 3.')}</p>`):`<div class="empty"><p>${L('معندكش دور دلوقتي.','You have no ticket yet.')}</p><button class="btn" data-tab="home">${L('احجز دور','Take a ticket')}</button></div>`;return}
+ if(tab==='ticket'){const a=myActive()||myLast();pg.innerHTML=a?ticketCard(a,true)+(a.st==='w'||a.st==='c'?mirror(a.pid,a):'')+(a.st==='s'||a.st==='x'?(a.st==='x'?`<button class="btn gold" data-again="${a.pid}|${a.svc}">${L('احجز نفس الخدمة تاني بضغطة','Rebook the same service in one tap')}</button>`:'')+`<button class="btn" data-tab="home">${L('احجز دور جديد','Take a new ticket')}</button>`:`<p class="small mut">${L('هنبعتلك على واتساب لما يفضل 3 قدامك، ولما دورك ييجي.','We message you on WhatsApp at 3 left and when your turn comes. A leave-home alert based on traffic comes in phase 3.')}</p>`):`<div class="empty"><p>${L('معندكش دور دلوقتي.','You have no ticket yet.')}</p><button class="btn" data-tab="home">${L('احجز دور','Take a ticket')}</button></div>`;return}
  if(tab==='log'){
   const a=myActive()||myLast();const pid=logPid||(a?a.pid:P[0].id);const q=Q(pid);
   let rows=chain(q.all);if(tamper&&rows.length>3){const i=Math.floor(rows.length/2);rows=rows.map(r=>Object.assign({},r,{t:Object.assign({},r.t)}));const tmp=rows[i].t.t;rows[i].t.t=rows[i-1].t.t-60000;rows[i-1].t.t=tmp}
@@ -783,10 +783,10 @@ function renderApp(){
 }
 let logPid=null,tamper=false;
 function mirror(pid,mine){const q=Q(pid),p=q.p,h=p.k==='hosp';const cur=c=>q.called.find(t=>t.ctr===c);const last=q.called.slice().sort((a,b)=>b.ct-a.ct)[0];
- let trio='';if(mine&&mine.st==='w'){const s=status(mine);const now1=q.called.filter(x=>!h||x.svc===mine.svc).sort((a,b)=>b.ct-a.ct)[0];trio=`<div class="trio"><div><b>${now1?lab(now1):'–'}</b><span>${L('بيتخدم الآن','Now serving')}</span></div><div class="me"><b>${s.label}</b><span>${L('رقمك','Your number')}</span></div><div><b>${N(s.ahead)}</b><span>${L('قدامك','Ahead of you')}</span></div></div>`}
+ let trio='';if(mine&&mine.st==='w'){const s=status(mine);const now1=q.called.filter(x=>!h||x.svc===mine.svc).sort((a,b)=>b.ct-a.ct)[0];trio=`<div class="trio"><div><b>${now1?lab(now1):'–'}</b><span>${L('بيتخدم دلوقتي','Now serving')}</span></div><div class="me"><b>${s.label}</b><span>${L('رقمك','Your number')}</span></div><div><b>${N(s.ahead)}</b><span>${L('قدامك','Ahead of you')}</span></div></div>`}
  return `<div class="mirror"><div class="hd"><span><span class="dot live"></span> ${L('شاشة الفرع لايف','Live branch screen')}</span><span>${esc(pName(p))}</span></div>${trio}<div class="mctr">${Array.from({length:p.c},(_,i)=>{const t=cur(i+1);return `<div class="${t&&last&&t.id===last.id?'hot':''}"><b>${t?lab(t):'—'}</b>${h?esc(sName(p.s[i])):L('شباك','Counter')+' '+N(i+1)}</div>`}).join('')}</div><div class="hd"><span>${L('مستني في الصالة','Waiting in the hall')}: ${N(q.wait.length)}</span><span>${hm(now())}</span></div></div>`}
 let dck=ls.get('nx_dck',{});
-function docsBox(t){const s=sv(PL(t.pid),t.svc);const d=s[4]||[];if(!d.length)return '';const ck=dck[t.id]||[];return `<details class="card" ${ck.length<d.length?'open':''}><summary>${L('ورقك جاهز؟','Papers ready?')} <span class="mut small">${N(ck.length)}/${N(d.length)}</span></summary><div style="display:grid;gap:6px;margin-top:8px">${d.map((x,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:36px"><input type="checkbox" data-dck="${t.id}|${i}" ${ck.includes(i)?'checked':''} style="width:22px;min-height:22px;height:22px;flex:none">${esc(L(x[0],x[1]))}</label>`).join('')}<p class="small mut" style="margin:0">${L('قائمة استرشادية للتجربة. اتأكد من الجهة قبل ما تنزل.','Example list for testing. Confirm with the office before you go.')}</p></div></details>`}
+function docsBox(t){const s=sv(PL(t.pid),t.svc);const d=s[4]||[];if(!d.length)return '';const ck=dck[t.id]||[];return `<details class="card" ${ck.length<d.length?'open':''}><summary>${L('ورقك جاهز؟','Papers ready?')} <span class="mut small">${N(ck.length)}/${N(d.length)}</span></summary><div style="display:grid;gap:6px;margin-top:8px">${d.map((x,i)=>`<label style="display:flex;gap:10px;align-items:center;min-height:36px"><input type="checkbox" data-dck="${t.id}|${i}" ${ck.includes(i)?'checked':''} style="width:22px;min-height:22px;height:22px;flex:none">${esc(L(x[0],x[1]))}</label>`).join('')}<p class="small mut" style="margin:0">${L('اتأكد من الجهة قبل ما تنزل.','Example list for testing. Confirm with the office before you go.')}</p></div></details>`}
 function renderChat(){
  const m=$('#msgs');if(!m)return;if(!chat.length)greet();
  m.innerHTML=chat.map(c=>`<div class="b ${c.w==='m'?'me':''}">${esc(c.w==='m'?c.x:L(c.ar,c.en))}<small>${hm(c.t)}</small></div>`).join('');
@@ -829,7 +829,7 @@ function holdSheet(id){const t=T().find(x=>x.id===id);const code=id.slice(0,6).t
  <label for="hold-name" class="small"><b>${L('الاسم','Name')}</b><input id="hold-name" maxlength="30" value="${esc(t&&t.held||'')}"></label>
  <div class="card"><div class="small mut">${L('كود المتابعة','Follow code')}</div><div style="font-size:30px;font-weight:700;direction:ltr;letter-spacing:.1em">${code}</div><div class="small mut">${L('في التطبيق: "تابع دور حد بكود"','In the app: "Follow a turn by code"')}</div></div>
  <div class="acts2"><button class="btn" data-holdsave="${id}">${L('احفظ','Save')}</button><button class="btn line" data-copy="${code}">${L('انسخ الرسالة','Copy message')}</button></div>${t&&t.held?`<button class="btn ghost" data-holdclear="${id}">${L('رجّع الدور ليا','Take my turn back')}</button>`:''}<button class="btn ghost" data-close>${L('رجوع','Back')}</button>`)}
-function pickSheet(pid,svc){const p=PL(pid),s=sv(p,svc),d=s[4]||[];const h=p.k==='hosp';sheet(`<h3 style="margin:0">${esc(sName(s))}</h3><p class="mut small" style="margin:0">${esc(pName(p))}</p>${h?`<div class="held" style="border-style:solid">${docAt(pid,svc)?L('الدكتور موجود في العيادة.','The doctor is in the clinic.'):L('الدكتور لسه ماوصلش. هنبعتلك أول ما يوصل.','The doctor has not arrived yet. We will message you the moment they do.')}</div>`:''}<b>${L('الورق المطلوب قبل ما تنزل','Papers to bring before you leave')}</b><ul style="margin:0;padding-inline-start:20px">${d.map(x=>`<li>${esc(L(x[0],x[1]))}</li>`).join('')}</ul><p class="small mut" style="margin:0">${L('قائمة استرشادية للتجربة.','Example list for testing.')}</p><button class="btn" data-takes="${pid}|${svc}">${L('احجز الدور','Book this turn')}</button><button class="btn ghost" data-place="${pid}">${L('رجوع','Back')}</button>`)}
+function pickSheet(pid,svc){const p=PL(pid),s=sv(p,svc),d=s[4]||[];const h=p.k==='hosp';sheet(`<h3 style="margin:0">${esc(sName(s))}</h3><p class="mut small" style="margin:0">${esc(pName(p))}</p>${h?`<div class="held" style="border-style:solid">${docAt(pid,svc)?L('الدكتور موجود في العيادة.','The doctor is in the clinic.'):L('الدكتور لسه ماوصلش. هنبعتلك أول ما يوصل.','The doctor has not arrived yet. We will message you the moment they do.')}</div>`:''}<b>${L('الورق المطلوب قبل ما تنزل','Papers to bring before you leave')}</b><ul style="margin:0;padding-inline-start:20px">${d.map(x=>`<li>${esc(L(x[0],x[1]))}</li>`).join('')}</ul><button class="btn" data-takes="${pid}|${svc}">${L('احجز الدور','Book this turn')}</button><button class="btn ghost" data-place="${pid}">${L('رجوع','Back')}</button>`)}
 function trackSheet(){sheet(`<h3 style="margin:0">${L('تابع دور حد','Follow someone\'s turn')}</h3><label for="trk-code" class="small"><b>${L('الكود (6 حروف)','Code (6 characters)')}</b><input id="trk-code" maxlength="6" dir="ltr" style="text-transform:uppercase;letter-spacing:.1em"></label><p id="trk-msg" class="small bad"></p><button class="btn" data-trkgo>${L('تابع','Follow')}</button><button class="btn ghost" data-close>${L('رجوع','Back')}</button>`)}
 
 /* ---------- events ---------- */
@@ -870,7 +870,7 @@ document.addEventListener('click',async e=>{
 });
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='waf'){const i=$('#wa-in');const v=i.value;i.value='';waIn(v);return}
- if(e.target.id==='pilotForm'){const f=e.target,btn=f.querySelector('button');btn.disabled=true;const r={name:$('#pf-name').value.trim(),org:$('#pf-org').value.trim(),kind:$('#pf-type').value,phone:$('#pf-phone').value.trim()};fetch('https://mztkzuzmyhhidwarxgit.supabase.co/rest/v1/pilot_requests',{method:'POST',headers:{apikey:'sb_publishable_aV-6pqDLJxLR9hV_5yDZqA_6aIj2wEO','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(r)}).then(x=>{if(!x.ok)throw 0;$('#pf-msg').innerHTML=`<span class="ok">${L('وصلنا طلبك. هنكلمك قريب.','Thanks, we received your request and will be in touch soon.')}</span>`;f.reset()}).catch(()=>{$('#pf-msg').innerHTML=`<span class="bad">${L('الطلب مااتبعتش. جرّب تاني بعد شوية.','The request did not go through. Please try again shortly.')}</span>`}).finally(()=>{btn.disabled=false})}
+ if(e.target.id==='pilotForm'){const f=e.target,btn=f.querySelector('button');btn.disabled=true;const r={name:$('#pf-name').value.trim(),org:$('#pf-org').value.trim(),kind:$('#pf-type').value,phone:$('#pf-phone').value.trim()};fetch('https://mztkzuzmyhhidwarxgit.supabase.co/rest/v1/pilot_requests',{method:'POST',headers:{apikey:'sb_publishable_aV-6pqDLJxLR9hV_5yDZqA_6aIj2wEO','Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(r)}).then(x=>{if(!x.ok)throw 0;$('#pf-msg').innerHTML=`<span class="ok">${L('وصلنا طلبك. هنكلمك قريب.','Thanks, we received your request and will be in touch soon.')}</span>`;f.reset()}).catch(()=>{$('#pf-msg').innerHTML=`<span class="bad">${L('الطلب ماتبعتش. جرّب تاني بعد شوية.','The request did not go through. Please try again shortly.')}</span>`}).finally(()=>{btn.disabled=false})}
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='st-place'){stP=e.target.value;ls.set('nx_stp',stP);stC=1;fillSel();render()}

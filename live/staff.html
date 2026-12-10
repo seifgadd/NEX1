@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – شاشة الموظف</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=20"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=20"></script><script src="common.js?v=20"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=21"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=21"></script><script src="common.js?v=21"></script>
 </head><body>
 <div class="bar"><a class="logo" href="../">NEX1</a><b id="ttl"></b><div class="sp"><button id="lang"></button><a class="b" id="tv" target="_blank"></a><button id="out" hidden></button></div></div>
 <main class="wrap" id="main"></main>
@@ -37,7 +37,7 @@ main.addEventListener('click',async e=>{const x=e.target.closest('button');if(!x
  if(x.id==='next'){const {data,error}=await sb.rpc('call_next',{p_branch:B,p_counter:C,p_service:SV||null});if(error)throw error;if(data&&data[0]){NX.notify(data[0].id)}}
  if(x.dataset.fin){const cur=q.find(t=>t.status==='called'&&t.counter===C);if(cur){const {error}=await sb.rpc('finish_ticket',{p_ticket:cur.id,p_status:x.dataset.fin});if(error)throw error}}
  if(x.dataset.lvl){const n=+x.dataset.lvl,c=+x.dataset.cur;const {error}=await sb.rpc('set_level',{p_ticket:x.dataset.t,p_level:c===n?0:n});if(error)throw error}
- if(x.dataset.dr){const on=x.dataset.on==='1';const {error}=await sb.rpc('set_doctor',{p_branch:B,p_service:x.dataset.dr,p_in:on});if(error)throw error;if(on)NX.notify(null,{doctor:{branch:B,service:x.dataset.dr,in:true}});NX.toast(on?L('اتبعت تنبيه للي حاجزين.','Alert sent to people booked.'):L('اتسجل.','Saved.'))}
+ if(x.dataset.dr){const on=x.dataset.on==='1';const {error}=await sb.rpc('set_doctor',{p_branch:B,p_service:x.dataset.dr,p_in:on});if(error)throw error;if(on)NX.notify(null,{doctor:{branch:B,service:x.dataset.dr,in:true}});NX.toast(on?L('اتبعت تنبيه للي حاجزين.','Alert sent to people booked.'):L('اتحفظ.','Saved.'))}
  if(x.dataset.walk){const {data,error}=await sb.rpc('take_ticket',{p_branch:B,p_service:x.dataset.walk,p_channel:'walkin'});if(error)throw error;lastWalk=data[0]}
  if(x.id==='print'){window.print()}
 }catch(err){NX.toast(NX.errText(err))}finally{busy=false}refresh()});

@@ -181,7 +181,7 @@ async function pickService(wa: string, branchId: string, en: boolean) {
     [{ title: en ? "Services" : "الخدمات", rows: ss.map((s) => {
       const n = cnt[b.id + ":" + s.code] ?? 0;
       const mins = Math.max(1, Math.round((n + 1) * s.avg_min / (b.counters || 1)));
-      return { id: `s:${b.id}:${s.code}`, title: en ? s.name_en : s.name_ar, description: en ? `👥 ${n} ahead · ⏱️ ~${mins} min · 📋 ${s.docs?.length ?? 0} papers` : `👥 ${n} قدامك · ⏱️ ~${mins} د · 📋 ${s.docs?.length ?? 0} ورق` };
+      return { id: `s:${b.id}:${s.code}`, title: en ? s.name_en : s.name_ar, description: en ? `👥 ${n} ahead · ⏱️ ~${mins} min · 📋 ${s.docs?.length ?? 0} papers` : `👥 ${n} قدامك · ⏱️ ~${mins} دقيقة · 📋 ${s.docs?.length ?? 0} ورق` };
     }) }],
     { header: placeTitle(b, en) });
 }
@@ -201,7 +201,7 @@ async function card(wa: string, t: any, en: boolean, title?: string) {
   const head = title ?? (en ? "🎫 *Your ticket*" : "🎫 *دورك*");
   const body = en
     ? `${head}\n${LINE}\n🔢 Number  *${t.label}*\n📍 ${br ? placeTitle(br, true) : ""}\n🗂️ ${s?.name_en ?? ""}\n👥 Ahead  *${ahead}*\n⏱️ Wait  *~${mins} min*` + (dr ? `\n👨‍⚕️ Doctor  ${dr}` : "") + `\n${LINE}\n🔑 Code  ${t.code}`
-    : `${head}\n${LINE}\n🔢 رقمك  *${t.label}*\n📍 ${br ? placeTitle(br, false) : ""}\n🗂️ ${s?.name_ar ?? ""}\n👥 قدامك  *${ahead}*\n⏱️ الانتظار  *~${mins} د*` + (dr ? `\n👨‍⚕️ الدكتور  ${dr}` : "") + `\n${LINE}\n🔑 الكود  ${t.code}`;
+    : `${head}\n${LINE}\n🔢 رقمك  *${t.label}*\n📍 ${br ? placeTitle(br, false) : ""}\n🗂️ ${s?.name_ar ?? ""}\n👥 قدامك  *${ahead}*\n⏱️ الانتظار  *~${mins} دقيقة*` + (dr ? `\n👨‍⚕️ الدكتور  ${dr}` : "") + `\n${LINE}\n🔑 الكود  ${t.code}`;
   return buttons(wa, body, [b.status, b.papers, b.more], { footer: en ? "We'll message you before your turn" : "هنبعتلك قبل دورك بشوية" });
 }
 
@@ -247,7 +247,7 @@ async function leaveCheck(branch: string, day: string) {
       const en = await langOf(c.wa_id);
       await send(c.wa_id, en
         ? `🚶 *Time to leave home*\n${LINE}\n🎫 ${t.label}\n👥 Ahead  *${i}*\n⏱️ Your turn  *~${eta} min*\n🏠 Your trip  ${c.travel_min} min`
-        : `🚶 *وقت النزول*\n${LINE}\n🎫 ${t.label}\n👥 قدامك  *${i}*\n⏱️ دورك بعد  *~${eta} د*\n🏠 مشوارك  ${c.travel_min} د`);
+        : `🚶 *وقت النزول*\n${LINE}\n🎫 ${t.label}\n👥 قدامك  *${i}*\n⏱️ دورك بعد  *~${eta} دقيقة*\n🏠 مشوارك  ${c.travel_min} دقيقة`);
     }
   }
 }
@@ -283,7 +283,7 @@ async function handle(wa: string, raw: string, id = "") {
   if (id === "cancel") {
     const t = await activeTicket(wa);
     if (!t || t.status !== "waiting") return menu(wa, en);
-    return buttons(wa, en ? `Cancel ticket *${t.label}*?` : `متأكد تلغي دور *${t.label}*؟`, [b.yes, b.back]);
+    return buttons(wa, en ? `Cancel ticket *${t.label}*?` : `متأكد إنك عايز تلغي دور *${t.label}*؟`, [b.yes, b.back]);
   }
   if (id === "cancel_yes") return cancel();
   if (id === "rebook") return rebook();
@@ -341,15 +341,15 @@ async function handle(wa: string, raw: string, id = "") {
     await save();
     if (!t || t.status !== "waiting") return buttons(wa, en ? "You have no waiting ticket." : "معندكش دور مستني.", [b.book]);
     await sb.from("ticket_contacts").update({ travel_min: m, leave_sent: false }).eq("ticket_id", t.id);
-    await buttons(wa, en ? `👍 *Done*\nTrip: ${m} min.\nWe'll tell you when to leave.` : `👍 *تمام*\nالمشوار: ${m} د.\nهنقولك امتى تنزل.`, [b.status, b.papers]);
+    await buttons(wa, en ? `👍 *Done*\nTrip: ${m} min.\nWe'll tell you when to leave.` : `👍 *تمام*\nالمشوار: ${m} دقيقة.\nهنقولك امتى تنزل.`, [b.status, b.papers]);
     return leaveCheck(t.branch_id, t.day);
   }
   async function cancel() {
     const t = await activeTicket(wa);
     await save();
-    if (!t || t.status !== "waiting") return buttons(wa, en ? "No waiting ticket to cancel." : "مفيش دور مستني نلغيه.", [b.book]);
+    if (!t || t.status !== "waiting") return buttons(wa, en ? "No waiting ticket to cancel." : "مفيش دور مستني عشان نلغيه.", [b.book]);
     await sb.rpc("cancel_ticket", { p_ticket: t.id, p_code: t.code });
-    return buttons(wa, en ? `✖️ *Cancelled*\nTicket ${t.label} is cancelled.` : `✖️ *اتلغى*\nدور ${t.label} اتلغى.`, [b.book, b.menu]);
+    return buttons(wa, en ? `✖️ *Cancelled*\nTicket ${t.label} is cancelled.` : `✖️ *تم الإلغاء*\nدور ${t.label} اتلغى.`, [b.book, b.menu]);
   }
   async function rebook() {
     const act = await activeTicket(wa);
@@ -403,7 +403,7 @@ async function notify(req: Request) {
     await sb.from("tickets").update({ near_sent: true }).eq("id", q[i].id);
     if (!w) continue;
     const en = await langOf(w);
-    await send(w, en ? `⏰ *Your turn is close*\n${LINE}\n🎫 ${q[i].label}\n👥 Ahead  *${i}*\nStart heading over now.` : `⏰ *دورك قرّب*\n${LINE}\n🎫 ${q[i].label}\n👥 قدامك  *${i}*\nابدأ اتحرك دلوقتي.`);
+    await send(w, en ? `⏰ *Your turn is close*\n${LINE}\n🎫 ${q[i].label}\n👥 Ahead  *${i}*\nStart heading over now.` : `⏰ *دورك قرّب*\n${LINE}\n🎫 ${q[i].label}\n👥 قدامك  *${i}*\nاتحرك دلوقتي.`);
   }
   await leaveCheck(t.branch_id, t.day);
   return new Response("ok", { headers: CORS });
