@@ -38,7 +38,7 @@ h2{display:flex;gap:8px;align-items:center}
 {
 const {sb,L,esc}=NX;const main=document.getElementById('main');
 const HERE=location.origin+location.pathname;
-let P=[],tab='in',recovery=false;
+let P=[],tab=/signup/.test(location.hash+location.search)?'up':'in',recovery=false;
 function hdr(){document.title='NEX1 – '+L('حسابي','My account');document.getElementById('ttl').textContent=L('حسابي','My account');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('bookl').textContent=L('احجز دور','Book a turn')}
 document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
 hdr();
