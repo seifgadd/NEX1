@@ -16,9 +16,14 @@ window.NX = (() => {
   function dress() {
     const lg = document.querySelector(".bar .logo"); if (lg && !lg.querySelector("svg")) lg.insertAdjacentHTML("afterbegin", LOGO);
     if (!document.querySelector(".liquid")) document.body.insertAdjacentHTML("afterbegin", '<div class="liquid" aria-hidden="true"><i></i><i></i><i></i></div>');
+    const bar = document.querySelector(".bar"); if (bar) bar.setAttribute("role", "banner");
     const m = document.getElementById("main"); if (!m) return;
+    if (m.tagName !== "MAIN") m.setAttribute("role", "main");
+    const a11y = () => { m.querySelectorAll(".scroll,.heat").forEach(x => { if (!x.hasAttribute("tabindex")) { x.tabIndex = 0; x.setAttribute("role", "region"); x.setAttribute("aria-label", x.className); } });
+      let h = document.getElementById("sr-h1"); if (!m.querySelector("h1:not(#sr-h1)")) { if (!h) { m.insertAdjacentHTML("afterbegin", '<h1 class="sr" id="sr-h1"></h1>'); h = document.getElementById("sr-h1"); } if (h.textContent !== document.title) h.textContent = document.title; } else if (h) h.remove(); };
+    new MutationObserver(a11y).observe(m, { childList: true, subtree: true }); a11y();
     const go = () => { document.body.classList.add("nx-in"); setTimeout(() => document.body.classList.remove("nx-in"), 1400); };
-    if (m.children.length) go(); else { const mo = new MutationObserver(() => { if (m.children.length) { mo.disconnect(); go(); } }); mo.observe(m, { childList: true }); }
+    const has = () => m.querySelector(":scope > :not(#sr-h1)"); if (has()) go(); else { const mo = new MutationObserver(() => { if (has()) { mo.disconnect(); go(); } }); mo.observe(m, { childList: true }); }
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", dress); else dress();
   let tt; function toast(m) { let el = document.getElementById("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; document.body.appendChild(el); } el.textContent = m; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => (el.hidden = true), 4500); }

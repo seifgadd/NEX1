@@ -11,6 +11,12 @@
 <meta property="og:title" content="NEX1 – خلّي الطابور يستناك · Let the line wait for you">
 <meta property="og:description" content="One queue and booking app for hospitals, traffic, banks, social insurance and Shahr Aqari in Egypt.">
 <meta property="og:image" content="https://seifgadd.github.io/NEX1/icon-512.png">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://seifgadd.github.io/NEX1/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "name": "NEX1", "alternateName": "نكست ون", "url": "https://seifgadd.github.io/NEX1/", "inLanguage": ["ar-EG", "en"]}, {"@type": "MobileApplication", "name": "NEX1", "applicationCategory": "LifestyleApplication", "operatingSystem": "Web, WhatsApp", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EGP"}, "areaServed": "EG", "url": "https://seifgadd.github.io/NEX1/live/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "لازم أنزّل تطبيق؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. واتساب كفاية."}}, {"@type": "Question", "name": "لو اتأخرت؟", "acceptedAnswer": {"@type": "Answer", "text": "غيّر دورك بضغطة."}}, {"@type": "Question", "name": "حد يقدر يدخل قبل دوره؟", "acceptedAnswer": {"@type": "Answer", "text": "لأ. كل دور متسجل."}}, {"@type": "Question", "name": "بكام؟", "acceptedAnswer": {"@type": "Answer", "text": "مجاني."}}]}]}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -474,7 +480,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
 .fx-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
 .fx .logo{color:#fff;font-size:22px}
 .fx-brand p{margin:10px 0 0;color:#e8cf8f;font-weight:600}
-.fx h4{color:#fff;margin:4px 0 12px;font-size:15px}
+.fx h3{color:#fff;margin:4px 0 12px;font-size:15px}
 .fx-grid>div:not(.fx-brand){display:grid;align-content:start;gap:2px}
 .fx a,.fx button{color:#a9cbbd;text-decoration:none;background:none;border:0;padding:5px 0;text-align:start;font-size:15px}
 .fx a:hover,.fx button:hover{color:#fff}
@@ -496,6 +502,19 @@ body.lfade #v-site{animation:nxFade .35s ease}
 @media(max-width:700px){.steps3{grid-template-columns:minmax(0,1fr)}.steps3 li{padding:22px}}
 .hx-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}
 @media(max-width:860px){.hx-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* live crowd strip */
+.lv{padding:8px 0 0}
+.lv-in{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.lv-t{display:inline-flex;align-items:center;gap:8px;font-weight:700;white-space:nowrap}
+.lv-t i{width:9px;height:9px;border-radius:50%;background:#e0533d;animation:tkp 1.8s infinite}
+.lv-row{display:flex;flex-wrap:wrap;gap:10px;padding:6px 2px;flex:1;min-width:0}
+.lv-row::-webkit-scrollbar{display:none}
+.lv-c{flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:14.5px;background:linear-gradient(135deg,light-dark(#ffffffcc,#ffffff16),light-dark(#ffffff66,#ffffff08));border:1px solid light-dark(#ffffffee,#ffffff26);box-shadow:0 6px 18px light-dark(#0b3d2e14,#0004);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.lv-c b{font-weight:600}
+.lv-c .d{width:8px;height:8px;border-radius:50%}
+.lv-c .m{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.lv-t i,.tk-live i{animation:none}}
 </style>
 </head>
 <body>
@@ -505,7 +524,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
 <div id="v-site" class="view">
 <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-<a class="skip" href="#how"><span lang="ar">تخطّي للمحتوى</span><span lang="en">Skip to content</span></a>
+<a class="skip" href="#top"><span lang="ar">تخطّي للمحتوى</span><span lang="en">Skip to content</span></a>
 <nav class="tn" aria-label="NEX1">
  <div class="tn-in">
   <a class="logo" href="#" aria-label="NEX1"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#0b3d2e"/><circle cx="30" cy="16" r="3.5" fill="#0b3d2e"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a>
@@ -535,6 +554,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
  </div>
 </nav>
 
+<main id="top">
 <header class="hx">
  <div class="wrap hx-grid">
   <div class="hx-copy">
@@ -548,7 +568,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
    <ul class="hx-ticks">
     <li><span lang="ar">مجاني</span><span lang="en">Free</span></li>
     <li><span lang="ar">من غير تطبيق</span><span lang="en">No app needed</span></li>
-    <li><span lang="ar">5 أماكن</span><span lang="en">5 kinds of places</span></li>
+    <li><span lang="ar">5 قطاعات</span><span lang="en">5 sectors</span></li>
    </ul>
   </div>
   <div class="hx-art" aria-hidden="true">
@@ -568,6 +588,11 @@ body.lfade #v-site{animation:nxFade .35s ease}
  </div>
 </header>
 
+<section class="lv" id="live" hidden aria-live="polite"><div class="wrap lv-in">
+ <span class="lv-t"><i></i><span lang="ar">الزحمة دلوقتي</span><span lang="en">Crowds right now</span></span>
+ <div class="lv-row" id="lvRow"></div>
+</div></section>
+
 <section class="sx" id="how"><div class="wrap">
  <div class="sx-head"><h2><span lang="ar">3 خطوات بس</span><span lang="en">Three steps</span></h2></div>
  <ol class="steps3">
@@ -578,7 +603,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
 </div></section>
 
 <section class="sx" id="sectors"><div class="wrap">
- <div class="sx-head"><h2><span lang="ar">احجز في</span><span lang="en">Book at</span></h2><a class="sx-more" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">كل الأماكن</span><span lang="en">All places</span></a></div>
+ <div class="sx-head"><h2><span lang="ar">احجز دورك في</span><span lang="en">Book your turn at</span></h2><a class="sx-more" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">كل الأماكن</span><span lang="en">All places</span></a></div>
  <div class="bento" id="secList"></div>
 </div></section>
 
@@ -630,12 +655,13 @@ body.lfade #v-site{animation:nxFade .35s ease}
  </div>
 </div></section>
 
+</main>
 <footer class="fx"><div class="wrap">
  <div class="fx-grid">
   <div class="fx-brand"><a class="logo" href="#" aria-label="NEX1"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#06231a"/><circle cx="30" cy="16" r="3.5" fill="#06231a"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a><p><bdi lang="ar">خلّي الطابور يستناك</bdi><bdi lang="en">Let the line wait for you</bdi></p></div>
-  <div><h4><span lang="ar">للناس</span><span lang="en">People</span></h4><a href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a><a href="https://wa.me/15556431747?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener"><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a><a href="https://seifgadd.github.io/NEX1/live/account.html"><span lang="ar">حسابي</span><span lang="en">My account</span></a></div>
-  <div><h4><span lang="ar">للجهات</span><span lang="en">Institutions</span></h4><a href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">دخول الموظفين</span><span lang="en">Staff login</span></a><a href="https://seifgadd.github.io/NEX1/live/officials.html"><span lang="ar">لوحة الإدارة</span><span lang="en">Dashboard</span></a><button data-go="inst"><span lang="ar">اطلب تجربة</span><span lang="en">Request a pilot</span></button></div>
-  <div><h4><span lang="ar">NEX1</span><span lang="en">NEX1</span></h4><button data-go="faq"><span lang="ar">أسئلة</span><span lang="en">FAQ</span></button><a href="https://seifgadd.github.io/NEX1/privacy.html"><span lang="ar">الخصوصية</span><span lang="en">Privacy</span></a><button data-lang><span lang="ar">English</span><span lang="en">عربي</span></button></div>
+  <div><h3><span lang="ar">للناس</span><span lang="en">People</span></h3><a href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a><a href="https://wa.me/15556431747?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener"><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a><a href="https://seifgadd.github.io/NEX1/live/account.html"><span lang="ar">حسابي</span><span lang="en">My account</span></a></div>
+  <div><h3><span lang="ar">للجهات</span><span lang="en">Institutions</span></h3><a href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">دخول الموظفين</span><span lang="en">Staff login</span></a><a href="https://seifgadd.github.io/NEX1/live/officials.html"><span lang="ar">لوحة الإدارة</span><span lang="en">Dashboard</span></a><button data-go="inst"><span lang="ar">اطلب تجربة</span><span lang="en">Request a pilot</span></button></div>
+  <div><h3><span lang="ar">NEX1</span><span lang="en">NEX1</span></h3><button data-go="faq"><span lang="ar">أسئلة</span><span lang="en">FAQ</span></button><a href="https://seifgadd.github.io/NEX1/privacy.html"><span lang="ar">الخصوصية</span><span lang="en">Privacy</span></a><button data-lang><span lang="ar">English</span><span lang="en">عربي</span></button></div>
  </div>
  <div class="fx-bot"><span>© 2026 NEX1</span><span lang="ar">صُنع في مصر</span><span lang="en">Made in Egypt</span></div>
 </div></footer>
@@ -1106,6 +1132,22 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
  if(RM)return;
  var hb=document.querySelector('.hero .hbg'),lq=document.querySelectorAll('.liquid i'),tk=false;
  window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var y=window.scrollY;if(hb&&y<1200)hb.style.transform='translateY('+(y*.25)+'px) scale(1.04)';lq.forEach(function(b,i){b.style.translate='0 '+(-y*(.05+i*.03))+'px'});tk=false})},{passive:true});
+})();
+</script>
+<script>
+/* live crowd strip: real numbers from the NEX1 database */
+(function(){
+ var U='https://mztkzuzmyhhidwarxgit.supabase.co/rest/v1/',K='sb_publishable_aV-6pqDLJxLR9hV_5yDZqA_6aIj2wEO',H={apikey:K,Authorization:'Bearer '+K};
+ var E={hosp:'🏥',traffic:'🚗',bank:'🏦',ins:'🧾',reg:'📜'},data=null;
+ function ar(){return document.documentElement.lang!=='en'}
+ function paint(){if(!data)return;var row=document.getElementById('lvRow');if(!row)return;
+  row.innerHTML=data.map(function(b){var r=b.n/Math.max(1,b.counters||1),c=r<2?'#2fa36b':r<5?'#c9a961':'#e0533d',lv=r<2?(ar()?'هادي':'Quiet'):r<5?(ar()?'متوسط':'Moderate'):(ar()?'زحمة':'Busy');
+   var nm=(E[b.sector]||'🏢')+' '+(ar()?b.name_ar:b.name_en);var esc=function(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
+   return '<a class="lv-c" href="https://seifgadd.github.io/NEX1/live/"><span class="d" style="background:'+c+'"></span><b>'+esc(nm)+'</b><span class="m">'+lv+' · '+b.n+' '+(ar()?'مستني':'waiting')+'</span></a>'}).join('');
+  document.getElementById('live').hidden=false}
+ function load(){Promise.all([fetch(U+'branches?select=id,name_ar,name_en,sector,counters&active=eq.true&order=id',{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()}),fetch(U+'public_tickets?select=branch_id&status=eq.waiting',{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()})]).then(function(a){var cnt={};a[1].forEach(function(t){cnt[t.branch_id]=(cnt[t.branch_id]||0)+1});data=a[0].map(function(b){b.n=cnt[b.id]||0;return b});paint()}).catch(function(){})}
+ load();setInterval(function(){if(!document.hidden)load()},30000);
+ new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
 </script>
 </body>

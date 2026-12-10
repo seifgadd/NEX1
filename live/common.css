@@ -1,5 +1,5 @@
 /* NEX1 live pages: same liquid-glass look as the main site */
-:root{color-scheme:dark;--bg:#06180f;--ink:#eef6f2;--mut:#a7bdb3;--line:#ffffff1f;--card:#ffffff0d;--em:#0b3d2e;--em2:#135a43;--gold:#c9a961;--gold2:#e7d39b;--coral:#e0533d;--ok:#4fd19c;--glass:linear-gradient(145deg,#ffffff1c,#ffffff08);--edge:#ffffff2b}
+:root{color-scheme:dark;--bg:#06180f;--ink:#eef6f2;--mut:#a7bdb3;--line:#ffffff1f;--card:#ffffff0d;--em:#0b3d2e;--em2:#135a43;--gold:#c9a961;--gold2:#e7d39b;--coral:#c8432e;--ok:#4fd19c;--glass:linear-gradient(145deg,#ffffff1c,#ffffff08);--edge:#ffffff2b}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:radial-gradient(1200px 700px at 100% -10%,#135a4355,transparent 60%),radial-gradient(900px 600px at -10% 110%,#c9a96122,transparent 60%),linear-gradient(180deg,#071d14,#04110b);color:var(--ink);font:16px/1.55 "Readex Pro",Tahoma,Arial,sans-serif;overflow-x:clip;min-height:100vh}
@@ -88,3 +88,5 @@ body.nx-in .wrap>*:nth-child(2){animation-delay:.08s}body.nx-in .wrap>*:nth-chil
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}.bar #ttl{display:none}.card.row>label{flex:1 1 100%!important}}
 @media print{.bar,.noprint,.liquid{display:none!important}body{background:#fff;color:#000}}
+
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
