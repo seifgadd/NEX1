@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – لوحة المسؤولين</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=28"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=28"></script><script src="common.js?v=28"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=29"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=29"></script><script src="common.js?v=29"></script>
 <style>
 .heat{display:grid;gap:3px;font-size:13px;overflow-x:auto}
 .heat .h{color:var(--mut);text-align:center;direction:ltr}
@@ -32,7 +32,7 @@ document.getElementById('out').onclick=async()=>{await sb.auth.signOut();locatio
 hdr();
 if(!NX.ready)NX.setupNotice(main);else boot();
 async function boot(){const {data}=await sb.auth.getSession();if(!data.session)return login();document.getElementById('out').hidden=false;P=await NX.places();await load();setInterval(loadLive,15000)}
-function login(){main.innerHTML='<form class="card" id="lf" style="max-width:420px;display:grid;gap:12px"><h2>'+L('دخول المسؤولين','Officials sign in')+'</h2><p class="small mut">'+L('بحساب مدير في NEX1.','With a NEX1 manager account.')+'</p><label>'+L('الإيميل','Email')+'<input id="em" type="email" required dir="ltr" autocomplete="username"></label><label>'+L('كلمة السر','Password')+'<input id="pw" type="password" required autocomplete="current-password"></label><button class="btn">'+L('دخول','Sign in')+'</button><p class="small mut" id="lm"></p></form>';
+function login(){main.innerHTML='<form class="card" id="lf" style="max-width:420px;display:grid;gap:12px"><h2>'+L('دخول المسؤولين','Officials sign in')+'</h2><p class="small mut">'+L('بحساب مدير في NEX1.','With a NEX1 manager account.')+'</p>'+NX.gBtn()+'<label>'+L('الإيميل','Email')+'<input id="em" type="email" required dir="ltr" autocomplete="username"></label><label>'+L('كلمة السر','Password')+'<input id="pw" type="password" required autocomplete="current-password"></label><button class="btn">'+L('دخول','Sign in')+'</button><p class="small mut" id="lm"></p></form>';
  document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:document.getElementById('em').value,password:document.getElementById('pw').value});if(error){document.getElementById('lm').textContent=NX.errText(error);return}boot()}}
 function dayMinus(n){const d=new Date(NX.today()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-n);return d.toISOString().slice(0,10)}
 async function load(){const {data,error}=await sb.rpc('branch_stats',{p_from:dayMinus(R-1),p_to:NX.today()});if(error){main.innerHTML='<div class="warn">'+esc(NX.errText(error))+'</div>';return}rows=data||[];try{const r=await sb.from('pilot_requests').select('*').order('created_at',{ascending:false}).limit(50);PR=r.data||[]}catch(e){PR=[]}await loadLive()}

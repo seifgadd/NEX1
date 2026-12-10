@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – لوحة المدير</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=28"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=28"></script><script src="common.js?v=28"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=29"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=29"></script><script src="common.js?v=29"></script>
 </head><body>
 <div class="bar"><a class="logo" href="../">NEX1</a><b id="ttl"></b><div class="sp"><a class="b" href="officials.html" id="off"></a><button id="lang"></button><button id="out" hidden></button></div></div>
 <main class="wrap" id="main"></main>
@@ -16,7 +16,7 @@ document.getElementById('out').onclick=async()=>{await sb.auth.signOut();locatio
 hdr();
 if(!NX.ready)NX.setupNotice(main);else boot();
 async function boot(){const {data}=await sb.auth.getSession();if(!data.session)return login();document.getElementById('out').hidden=false;P=await NX.places();B=P[0]&&P[0].id;await load()}
-function login(){main.innerHTML='<form class="card" id="lf" style="max-width:420px;display:grid;gap:12px"><h2>'+L('دخول المدير','Manager sign in')+'</h2><label>'+L('الإيميل','Email')+'<input id="em" type="email" required dir="ltr" autocomplete="username"></label><label>'+L('كلمة السر','Password')+'<input id="pw" type="password" required autocomplete="current-password"></label><button class="btn">'+L('دخول','Sign in')+'</button><p class="small mut" id="lm"></p></form>';
+function login(){main.innerHTML='<form class="card" id="lf" style="max-width:420px;display:grid;gap:12px"><h2>'+L('دخول المدير','Manager sign in')+'</h2>'+NX.gBtn()+'<label>'+L('الإيميل','Email')+'<input id="em" type="email" required dir="ltr" autocomplete="username"></label><label>'+L('كلمة السر','Password')+'<input id="pw" type="password" required autocomplete="current-password"></label><button class="btn">'+L('دخول','Sign in')+'</button><p class="small mut" id="lm"></p></form>';
  document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const {error}=await sb.auth.signInWithPassword({email:document.getElementById('em').value,password:document.getElementById('pw').value});if(error){document.getElementById('lm').textContent=NX.errText(error);return}boot()}}
 let STF=[];
 async function load(){ver=null;try{const rq=await sb.rpc('list_staff');STF=rq.data||[]}catch(e){STF=[]}const r=await sb.from('log').select('*').eq('branch_id',B).eq('day',D).order('id');if(r.error){main.innerHTML='<div class="warn">'+esc(NX.errText(r.error))+'</div>';return}rows=r.data;

@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – شاشة الموظف</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=28"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=28"></script><script src="common.js?v=28"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=29"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=29"></script><script src="common.js?v=29"></script>
 </head><body>
 <div class="bar"><a class="logo" href="../">NEX1</a><b id="ttl"></b><div class="sp"><button id="lang"></button><a class="b" id="tv" target="_blank"></a><a class="b" id="mgr" href="manager.html" hidden></a><button id="out" hidden></button></div></div>
 <main class="wrap" id="main"></main>
@@ -20,7 +20,7 @@ async function boot(){const {data}=await sb.auth.getSession();if(!data.session)r
  if(!st.data)return notStaff(data.session.user);
  me=st.data;document.getElementById('mgr').hidden=me.role!=='manager';P=await NX.places();if(me.branch_id)P=P.filter(b=>b.id===me.branch_id);if(!P.find(b=>b.id===B))B=P[0]&&P[0].id;hdr();await refresh();if(!window.__iv)window.__iv=setInterval(refresh,3000)}
 async function login(){
- main.innerHTML='<form class="card" id="lf" novalidate style="max-width:460px;width:100%;margin:0 auto;display:grid;gap:12px"><div><h1 style="margin:0">🪪 '+L('دخول الموظفين','Staff login')+'</h1><p class="mut" style="margin:4px 0 0">'+L('ادخل لشاشة الشغل.','Sign in to your console.')+'</p></div>'+
+ main.innerHTML='<form class="card" id="lf" novalidate style="max-width:460px;width:100%;margin:0 auto;display:grid;gap:12px"><div><h1 style="margin:0">🪪 '+L('دخول الموظفين','Staff login')+'</h1><p class="mut" style="margin:4px 0 0">'+L('ادخل لشاشة الشغل.','Sign in to your console.')+'</p></div>'+NX.gBtn()+
  '<label>'+L('الإيميل','Email')+'<input id="em" type="email" dir="ltr" autocomplete="username"></label><label>'+L('كلمة السر','Password')+'<input id="pw" type="password" dir="ltr" autocomplete="current-password"></label><button class="btn gold">'+L('دخول','Log in')+'</button><p class="small" id="lm" style="margin:0;min-height:1.2em"></p></form>';
  const lm=document.getElementById('lm');const bad=t=>{lm.className='small bad';lm.textContent=t};
  document.getElementById('lf').onsubmit=async e=>{e.preventDefault();const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;

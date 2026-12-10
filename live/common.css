@@ -90,3 +90,4 @@ body.nx-in .wrap>*:nth-child(2){animation-delay:.08s}body.nx-in .wrap>*:nth-chil
 @media print{.bar,.noprint,.liquid{display:none!important}body{background:#fff;color:#000}}
 
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gbtn{background:#fff!important;color:#1f1f1f!important;border-color:#dadce0!important;gap:10px}

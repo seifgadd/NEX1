@@ -6,6 +6,7 @@
 <title>NEX1 | خلّي الطابور يستناك · Let the line wait for you</title>
 <meta name="claude:search" content="NEX1 is a virtual waiting room and booking app for Egypt that mirrors a branch's live queue screen on your phone, launching with hospital clinics, traffic units, banks, social insurance and the real estate registry, with a website, citizen app, staff console and waiting-hall screen. People take a ticket by simulated WhatsApp, see the papers to bring, get live alerts such as the doctor arriving, cancel and rebook in one tap, and check a fair-line log. Arabic first with English, deep emerald and gold. Also called a queue management system or e-ticketing.">
 <meta name="theme-color" content="#0b3d2e">
+<script>(function(){var m={'#app':'live/','#staff':'live/staff.html','#screen':'live/screen.html'};var t=m[location.hash];if(t)location.replace(t)})()</script>
 <meta name="description" content="NEX1: تطبيق واحد تحجز بيه دورك في المستشفيات والمرور والبنوك والتأمينات والشهر العقاري في مصر. One app to book your turn at hospitals, traffic units, banks, social insurance and the real estate registry in Egypt.">
 <link rel="canonical" href="https://seifgadd.github.io/NEX1/">
 <meta property="og:title" content="NEX1 – خلّي الطابور يستناك · Let the line wait for you">
@@ -629,7 +630,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
   <label for="pf-org"><span lang="ar">الجهة</span><span lang="en">Institution</span><input id="pf-org" required maxlength="150" autocomplete="organization"></label>
   <div class="f2">
    <label for="pf-type"><span lang="ar">النوع</span><span lang="en">Type</span><select id="pf-type"><option value="hosp">مستشفى / Hospital</option><option value="traffic">مرور / Traffic</option><option value="bank">بنك / Bank</option><option value="ins">تأمينات ومعاشات / Insurance &amp; pensions</option><option value="reg">شهر عقاري / Shahr Aqari</option><option value="other">غير ذلك / Other</option></select></label>
-   <label for="pf-phone"><span lang="ar">موبايل</span><span lang="en">Mobile</span><input id="pf-phone" inputmode="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
+   <label for="pf-phone"><span lang="ar">موبايل</span><span lang="en">Mobile</span><input id="pf-phone" type="tel" inputmode="tel" dir="ltr" required maxlength="20" autocomplete="tel" pattern="[0-9+ ]{8,20}" placeholder="01xxxxxxxxx"></label>
   </div>
   <button class="btn gold" type="submit"><span lang="ar">ابعت الطلب</span><span lang="en">Send request</span></button>
   <p class="small" id="pf-msg"><span lang="ar">هنكلمك خلال يومين.</span><span lang="en">We reply within two days.</span></p>
