@@ -62,6 +62,7 @@ button{cursor:pointer}
 .nav .links button,.nav .links a{background:none;border:0;color:#dfeee7;padding:8px 10px;border-radius:8px;text-decoration:none;font-size:15px}
 .nav .links button:hover,.nav .links a:hover{background:#ffffff1a;color:#fff}
 .lang{background:#ffffff1f!important;color:#fff!important;font-weight:600}
+@media(max-width:480px){.nav .links .btn.gold.sm{display:none}}
 .acct{display:inline-flex;align-items:center;gap:6px;text-decoration:none;border-radius:10px;padding:6px 12px;min-height:36px}
 /* hero */
 .hero{background:var(--em);color:#fff;position:relative;overflow:hidden}
@@ -506,7 +507,7 @@ body.lfade #v-site{animation:nxFade .35s ease}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-let lang=ls.get('nx_lang','ar');
+let lang=(()=>{try{const v=String(localStorage.getItem('nx_lang')||'').replace(/"/g,'');return v==='en'?'en':'ar'}catch(e){return 'ar'}})();
 const L=(a,e)=>lang==='ar'?a:e;
 const N=x=>String(x);
 const rid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
@@ -834,7 +835,7 @@ function trackSheet(){sheet(`<h3 style="margin:0">${L('تابع دور حد','Fo
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
- if(d.lang!==undefined){lang=lang==='ar'?'en':'ar';ls.set('nx_lang',lang);if(view==='app'&&tab==='wa')$('#apage').innerHTML='';fillSel();$('#doorSvcs').innerHTML='';render();return}
+ if(d.lang!==undefined){lang=lang==='ar'?'en':'ar';try{localStorage.setItem('nx_lang',lang)}catch(e){}if(view==='app'&&tab==='wa')$('#apage').innerHTML='';fillSel();$('#doorSvcs').innerHTML='';render();return}
  if(d.f){filt=d.f;tab='home';ls.set('nx_tab','home');return}
  if(d.go){e.preventDefault();document.getElementById(d.go).scrollIntoView({behavior:'smooth'});return}
  if(d.tab){if(b.tagName==='A'){ls.set('nx_tab',d.tab);tab=d.tab;return}tab=d.tab;ls.set('nx_tab',tab);$('#apage').innerHTML='';render();return}

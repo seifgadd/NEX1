@@ -3,7 +3,7 @@ window.NX = (() => {
   const cfg = window.NEX1 || {};
   const ready = !!(cfg.url && cfg.anonKey && window.supabase);
   const sb = ready ? window.supabase.createClient(cfg.url, cfg.anonKey) : null;
-  let lang = (() => { try { return localStorage.getItem("nx_lang") || "ar"; } catch (e) { return "ar"; } })();
+  let lang = (() => { try { return String(localStorage.getItem("nx_lang") || "").replace(/"/g, "") === "en" ? "en" : "ar"; } catch (e) { return "ar"; } })();
   const L = (a, e) => (lang === "ar" ? a : e);
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const hm = (iso) => { if (!iso) return ""; const d = new Date(iso); return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" }); };

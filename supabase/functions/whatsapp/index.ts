@@ -255,7 +255,11 @@ async function leaveCheck(branch: string, day: string) {
 async function handle(wa: string, raw: string, id = "") {
   const st = await getState(wa);
   const looksCode = /^[a-f0-9]{6}$/i.test(raw.trim());
-  if (isEn(raw) && !id && !looksCode) st.lang = "en"; else if (isAr(raw) && !id) st.lang = "ar";
+  // language: picked once (first message, the 🌐 button, or typing "english"/"عربي"), then it stays
+  const t0 = digits(raw.trim()).toLowerCase();
+  if (/^(english|en)$/.test(t0)) st.lang = "en";
+  else if (/^(عربي|عربى|arabic)$/.test(t0)) st.lang = "ar";
+  else if (!st.lang && !id && !looksCode) st.lang = isEn(raw) ? "en" : "ar";
   if (id === "lang") st.lang = st.lang === "en" ? "ar" : "en";
   const en = st.lang === "en";
   const save = (x: Record<string, unknown> = {}) => setState(wa, { lang: st.lang, ...x });
@@ -308,7 +312,7 @@ async function handle(wa: string, raw: string, id = "") {
   if (/^(تاني|تانى|اعادة|إعادة|rebook|again)$/.test(txt)) return rebook();
   if (/الغاء|إلغاء|cancel/.test(txt)) return cancel();
   if (/فين|حالة|دوري|status|where/.test(txt)) return status();
-  if (/^(english|عربي|عربى)$/.test(txt)) { await save(); return menu(wa, en); }
+  if (/^(english|en|arabic|عربي|عربى)$/.test(txt)) { await save(); return menu(wa, en); }
   if (st.step === "place" && n >= 1) { const bs = await branches(); if (bs[n - 1]) { await save({ step: "svc", b: bs[n - 1].id }); return pickService(wa, bs[n - 1].id, en); } }
   if (st.step === "svc" && n >= 1) { const s = (await services(String(st.b)))[n - 1]; if (s) return handle(wa, s.code, `s:${st.b}:${s.code}`); }
   if (/دور|حجز|احجز|ticket|book/.test(txt)) return startBooking();
