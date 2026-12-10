@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – حسابي</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=31"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=31"></script><script src="common.js?v=31"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=32"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=32"></script><script src="common.js?v=32"></script>
 <style>
 body{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),radial-gradient(800px 600px at -10% 110%,color-mix(in srgb,var(--em2) 35%,transparent),transparent 60%),var(--bg);min-height:100vh}
 .wrap{max-width:560px}
@@ -123,13 +123,14 @@ async function drawProfile(s){
  const u=s.user;
  let {data:p}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
  const md=u.user_metadata||{};
- if(!p){const row={id:u.id,full_name:md.full_name||md.name||null,lang:md.lang==='en'?'en':'ar'};const mu=unClean(md.username);
+ if(!p){const row={id:u.id,full_name:md.full_name||md.name||null,lang:NX.hadLang?NX.lang:(md.lang==='en'?'en':NX.lang)};const mu=unClean(md.username);
   let r=await sb.from('profiles').insert(mu&&UN_RE.test(mu)?{...row,username:mu}:row).select().single();
   if(r.error&&mu)r=await sb.from('profiles').insert(row).select().single(); // name was taken meanwhile: pick another below
   p=r.data||{id:u.id,lang:NX.lang,wa_alerts:true}}
  if(!p.username)return drawPickUsername(s,p);
  {const nx=NX.ls.get('nx_next',null);if(nx&&Date.now()-nx.at<3600e3){location.replace('./');return}}
- if(fromLogin&&p.lang&&p.lang!==NX.lang){NX.setLang(p.lang);hdr()}fromLogin=false;
+ // the language picked on this device wins; a device with no choice yet (e.g. email link opened in another app) takes the account's
+ if(p.lang&&p.lang!==NX.lang){if(NX.hadLang){p.lang=NX.lang;sb.from('profiles').update({lang:NX.lang}).eq('id',u.id).then(()=>{})}else{NX.setLang(p.lang);hdr()}}fromLogin=false;
  const [{data:tk},{data:staff}]=await Promise.all([sb.rpc('my_tickets'),sb.from('staff').select('branch_id').eq('user_id',u.id).maybeSingle()]);
  const name=p.full_name||u.email.split('@')[0];
  const ini=name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
