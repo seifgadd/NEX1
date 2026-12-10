@@ -339,6 +339,163 @@ html{scroll-behavior:smooth}
 .mctr .hot.flash{animation:nxGlow .9s ease}
 body.lfade #v-site{animation:nxFade .35s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.nxa .rv{opacity:1;transform:none}}
+/* ---- site v3: big-company structure ---- */
+#v-site{--r1:28px;--r2:18px;--max:1200px}
+#v-site .wrap{max-width:var(--max);margin-inline:auto;padding-inline:max(4vw,18px)}
+#v-site h1,#v-site h2,#v-site h3{letter-spacing:-.02em}
+#v-site .btn.lg{min-height:54px;padding:0 26px;font-size:17px;border-radius:14px}
+#v-site .btn.gold{background:linear-gradient(180deg,#d8bc7a,#c9a961);color:#1b1607;box-shadow:inset 0 1px 0 #fff6,0 8px 24px #c9a96140}
+#v-site .btn.gold:hover{filter:brightness(1.05)}
+#v-site .btn.glassbtn{background:#ffffff1a;color:#fff;border:1px solid #ffffff40;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#v-site .btn.glassbtn:hover{background:#ffffff2b}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:50;background:var(--gold);color:#1b1607;padding:8px 14px;border-radius:10px;font-weight:600}
+.skip:focus{top:12px}
+/* nav */
+.tn{position:sticky;top:0;z-index:30;padding:12px max(2vw,10px) 0}
+.tn-in{max-width:var(--max);margin-inline:auto;display:flex;align-items:center;gap:18px;padding:8px 10px 8px 18px;border-radius:20px;background:#0b3d2ed9;color:#fff;border:1px solid #ffffff24;box-shadow:0 10px 30px #0003,inset 0 1px 0 #ffffff24;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+[dir=rtl] .tn-in{padding:8px 18px 8px 10px}
+.tn .logo{font-size:21px;color:#fff}
+.tn-links{display:flex;gap:2px;margin-inline-start:10px}
+.tn-links button,.tn-sheet button,.tn-sheet a{background:none;border:0;color:#d9ebe3;padding:9px 12px;border-radius:10px;font-size:15px;text-decoration:none;text-align:start}
+.tn-links button:hover,.tn-sheet button:hover,.tn-sheet a:hover{background:#ffffff17;color:#fff}
+.tn-end{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.tn-lang{background:none;border:1px solid #ffffff33;color:#fff;border-radius:10px;min-width:40px;height:38px;font-weight:600}
+.tn-login{color:#fff;text-decoration:none;padding:8px 12px;border-radius:10px;font-weight:500}
+.tn-login:hover{background:#ffffff17}
+.tn-menu{position:relative;display:none}
+.tn-menu summary{list-style:none;cursor:pointer;width:42px;height:38px;display:grid;place-items:center;border-radius:10px;border:1px solid #ffffff33}
+.tn-menu summary::-webkit-details-marker{display:none}
+.tn-sheet{position:absolute;inset-inline-end:0;top:48px;min-width:220px;display:grid;padding:8px;border-radius:16px;background:#0b3d2ef2;border:1px solid #ffffff24;box-shadow:0 20px 40px #0005;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.tn-sheet hr{border:0;border-top:1px solid #ffffff22;margin:6px 4px}
+@media(max-width:920px){.tn-links{display:none}.tn-menu{display:block}}
+@media(max-width:520px){.tn-login{display:none}.tn .btn.gold.sm{padding:0 12px;font-size:14px}.tn-in{gap:8px}}
+/* hero */
+.hx{position:relative;margin-top:-62px;padding:150px 0 110px;color:#fff;background:radial-gradient(70% 90% at 80% 10%,#1b7a5a 0,transparent 60%),radial-gradient(50% 60% at 10% 100%,#c9a96133 0,transparent 70%),linear-gradient(160deg,#0b3d2e,#06231a 70%);overflow:hidden;isolation:isolate}
+.hx::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,light-dark(#f4f8f6,#06110c));z-index:-1}
+.hx-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:center}
+.hx h1{font-size:clamp(36px,4.6vw,62px);line-height:1.05;margin:0 0 20px;font-weight:700}
+.hx-lead{font-size:clamp(17px,1.6vw,20px);color:#cfe3da;max-width:30em;margin:0 0 30px}
+.hx-acts{display:flex;gap:12px;flex-wrap:wrap}
+.hx-ticks{list-style:none;padding:0;margin:26px 0 0;display:flex;gap:20px;flex-wrap:wrap;color:#b9d5c9;font-size:15px}
+.hx-ticks li{display:flex;align-items:center;gap:8px}
+.hx-ticks li::before{content:"";width:18px;height:18px;border-radius:50%;background:#c9a96133 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' stroke='%23e8cf8f' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.hx .slogan{margin-bottom:22px}
+/* hero ticket: the one bold thing */
+.hx-art{position:relative;display:grid;place-items:center;min-height:420px}
+.tk{width:min(360px,100%);background:#fffdf6;color:#14231d;border-radius:26px;padding:22px 24px 20px;box-shadow:0 40px 80px #0007,0 0 0 1px #ffffff40;transform:rotate(-3deg);position:relative}
+.tk::before,.tk::after{content:"";position:absolute;top:57%;width:26px;height:26px;border-radius:50%;background:#0a3226}
+.tk::before{left:-13px}.tk::after{right:-13px}
+.tk-top{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#4a5d55;align-items:center}
+.tk-live{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:#b8432f}
+.tk-live i{width:8px;height:8px;border-radius:50%;background:#e0533d;box-shadow:0 0 0 0 #e0533d80;animation:tkp 1.8s infinite}
+@keyframes tkp{to{box-shadow:0 0 0 10px #e0533d00}}
+.tk-num{font-size:clamp(64px,8vw,92px);font-weight:700;line-height:1;letter-spacing:-.03em;color:#0b3d2e;direction:ltr;text-align:center;margin:18px 0 16px}
+.tk-cut{border-top:2px dashed #d5dbd6;margin:0 -24px 16px}
+.tk-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.tk-row div{padding:10px 4px;border-radius:14px;background:#eef4f1}
+.tk-row b{display:block;font-size:24px;direction:ltr;line-height:1.1}
+.tk-row span{font-size:12.5px;color:#4a5d55}
+.tk-row .tk-me{background:#0b3d2e;color:#fff}.tk-row .tk-me span{color:#cfe3da}
+.tk-bar{height:6px;border-radius:6px;background:#e2e9e5;margin-top:14px;overflow:hidden}
+.tk-bar i{display:block;height:100%;width:40%;border-radius:6px;background:linear-gradient(90deg,#1b7a5a,#c9a961);transition:width .8s ease}
+.tk-alert{position:absolute;bottom:18px;inset-inline-end:-6px;display:flex;gap:10px;align-items:center;padding:12px 16px;border-radius:16px;color:#fff;font-size:14.5px;font-weight:500;max-width:260px;background:linear-gradient(135deg,#ffffff30,#ffffff12)!important}
+@media(max-width:860px){.hx{padding:120px 0 70px}.hx-grid{grid-template-columns:minmax(0,1fr)}.hx-art{min-height:0;padding:10px 0 40px}.tk-alert{position:relative;inset:auto;margin-top:-14px}.hx-art{display:flex;flex-direction:column;align-items:center}}
+/* sections */
+.sx{padding:clamp(64px,9vw,120px) 0 0}
+#how{padding-top:clamp(28px,4vw,48px)}
+.sx-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.sx h2{font-size:clamp(30px,4vw,48px);margin:0}
+.sx-more{color:light-dark(#135a43,#d9bd7c);font-weight:600;text-decoration:none;padding:8px 0;border-bottom:2px solid currentColor}
+.steps3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);counter-reset:s}
+.steps3 li{position:relative;display:grid;gap:6px;padding:28px;border-radius:var(--r1);background:linear-gradient(135deg,light-dark(#ffffffb3,#ffffff14),light-dark(#ffffff59,#ffffff08));border:1px solid light-dark(#ffffffcc,#ffffff24);box-shadow:0 10px 30px light-dark(#0b3d2e12,#0004);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.steps3 li::after{counter-increment:s;content:counter(s);position:absolute;top:22px;inset-inline-end:26px;font-size:56px;font-weight:700;line-height:1;color:light-dark(#0b3d2e14,#ffffff14)}
+.steps3 svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--em);stroke:#e8cf8f;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;margin-bottom:10px}
+.steps3 b{font-size:21px}
+.steps3 span{color:var(--mut)}
+/* bento sectors */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:220px;gap:clamp(12px,1.6vw,18px)}
+.bento .sc{position:relative;overflow:hidden;border-radius:var(--r1);color:#fff;text-decoration:none;display:flex;align-items:end;background:#0b3d2e;isolation:isolate}
+.bento .sc:first-child{grid-column:span 2;grid-row:span 2}
+.bento .sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .6s ease}
+.bento .sc::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#06231a10 30%,#06231ae0)}
+.bento .sc:hover img{transform:scale(1.05)}
+.sc-b{padding:22px;display:grid;gap:4px;width:100%}
+.sc-ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#ffffff24;border:1px solid #ffffff40;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:8px}
+.sc-ic svg{width:24px;height:24px}
+.sc h3{margin:0;font-size:22px}
+.bento .sc:first-child h3{font-size:clamp(26px,3vw,36px)}
+.sc p{margin:0;color:#d7e9e1;font-size:15px}
+.sc .go{position:absolute;top:18px;inset-inline-end:18px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ffffff24;border:1px solid #ffffff40;opacity:0;transform:scale(.8);transition:.25s}
+.sc:hover .go,.sc:focus-visible .go{opacity:1;transform:none}
+[dir=rtl] .sc .go svg{transform:scaleX(-1)}
+@media(max-width:920px){.bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:190px}.bento .sc:first-child{grid-row:span 1}}
+@media(max-width:520px){.bento{grid-template-columns:minmax(0,1fr)}.bento .sc:first-child{grid-column:auto;grid-row:auto}}
+/* features */
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.ft{padding:28px 28px 28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-content:start}
+[dir=rtl] .ft{padding:28px 0 28px 28px}
+.ft-ic{grid-row:span 2;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:light-dark(#0b3d2e10,#ffffff10)}
+.ft-ic svg{width:24px;height:24px;stroke:light-dark(#135a43,#d9bd7c);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ft h3{margin:0;font-size:19px}
+.ft p{margin:0;color:var(--mut)}
+@media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fgrid{grid-template-columns:minmax(0,1fr)}.ft,[dir=rtl] .ft{padding:22px 0}}
+/* institutions band */
+.ib{margin-top:clamp(64px,9vw,120px);padding:clamp(56px,7vw,96px) 0;color:#fff;background:radial-gradient(60% 80% at 100% 0,#1b7a5a80,transparent 60%),linear-gradient(160deg,#0b3d2e,#06231a);border-radius:clamp(0px,3vw,40px);margin-inline:max(1vw,0px)}
+.ib-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ib h2{color:#fff}
+.ib-lead{color:#cfe3da;font-size:18px;margin:12px 0 26px}
+.ib-list{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:2px}
+.ib-list li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #ffffff1f}
+.ib-list span{color:#a9cbbd}
+.ib-acts{display:flex;gap:10px;flex-wrap:wrap}
+.ib .form{padding:28px;border-radius:var(--r1)}
+.ib .form h3{font-size:22px;margin:0 0 4px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#v-site .ib .form .small{color:#cfe3da;margin:0}
+@media(max-width:860px){.ib-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(24px,5vw,72px)}
+.faq details{border-bottom:1px solid var(--line);padding:0}
+.faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;font-size:18px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;font-weight:400;color:var(--mut);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:-6px 0 20px;color:var(--mut)}
+@media(max-width:860px){.faq-grid{grid-template-columns:minmax(0,1fr)}}
+/* final cta */
+.cta{padding:clamp(64px,9vw,120px) 0}
+.cta-in{text-align:center;padding:clamp(40px,6vw,72px) 24px;border-radius:clamp(24px,3vw,40px);display:grid;justify-items:center;gap:26px;background:linear-gradient(135deg,light-dark(#ffffffb3,#ffffff14),light-dark(#ffffff4d,#ffffff06))!important}
+.cta h2{font-size:clamp(34px,5.4vw,64px);margin:0;color:light-dark(#0b3d2e,#e8cf8f)}
+#v-site .cta .btn.glassbtn{color:var(--ink);border-color:var(--line);background:light-dark(#ffffff80,#ffffff14)}
+/* footer */
+.fx{background:#06231a;color:#a9cbbd;padding:56px 0 28px;font-size:15px}
+.fx-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:28px}
+.fx .logo{color:#fff;font-size:22px}
+.fx-brand p{margin:10px 0 0;color:#e8cf8f;font-weight:600}
+.fx h4{color:#fff;margin:4px 0 12px;font-size:15px}
+.fx-grid>div:not(.fx-brand){display:grid;align-content:start;gap:2px}
+.fx a,.fx button{color:#a9cbbd;text-decoration:none;background:none;border:0;padding:5px 0;text-align:start;font-size:15px}
+.fx a:hover,.fx button:hover{color:#fff}
+.fx-bot{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff1a;margin-top:40px;padding-top:20px;font-size:14px}
+@media(max-width:760px){.fx-grid{grid-template-columns:1fr 1fr}.fx-brand{grid-column:1/-1}}
+/* one load moment */
+@media (prefers-reduced-motion:no-preference){
+ .hx-copy>*{animation:hxIn .8s cubic-bezier(.2,.7,.2,1) both}
+ .hx-copy>:nth-child(2){animation-delay:.08s}.hx-copy>:nth-child(3){animation-delay:.16s}.hx-copy>:nth-child(4){animation-delay:.24s}.hx-copy>:nth-child(5){animation-delay:.32s}
+ .tk{animation:tkIn 1s .2s cubic-bezier(.2,.7,.2,1) both}
+ .tk-alert{animation:hxIn .7s 1.1s both}
+}
+@keyframes hxIn{from{opacity:0;transform:translateY(16px)}}
+@keyframes tkIn{from{opacity:0;transform:rotate(-9deg) translateY(40px) scale(.94)}}
+#faq .faq details{background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0;margin:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.faq summary::after{line-height:1}
+.faq summary{line-height:1.4}
+.tn .tn-menu{padding:0;border:0}
+@media(max-width:700px){.steps3{grid-template-columns:minmax(0,1fr)}.steps3 li{padding:22px}}
+.hx-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}
+@media(max-width:860px){.hx-grid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -347,112 +504,140 @@ body.lfade #v-site{animation:nxFade .35s ease}
 <!-- ============ WEBSITE ============ -->
 <div id="v-site" class="view">
 <div class="liquid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<nav class="nav">
+
+<a class="skip" href="#how"><span lang="ar">تخطّي للمحتوى</span><span lang="en">Skip to content</span></a>
+<nav class="tn" aria-label="NEX1">
+ <div class="tn-in">
   <a class="logo" href="#" aria-label="NEX1"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#0b3d2e"/><circle cx="30" cy="16" r="3.5" fill="#0b3d2e"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a>
-  <div class="links">
-    <button class="hide" data-go="how"><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></button>
-    <button class="hide" data-go="sectors"><span lang="ar">القطاعات</span><span lang="en">Sectors</span></button>
-    <button class="hide" data-go="inst"><span lang="ar">للجهات</span><span lang="en">For institutions</span></button>
-    <button class="hide" data-go="faq"><span lang="ar">أسئلة</span><span lang="en">FAQ</span></button>
-    <a class="hide" href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">الموظفين</span><span lang="en">Staff</span></a>
-    <button class="lang" data-lang><span lang="ar">English</span><span lang="en">عربي</span></button>
-    <a class="lang acct" href="https://seifgadd.github.io/NEX1/live/account.html"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span lang="ar">دخول</span><span lang="en">Log in</span></a>
-    <a class="lang acct" href="https://seifgadd.github.io/NEX1/live/account.html#signup"><span lang="ar">إنشاء حساب</span><span lang="en">Sign up</span></a>
-    <a class="btn gold sm" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a>
+  <div class="tn-links">
+   <button data-go="how"><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></button>
+   <button data-go="sectors"><span lang="ar">الأماكن</span><span lang="en">Places</span></button>
+   <button data-go="inst"><span lang="ar">للجهات</span><span lang="en">For institutions</span></button>
+   <button data-go="faq"><span lang="ar">أسئلة</span><span lang="en">FAQ</span></button>
   </div>
+  <div class="tn-end">
+   <button class="tn-lang" data-lang><span lang="ar">EN</span><span lang="en">ع</span></button>
+   <a class="tn-login" href="https://seifgadd.github.io/NEX1/live/account.html"><span lang="ar">دخول</span><span lang="en">Log in</span></a>
+   <a class="btn gold sm" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a>
+   <details class="tn-menu"><summary aria-label="Menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <div class="tn-sheet">
+     <button data-go="how"><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></button>
+     <button data-go="sectors"><span lang="ar">الأماكن</span><span lang="en">Places</span></button>
+     <button data-go="inst"><span lang="ar">للجهات</span><span lang="en">For institutions</span></button>
+     <button data-go="faq"><span lang="ar">أسئلة</span><span lang="en">FAQ</span></button>
+     <hr>
+     <a href="https://seifgadd.github.io/NEX1/live/account.html"><span lang="ar">دخول</span><span lang="en">Log in</span></a>
+     <a href="https://seifgadd.github.io/NEX1/live/account.html#signup"><span lang="ar">إنشاء حساب</span><span lang="en">Sign up</span></a>
+     <a href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">دخول الموظفين</span><span lang="en">Staff login</span></a>
+    </div>
+   </details>
+  </div>
+ </div>
 </nav>
 
-<header class="hero band"><img class="hbg" src="https://images.unsplash.com/photo-1790749871520-25b238a7ce94?w=1600&h=1000&fit=crop&auto=format&q=70" alt="" fetchpriority="high">
- <div class="wrap hgrid">
-  <div>
+<header class="hx">
+ <div class="wrap hx-grid">
+  <div class="hx-copy">
    <p class="slogan glass"><bdi>خلّي الطابور يستناك</bdi> · <bdi>Let the line wait for you</bdi></p>
-   <h1><span lang="ar">دورك محجوز.. وإنت لسه في البيت</span><span lang="en">Your place in line, kept while you're still at home</span></h1>
-   <p class="lead"><span lang="ar">احجز. تابع. ادخل في ميعادك.</span><span lang="en">Book. Track. Arrive on time.</span></p>
-   <div class="acts">
-    <a class="btn gold" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a>
-    <a class="btn ghost" href="https://wa.me/15556431747?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span lang="ar">احجز على واتساب</span><span lang="en">Book on WhatsApp</span></a>
-    <button class="btn ghost" data-go="inst"><span lang="ar">للجهات</span><span lang="en">For institutions</span></button>
+   <h1><span lang="ar">دورك محجوز..<br>وإنت لسه في البيت</span><span lang="en">Your place in line,<br>while you're still home</span></h1>
+   <p class="hx-lead"><span lang="ar">احجز دورك في المستشفى والمرور والبنك من موبايلك.</span><span lang="en">Book your turn at hospitals, traffic units and banks from your phone.</span></p>
+   <div class="hx-acts">
+    <a class="btn gold lg" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a>
+    <a class="btn glassbtn lg" href="https://wa.me/15556431747?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg><span lang="ar">احجز على واتساب</span><span lang="en">Book on WhatsApp</span></a>
    </div>
+   <ul class="hx-ticks">
+    <li><span lang="ar">مجاني</span><span lang="en">Free</span></li>
+    <li><span lang="ar">من غير تطبيق</span><span lang="en">No app needed</span></li>
+    <li><span lang="ar">5 أماكن</span><span lang="en">5 kinds of places</span></li>
+   </ul>
   </div>
-  <div class="scene" aria-hidden="true">
-   <div class="ph"><div class="scr">
-    <div class="top"><i>N1</i><div>NEX1<br><small style="opacity:.8">WhatsApp</small></div></div>
-    <div class="msgs">
-     <div class="b me"><span lang="ar">دور</span><span lang="en">ticket</span></div>
-     <div class="b"><span lang="ar">اختار المكان:<br>1. مرور – مدينة نصر<br>2. مستشفى عام – المعادي</span><span lang="en">Pick a place:<br>1. Traffic – Nasr City<br>2. General hospital – Maadi</span></div>
-     <div class="b me">2</div>
-     <div class="b"><span lang="ar">تم حجز دورك <b>B-047</b><br>قدامك 9 أشخاص، حوالي 25 دقيقة.</span><span lang="en">Your ticket is <b>B-047</b><br>9 people ahead, about 25 min.</span></div>
-     <div class="b"><span lang="ar">الدكتور وصل العيادة. فاضل 3 قدامك، اتحرك دلوقتي.</span><span lang="en">The doctor has arrived. 3 people left, time to head out.</span></div>
+  <div class="hx-art" aria-hidden="true">
+   <div class="tk">
+    <div class="tk-top"><span class="tk-live"><i></i><span lang="ar">لايف</span><span lang="en">Live</span></span><span lang="ar">مستشفى عام · المعادي</span><span lang="en">General hospital · Maadi</span></div>
+    <div class="tk-num">B-047</div>
+    <div class="tk-cut"></div>
+    <div class="tk-row">
+     <div><b id="an-srv">#42</b><span lang="ar">بيتخدم</span><span lang="en">Serving</span></div>
+     <div class="tk-me"><b id="an-ahd">5</b><span lang="ar">قدامك</span><span lang="en">Ahead</span></div>
+     <div><b>~12</b><span lang="ar">دقيقة</span><span lang="en">min</span></div>
     </div>
-   </div></div>
-   <div class="paper"><span class="stamp"><span lang="ar">بالترتيب</span><span lang="en">IN ORDER</span></span><span lang="ar">مستشفى عام – المعادي</span><span lang="en">General hospital – Maadi</span><b>B-047</b><div class="cut"></div><span lang="ar">قدامك 9 · ~25 دقيقة</span><span lang="en">9 ahead · ~25 min</span></div>
+    <div class="tk-bar"><i id="an-bar"></i></div>
+   </div>
+   <div class="tk-alert glass"><b>🔔</b><span><span lang="ar">الدكتور وصل. اتحرك دلوقتي.</span><span lang="en">Doctor's in. Head out now.</span></span></div>
   </div>
  </div>
 </header>
 
-<section class="band" id="how"><div class="wrap">
- <h2><span lang="ar">إزاي بيشتغل</span><span lang="en">How it works</span></h2>
- <div class="jgrid">
-  <div class="jph" aria-hidden="true"><div class="scr">
-   <div class="live"><span class="dot live"></span><span lang="ar">شاشة الفرع لايف</span><span lang="en">Live branch screen</span></div>
-   <div class="trio"><div><b id="an-srv">#42</b><span lang="ar">بيتخدم دلوقتي</span><span lang="en">Now serving</span></div><div class="me"><b>#47</b><span lang="ar">رقمك</span><span lang="en">Your number</span></div><div><b id="an-ahd">5</b><span lang="ar">قدامك</span><span lang="en">Ahead of you</span></div></div>
-   <div class="mctr"><div class="hot" id="an-hot"><b id="an-c1">#42</b><span lang="ar">شباك 1</span><span lang="en">Counter 1</span></div><div><b>#41</b><span lang="ar">شباك 2</span><span lang="en">Counter 2</span></div><div><b>#40</b><span lang="ar">شباك 3</span><span lang="en">Counter 3</span></div></div>
-   <div style="background:#ffffff14;border-radius:12px;padding:10px;font-size:13px"><span lang="ar">قرّب دورك: <i class="an-n">5</i> قدامك.</span><span lang="en">Almost your turn: <i class="an-n">5</i> ahead.</span></div>
-  </div></div>
-  <ol class="jsteps">
-   <li><div><b><span lang="ar">احجز</span><span lang="en">Book</span></b><span lang="ar">من الموقع أو واتساب.</span><span lang="en">On the website or WhatsApp.</span></div></li>
-   <li><div><b><span lang="ar">تابع لايف</span><span lang="en">Follow live</span></b><span lang="ar">شوف مين قدامك لايف.</span><span lang="en">See who's ahead, live.</span></div></li>
-   <li><div><b><span lang="ar">ادخل في ميعادك</span><span lang="en">Arrive on time</span></b><span lang="ar">هنبعتلك لما دورك يقرّب.</span><span lang="en">We alert you when it's close.</span></div></li>
-  </ol>
- </div>
+<section class="sx" id="how"><div class="wrap">
+ <div class="sx-head"><h2><span lang="ar">3 خطوات بس</span><span lang="en">Three steps</span></h2></div>
+ <ol class="steps3">
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><b><span lang="ar">احجز</span><span lang="en">Book</span></b><span lang="ar">من الموقع أو واتساب.</span><span lang="en">Website or WhatsApp.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b><span lang="ar">تابع لايف</span><span lang="en">Follow live</span></b><span lang="ar">شوف مين قدامك.</span><span lang="en">See who's ahead.</span></li>
+  <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b><span lang="ar">انزل في ميعادك</span><span lang="en">Arrive on time</span></b><span lang="ar">هننبهك قبل دورك.</span><span lang="en">We alert you first.</span></li>
+ </ol>
 </div></section>
 
-<section class="band" id="sectors"><div class="wrap">
- <h2><span lang="ar">القطاعات</span><span lang="en">Sectors</span></h2>
- <div class="secs" id="secList"></div>
+<section class="sx" id="sectors"><div class="wrap">
+ <div class="sx-head"><h2><span lang="ar">احجز في</span><span lang="en">Book at</span></h2><a class="sx-more" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">كل الأماكن</span><span lang="en">All places</span></a></div>
+ <div class="bento" id="secList"></div>
 </div></section>
 
-<section class="band" id="feats"><div class="wrap">
- <h2><span lang="ar">ليه NEX1</span><span lang="en">Why NEX1</span></h2>
- <div class="feats" id="featList"></div>
+<section class="sx" id="feats"><div class="wrap">
+ <div class="sx-head"><h2><span lang="ar">ليه NEX1</span><span lang="en">Why NEX1</span></h2></div>
+ <div class="fgrid" id="featList"></div>
 </div></section>
 
-<section class="band gband" id="inst" style="--ibg:url('https://images.unsplash.com/photo-1495658013006-a2069f54d3d7?w=1600&h=900&fit=crop&auto=format&q=70')"><div class="wrap two">
- <div>
-  <h2><span lang="ar">للجهات والمؤسسات</span><span lang="en">For institutions</span></h2>
-  <p><span lang="ar">على الكمبيوتر اللي عندكم. من غير أجهزة.</span><span lang="en">On your existing PC. No hardware.</span></p>
-  <ul>
-   <li><span lang="ar">شاشة الموظف</span><span lang="en">Staff console</span></li>
-   <li><span lang="ar">شاشة الصالة</span><span lang="en">Hall screen</span></li>
-   <li><span lang="ar">لوحة إدارة وخريطة زحمة</span><span lang="en">Dashboard and crowd map</span></li>
+<section class="sx ib" id="inst"><div class="wrap ib-grid">
+ <div class="ib-copy">
+  <h2><span lang="ar">للمستشفيات والجهات</span><span lang="en">For hospitals and offices</span></h2>
+  <p class="ib-lead"><span lang="ar">على الكمبيوتر اللي عندكم. من غير أجهزة.</span><span lang="en">On your existing PC. No hardware.</span></p>
+  <ul class="ib-list">
+   <li><b><span lang="ar">شاشة الموظف</span><span lang="en">Staff console</span></b><span lang="ar">نادي على اللي بعده.</span><span lang="en">Call the next person.</span></li>
+   <li><b><span lang="ar">شاشة الصالة</span><span lang="en">Hall screen</span></b><span lang="ar">الدور على أي شاشة.</span><span lang="en">Any TV works.</span></li>
+   <li><b><span lang="ar">لوحة الإدارة</span><span lang="en">Dashboard</span></b><span lang="ar">الزحمة بالأرقام.</span><span lang="en">Crowds in numbers.</span></li>
   </ul>
-  <div class="acts" style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn gold" href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">دخول الموظفين</span><span lang="en">Staff sign in</span></a><a class="btn ghost" href="https://seifgadd.github.io/NEX1/live/officials.html"><span lang="ar">لوحة الإدارة</span><span lang="en">Management</span></a></div>
+  <div class="ib-acts"><a class="btn glassbtn" href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">دخول الموظفين</span><span lang="en">Staff login</span></a><a class="btn glassbtn" href="https://seifgadd.github.io/NEX1/live/officials.html"><span lang="ar">لوحة الإدارة</span><span lang="en">Dashboard</span></a></div>
  </div>
  <form class="form glass" id="pilotForm">
   <h3><span lang="ar">اطلب تجربة لجهتك</span><span lang="en">Request a pilot</span></h3>
-  <label for="pf-name"><span lang="ar">الاسم</span><span lang="en">Name</span><input id="pf-name" required maxlength="100"></label>
-  <label for="pf-org"><span lang="ar">الجهة</span><span lang="en">Institution</span><input id="pf-org" required maxlength="150"></label>
-  <label for="pf-type"><span lang="ar">النوع</span><span lang="en">Type</span><select id="pf-type"><option value="hosp">مستشفى / Hospital</option><option value="traffic">مرور / Traffic</option><option value="bank">بنك / Bank</option><option value="ins">تأمينات ومعاشات / Insurance &amp; pensions</option><option value="reg">شهر عقاري / Shahr Aqari</option><option value="other">غير ذلك / Other</option></select></label>
-  <label for="pf-phone"><span lang="ar">موبايل</span><span lang="en">Mobile</span><input id="pf-phone" inputmode="tel" dir="ltr" required maxlength="20"></label>
-  <button class="btn" type="submit"><span lang="ar">ابعت الطلب</span><span lang="en">Send request</span></button>
-  <p class="small mut" id="pf-msg"><span lang="ar">هنكلمك خلال يومين.</span><span lang="en">We reply within two days.</span></p>
+  <label for="pf-name"><span lang="ar">الاسم</span><span lang="en">Name</span><input id="pf-name" required maxlength="100" autocomplete="name"></label>
+  <label for="pf-org"><span lang="ar">الجهة</span><span lang="en">Institution</span><input id="pf-org" required maxlength="150" autocomplete="organization"></label>
+  <div class="f2">
+   <label for="pf-type"><span lang="ar">النوع</span><span lang="en">Type</span><select id="pf-type"><option value="hosp">مستشفى / Hospital</option><option value="traffic">مرور / Traffic</option><option value="bank">بنك / Bank</option><option value="ins">تأمينات ومعاشات / Insurance &amp; pensions</option><option value="reg">شهر عقاري / Shahr Aqari</option><option value="other">غير ذلك / Other</option></select></label>
+   <label for="pf-phone"><span lang="ar">موبايل</span><span lang="en">Mobile</span><input id="pf-phone" inputmode="tel" dir="ltr" required maxlength="20" autocomplete="tel"></label>
+  </div>
+  <button class="btn gold" type="submit"><span lang="ar">ابعت الطلب</span><span lang="en">Send request</span></button>
+  <p class="small" id="pf-msg"><span lang="ar">هنكلمك خلال يومين.</span><span lang="en">We reply within two days.</span></p>
  </form>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap two">
- <h2><span lang="ar">أسئلة شائعة</span><span lang="en">Questions</span></h2>
- <div>
-  <details open><summary><span lang="ar">لازم أنزّل تطبيق؟</span><span lang="en">Do I need to download an app?</span></summary><p class="mut"><span lang="ar">لأ. واتساب كفاية.</span><span lang="en">No. WhatsApp is enough.</span></p></details>
-  <details><summary><span lang="ar">لو اتأخرت؟</span><span lang="en">Running late?</span></summary><p class="mut"><span lang="ar">غيّر دورك بضغطة.</span><span lang="en">Rebook in one tap.</span></p></details>
-  <details><summary><span lang="ar">حد يقدر يدخل قبل دوره؟</span><span lang="en">Can someone jump the line?</span></summary><p class="mut"><span lang="ar">لأ. كل دور متسجل.</span><span lang="en">No. Every turn is logged.</span></p></details>
-  <details><summary><span lang="ar">بياناتي في أمان؟</span><span lang="en">Is my data safe?</span></summary><p class="mut"><span lang="ar">أيوه. <a href="https://seifgadd.github.io/NEX1/privacy.html">سياسة الخصوصية</a></span><span lang="en">Yes. <a href="https://seifgadd.github.io/NEX1/privacy.html">Privacy policy</a></span></p></details>
-  <details><summary><span lang="ar">بكام؟</span><span lang="en">What does it cost?</span></summary><p class="mut"><span lang="ar">مجاني.</span><span lang="en">Free.</span></p></details>
+<section class="sx" id="faq"><div class="wrap faq-grid">
+ <h2><span lang="ar">أسئلة</span><span lang="en">Questions</span></h2>
+ <div class="faq">
+  <details open><summary><span lang="ar">لازم أنزّل تطبيق؟</span><span lang="en">Do I need an app?</span></summary><p><span lang="ar">لأ. واتساب كفاية.</span><span lang="en">No. WhatsApp is enough.</span></p></details>
+  <details><summary><span lang="ar">لو اتأخرت؟</span><span lang="en">Running late?</span></summary><p><span lang="ar">غيّر دورك بضغطة.</span><span lang="en">Rebook in one tap.</span></p></details>
+  <details><summary><span lang="ar">حد يقدر يدخل قبل دوره؟</span><span lang="en">Can someone jump the line?</span></summary><p><span lang="ar">لأ. كل دور متسجل.</span><span lang="en">No. Every turn is logged.</span></p></details>
+  <details><summary><span lang="ar">بياناتي في أمان؟</span><span lang="en">Is my data safe?</span></summary><p><span lang="ar">أيوه. <a href="https://seifgadd.github.io/NEX1/privacy.html">سياسة الخصوصية</a></span><span lang="en">Yes. <a href="https://seifgadd.github.io/NEX1/privacy.html">Privacy policy</a></span></p></details>
+  <details><summary><span lang="ar">بكام؟</span><span lang="en">What does it cost?</span></summary><p><span lang="ar">مجاني.</span><span lang="en">Free.</span></p></details>
  </div>
 </div></section>
 
-<footer><div class="wrap" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
- <span><b style="color:#fff">NEX1</b> · <bdi>خلّي الطابور يستناك</bdi> · <bdi>Let the line wait for you</bdi> · © 2026 · <span lang="ar">مصر</span><span lang="en">Egypt</span></span>
- <span><a href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a> · <a href="https://wa.me/15556431747?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener"><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a> · <a href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">الموظفين</span><span lang="en">Staff</span></a> · <a href="https://seifgadd.github.io/NEX1/privacy.html"><span lang="ar">الخصوصية</span><span lang="en">Privacy</span></a></span>
+<section class="cta"><div class="wrap cta-in glass">
+ <h2><bdi lang="ar">خلّي الطابور يستناك</bdi><bdi lang="en">Let the line wait for you</bdi></h2>
+ <div class="hx-acts">
+  <a class="btn gold lg" href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a>
+  <a class="btn glassbtn lg" href="https://seifgadd.github.io/NEX1/live/account.html#signup"><span lang="ar">إنشاء حساب</span><span lang="en">Sign up</span></a>
+ </div>
+</div></section>
+
+<footer class="fx"><div class="wrap">
+ <div class="fx-grid">
+  <div class="fx-brand"><a class="logo" href="#" aria-label="NEX1"><svg viewBox="0 0 32 32"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#06231a"/><circle cx="30" cy="16" r="3.5" fill="#06231a"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>NEX1</a><p><bdi lang="ar">خلّي الطابور يستناك</bdi><bdi lang="en">Let the line wait for you</bdi></p></div>
+  <div><h4><span lang="ar">للناس</span><span lang="en">People</span></h4><a href="https://seifgadd.github.io/NEX1/live/"><span lang="ar">احجز دورك</span><span lang="en">Book your turn</span></a><a href="https://wa.me/15556431747?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85" target="_blank" rel="noopener"><span lang="ar">واتساب</span><span lang="en">WhatsApp</span></a><a href="https://seifgadd.github.io/NEX1/live/account.html"><span lang="ar">حسابي</span><span lang="en">My account</span></a></div>
+  <div><h4><span lang="ar">للجهات</span><span lang="en">Institutions</span></h4><a href="https://seifgadd.github.io/NEX1/live/staff.html"><span lang="ar">دخول الموظفين</span><span lang="en">Staff login</span></a><a href="https://seifgadd.github.io/NEX1/live/officials.html"><span lang="ar">لوحة الإدارة</span><span lang="en">Dashboard</span></a><button data-go="inst"><span lang="ar">اطلب تجربة</span><span lang="en">Request a pilot</span></button></div>
+  <div><h4><span lang="ar">NEX1</span><span lang="en">NEX1</span></h4><button data-go="faq"><span lang="ar">أسئلة</span><span lang="en">FAQ</span></button><a href="https://seifgadd.github.io/NEX1/privacy.html"><span lang="ar">الخصوصية</span><span lang="en">Privacy</span></a><button data-lang><span lang="ar">English</span><span lang="en">عربي</span></button></div>
+ </div>
+ <div class="fx-bot"><span>© 2026 NEX1</span><span lang="ar">صُنع في مصر</span><span lang="en">Made in Egypt</span></div>
 </div></footer>
 </div>
 
@@ -724,14 +909,14 @@ function renderSite(){
  ['bank','البنوك','Banks','الشبابيك وخدمة العملاء','Tellers and customer service'],
  ['ins','التأمينات والمعاشات','Insurance and pensions','المعاشات والبرنت','Pensions and statements'],
  ['reg','الشهر العقاري','Real estate registry','التوكيلات والعقود','Powers of attorney and contracts']];
- {const el=$('#secList'),PH={"hosp": "1517120026326-d87759a7b63b", "traffic": "1591541152215-c9702ca85cf4", "bank": "1758691737278-3af15b37af48", "ins": "1758691030887-cd65ed177034", "reg": "1763729805496-b5dbf7f00c79"},h=SD.map(x=>`<div class="sec glass"><img class="sph" loading="lazy" alt="" src="https://images.unsplash.com/photo-${PH[x[0]]}?w=640&h=400&fit=crop&auto=format&q=70"><div class="ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></div><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
+ {const el=$('#secList'),PH={"hosp": "1517120026326-d87759a7b63b", "traffic": "1591541152215-c9702ca85cf4", "bank": "1758691737278-3af15b37af48", "ins": "1758691030887-cd65ed177034", "reg": "1763729805496-b5dbf7f00c79"},h=SD.map(x=>`<a class="sc" href="https://seifgadd.github.io/NEX1/live/"><img loading="lazy" alt="" src="https://images.unsplash.com/photo-${PH[x[0]]}?w=${x[0]==='hosp'?1000:640}&h=${x[0]==='hosp'?900:440}&fit=crop&auto=format&q=70"><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><div class="sc-b"><span class="sc-ic"><svg viewBox="0 0 24 24">${ic[x[0]]}</svg></span><h3>${L(x[1],x[2])}</h3><p>${L(x[3],x[4])}</p></div></a>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
  const F=[['كل الطوابير في مكان واحد','Every line, one app','موقع أو واتساب.','Website or WhatsApp.'],
  ['الورق قبل ما تنزل','Papers first','متترجعش عشان ورقة ناقصة.','No missing papers.'],
  ['تنبيهات في وقتها','Timely alerts','"الدكتور وصل". "انزل دلوقتي".','"Doctor arrived." "Leave now."'],
  ['تغيير بضغطة','One-tap rebook','اتأخرت؟ غيّر دورك.','Late? Rebook.'],
  ['دور عادل','A fair line','محدش يتخطى دورك.','No line-jumping.'],
  ['من غير أجهزة','No hardware','على الكمبيوتر اللي عندك.','Runs on your PC.']];
- {const el=$('#featList'),h=F.map(f=>`<div class="feat glass"><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
+ {const el=$('#featList'),h=F.map((f,i)=>`<div class="ft"><span class="ft-ic"><svg viewBox="0 0 24 24" aria-hidden="true">${["<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"2\"/>", "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 14l2 2 4-4\"/>", "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8\"/><path d=\"M10 20a2 2 0 0 0 4 0\"/>", "<path d=\"M3 12a9 9 0 0 1 15-6.7L21 8\"/><path d=\"M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16\"/><path d=\"M3 21v-5h5\"/>", "<path d=\"M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z\"/><path d=\"M9 12l2 2 4-4\"/>", "<rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 20h8M12 16v4\"/>"][i]}</svg></span><h3>${L(f[0],f[1])}</h3><p>${L(f[2],f[3])}</p></div>`).join('');if(el&&el.__h!==h){el.innerHTML=h;el.__h=h}}
 }
 function placeCard(p){
  const q=Q(p.id);const w=q.wait.length,load=Math.min(100,Math.round(w/(p.c*8)*100));
@@ -900,13 +1085,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
 (function(){
  var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  var site=document.getElementById('v-site'); if(!site)return;
- if(!RM&&'IntersectionObserver' in window){
-  document.documentElement.classList.add('nxa');
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
-  var SEL='#v-site section h2,#v-site .jph,#v-site .jsteps li,#v-site .sec,#v-site .feat,#v-site #inst ul li,#v-site #inst p,#v-site #inst .acts,#v-site .form,#v-site details';
-  var scan=function(){var n=0;site.querySelectorAll(SEL).forEach(function(el){if(el.dataset.rv)return;el.dataset.rv=1;el.classList.add('rv');var sib=el.parentElement?[].indexOf.call(el.parentElement.children,el):0;el.style.transitionDelay=Math.min(sib,6)*80+'ms';io.observe(el);n++})};
-  scan(); new MutationObserver(function(){clearTimeout(scan.t);scan.t=setTimeout(scan,30)}).observe(site,{childList:true,subtree:true});
- }
+ document.addEventListener('click',function(e){var m=document.querySelector('.tn-menu');if(m&&m.open&&(e.target.closest('.tn-sheet button,.tn-sheet a')||!e.target.closest('.tn-menu')))m.open=false});
  document.addEventListener('click',function(e){if(e.target.closest('[data-lang]')){document.body.classList.remove('lfade');void document.body.offsetWidth;document.body.classList.add('lfade')}},true);
  if(RM)return;
  var srv=42,ahd=5;
@@ -915,7 +1094,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
   srv++;ahd--; if(ahd<1){srv=42;ahd=5}
   var set=function(el,v){if(!el)return;el.innerHTML='<span class="tick">'+v+'</span>'};
   set(document.getElementById('an-srv'),'#'+srv);set(document.getElementById('an-c1'),'#'+srv);set(document.getElementById('an-ahd'),ahd);
-  document.querySelectorAll('.an-n').forEach(function(x){x.textContent=ahd});
+  document.querySelectorAll('.an-n').forEach(function(x){x.textContent=ahd});var bar=document.getElementById('an-bar');if(bar)bar.style.width=(100-ahd*12)+'%';
   var h=document.getElementById('an-hot');if(h){h.classList.remove('flash');void h.offsetWidth;h.classList.add('flash')}
  },2600);
 })();
