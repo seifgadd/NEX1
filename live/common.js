@@ -11,6 +11,16 @@ window.NX = (() => {
   const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   function setLang(l) { lang = l; try { localStorage.setItem("nx_lang", l); } catch (e) {} document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; }
   setLang(lang);
+  // shared look: logo, moving colour blobs, entrance animation on first paint
+  const LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="5" width="28" height="22" rx="5" fill="#c9a961"/><circle cx="2" cy="16" r="3.5" fill="#06231a"/><circle cx="30" cy="16" r="3.5" fill="#06231a"/><path d="M10 22V10l12 12V10" stroke="#0b3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  function dress() {
+    const lg = document.querySelector(".bar .logo"); if (lg && !lg.querySelector("svg")) lg.insertAdjacentHTML("afterbegin", LOGO);
+    if (!document.querySelector(".liquid")) document.body.insertAdjacentHTML("afterbegin", '<div class="liquid" aria-hidden="true"><i></i><i></i><i></i></div>');
+    const m = document.getElementById("main"); if (!m) return;
+    const go = () => { document.body.classList.add("nx-in"); setTimeout(() => document.body.classList.remove("nx-in"), 1400); };
+    if (m.children.length) go(); else { const mo = new MutationObserver(() => { if (m.children.length) { mo.disconnect(); go(); } }); mo.observe(m, { childList: true }); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", dress); else dress();
   let tt; function toast(m) { let el = document.getElementById("toast"); if (!el) { el = document.createElement("div"); el.id = "toast"; el.className = "toast"; document.body.appendChild(el); } el.textContent = m; el.hidden = false; clearTimeout(tt); tt = setTimeout(() => (el.hidden = true), 4500); }
   async function places() {
     const [b, s] = await Promise.all([sb.from("branches").select("*").eq("active", true).order("id"), sb.from("services").select("*").order("code")]);
