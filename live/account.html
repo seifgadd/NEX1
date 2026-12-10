@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – حسابي</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=29"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=29"></script><script src="common.js?v=29"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=30"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=30"></script><script src="common.js?v=30"></script>
 <style>
 body{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),radial-gradient(800px 600px at -10% 110%,color-mix(in srgb,var(--em2) 35%,transparent),transparent 60%),var(--bg);min-height:100vh}
 .wrap{max-width:560px}
@@ -41,7 +41,7 @@ h2{display:flex;gap:8px;align-items:center}
 const {sb,L,esc}=NX;const main=document.getElementById('main');
 const HERE=location.origin+location.pathname;
 let P=[],tab=/signup/.test(location.hash+location.search)?'up':'in',recovery=false;
-function hdr(){document.title='NEX1 – '+L('حسابي','My account');document.getElementById('ttl').textContent=L('حسابي','My account');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('bookl').textContent=L('احجز دور','Book a turn')}
+function hdr(){document.title='NEX1 – '+L('حسابي','My account');document.getElementById('ttl').textContent=L('حسابي','My account');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('bookl').textContent=L('احجز دورًا','Book a turn')}
 document.getElementById('lang').onclick=async()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();const {data}=await sb.auth.getSession();if(data.session)await sb.from('profiles').update({lang:NX.lang}).eq('id',data.session.user.id);draw()};
 let fromLogin=false;
 hdr();
@@ -64,38 +64,38 @@ async function draw(){
 function drawAuth(){
  const up=tab==='up';
  main.innerHTML=`<div class="glass" style="display:grid;gap:16px">
-  <div><h1 style="margin:0">${up?L('حساب جديد','Create account'):L('أهلاً بيك','Welcome back')}</h1><p class="mut" style="margin:4px 0 0">${up?L('احجز أسرع. تابع كل أدوارك.','Book faster. Track every turn.'):L('ادخل لحسابك.','Log in to your account.')}</p></div>
-  <div class="tabs" role="tablist"><button role="tab" data-tab="in" aria-selected="${!up}">${L('دخول','Log in')}</button><button role="tab" data-tab="up" aria-selected="${up}">${L('حساب جديد','Sign up')}</button></div>
-  ${NX.cfg.google?`<button class="btn line gbtn" id="google" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${L('كمّل بحساب جوجل','Continue with Google')}</button><div class="or"><span>${L('أو','or')}</span></div>`:''}
+  <div><h1 style="margin:0">${up?L('حساب جديد','Create account'):L('مرحبًا بك','Welcome back')}</h1><p class="mut" style="margin:4px 0 0">${up?L('احجز أسرع وتابع جميع أدوارك.','Book faster. Track every turn.'):L('سجّل الدخول إلى حسابك.','Log in to your account.')}</p></div>
+  <div class="tabs" role="tablist"><button role="tab" data-tab="in" aria-selected="${!up}">${L('تسجيل الدخول','Log in')}</button><button role="tab" data-tab="up" aria-selected="${up}">${L('حساب جديد','Sign up')}</button></div>
+  ${NX.cfg.google?`<button class="btn line gbtn" id="google" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${L('المتابعة بحساب Google','Continue with Google')}</button><div class="or"><span>${L('أو','or')}</span></div>`:''}
   <form id="af" novalidate>
    ${up?`<label>${L('الاسم','Name')}<input id="nm" autocomplete="name" maxlength="80" required></label>`:''}
-   <label>${L('الإيميل','Email')}<input id="em" type="email" autocomplete="email" dir="ltr" required></label>
-   <label>${L('كلمة السر','Password')}<input id="pw" type="password" autocomplete="${up?'new-password':'current-password'}" dir="ltr" minlength="6" required></label>
-   <button class="btn gold" id="go">${up?L('إنشاء الحساب','Create account'):L('دخول','Log in')}</button>
+   <label>${L('البريد الإلكتروني','Email')}<input id="em" type="email" autocomplete="email" dir="ltr" required></label>
+   <label>${L('كلمة المرور','Password')}<input id="pw" type="password" autocomplete="${up?'new-password':'current-password'}" dir="ltr" minlength="6" required></label>
+   <button class="btn gold" id="go">${up?L('إنشاء الحساب','Create account'):L('تسجيل الدخول','Log in')}</button>
    <p class="msg" id="am" role="status"></p>
   </form>
-  ${up?'':`<button class="btn line" id="forgot" style="justify-self:start;min-height:38px">${L('نسيت كلمة السر؟','Forgot password?')}</button>`}
+  ${up?'':`<button class="btn line" id="forgot" style="justify-self:start;min-height:38px">${L('نسيت كلمة المرور؟','Forgot password?')}</button>`}
  </div>
  <p class="small mut" style="text-align:center"><a href="../privacy.html" style="color:inherit">${L('الخصوصية','Privacy')}</a></p>`;
  const am=document.getElementById('am');
  document.getElementById('af').onsubmit=async e=>{e.preventDefault();const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
-  if(!/^\S+@\S+\.\S+$/.test(em)){am.className='msg bad';am.textContent=L('اكتب إيميل صحيح.','Enter a valid email.');return}
-  if(pw.length<6){am.className='msg bad';am.textContent=L('كلمة السر 6 حروف على الأقل.','Password needs 6+ characters.');return}
-  const b=document.getElementById('go');b.disabled=true;am.className='msg mut';am.textContent=L('لحظة…','One moment…');
+  if(!/^\S+@\S+\.\S+$/.test(em)){am.className='msg bad';am.textContent=L('أدخل بريدًا إلكترونيًا صحيحًا.','Enter a valid email.');return}
+  if(pw.length<6){am.className='msg bad';am.textContent=L('كلمة المرور 6 أحرف على الأقل.','Password needs 6+ characters.');return}
+  const b=document.getElementById('go');b.disabled=true;am.className='msg mut';am.textContent=L('يرجى الانتظار…','One moment…');
   if(up){const nm=document.getElementById('nm').value.trim();
    const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,lang:NX.lang},emailRedirectTo:HERE}});
    b.disabled=false;if(error){am.className='msg bad';am.textContent=NX.errText(error);return}
-   if(!data.session){am.className='msg ok';am.textContent=L('📩 بعتنالك إيميل. افتحه ودوس على اللينك.','📩 Check your email and tap the link.');return}
+   if(!data.session){am.className='msg ok';am.textContent=L('📩 أرسلنا إليك رسالة. افتحها واضغط على الرابط.','📩 Check your email and tap the link.');return}
    draw();
-  }else{fromLogin=true;const {error}=await sb.auth.signInWithPassword({email:em,password:pw});b.disabled=false;if(error){am.className='msg bad';am.textContent=/invalid/i.test(error.message)?L('الإيميل أو كلمة السر غلط.','Wrong email or password.'):/confirm/i.test(error.message)?L('أكّد إيميلك الأول.','Confirm your email first.'):NX.errText(error);return}draw()}
+  }else{fromLogin=true;const {error}=await sb.auth.signInWithPassword({email:em,password:pw});b.disabled=false;if(error){am.className='msg bad';am.textContent=/invalid/i.test(error.message)?L('البريد الإلكتروني أو كلمة المرور غير صحيحة.','Wrong email or password.'):/confirm/i.test(error.message)?L('يرجى تأكيد بريدك الإلكتروني أولًا.','Confirm your email first.'):NX.errText(error);return}draw()}
  };
  const g=document.getElementById('google');if(g)g.onclick=async()=>{fromLogin=true;const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:HERE}});if(error){am.className='msg bad';am.textContent=NX.errText(error)}};
- const f=document.getElementById('forgot');if(f)f.onclick=async()=>{const em=document.getElementById('em').value.trim();if(!em){am.className='msg bad';am.textContent=L('اكتب إيميلك الأول.','Type your email first.');return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:HERE});am.className=error?'msg bad':'msg ok';am.textContent=error?NX.errText(error):L('📩 بعتنالك لينك تغيير كلمة السر.','📩 We sent you a reset link.')};
+ const f=document.getElementById('forgot');if(f)f.onclick=async()=>{const em=document.getElementById('em').value.trim();if(!em){am.className='msg bad';am.textContent=L('أدخل بريدك الإلكتروني أولًا.','Type your email first.');return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:HERE});am.className=error?'msg bad':'msg ok';am.textContent=error?NX.errText(error):L('📩 أرسلنا إليك رابط تغيير كلمة المرور.','📩 We sent you a reset link.')};
 }
 
 function drawRecovery(){
- main.innerHTML=`<div class="glass"><form id="rf"><h1 style="margin:0">${L('كلمة سر جديدة','New password')}</h1><label>${L('كلمة السر','Password')}<input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="6"></label><button class="btn gold">${L('حفظ','Save')}</button><p class="msg" id="rm"></p></form></div>`;
- document.getElementById('rf').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('np').value;const rm=document.getElementById('rm');if(v.length<6){rm.className='msg bad';rm.textContent=L('6 حروف على الأقل.','6+ characters.');return}const {error}=await sb.auth.updateUser({password:v});if(error){rm.className='msg bad';rm.textContent=NX.errText(error);return}recovery=false;NX.toast(L('كلمة السر اتغيرت.','Password changed.'));draw()};
+ main.innerHTML=`<div class="glass"><form id="rf"><h1 style="margin:0">${L('كلمة مرور جديدة','New password')}</h1><label>${L('كلمة المرور','Password')}<input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="6"></label><button class="btn gold">${L('حفظ','Save')}</button><p class="msg" id="rm"></p></form></div>`;
+ document.getElementById('rf').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('np').value;const rm=document.getElementById('rm');if(v.length<6){rm.className='msg bad';rm.textContent=L('6 أحرف على الأقل.','6+ characters.');return}const {error}=await sb.auth.updateUser({password:v});if(error){rm.className='msg bad';rm.textContent=NX.errText(error);return}recovery=false;NX.toast(L('تم تغيير كلمة المرور.','Password changed.'));draw()};
 }
 
 async function drawProfile(s){
@@ -108,35 +108,35 @@ async function drawProfile(s){
  const ini=name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
  const bn=id=>{const b=P.find(x=>x.id===id);return b?L(b.name_ar,b.name_en):id};
  const sn=(id,c)=>{const b=P.find(x=>x.id===id);const sv=b&&b.services.find(x=>x.code===c);return sv?L(sv.name_ar,sv.name_en):c};
- const stName={waiting:L('مستني','Waiting'),called:L('دورك!','Your turn!'),served:L('تمت','Served'),skipped:L('ما حضرش','Missed'),cancelled:L('اتلغى','Cancelled')};
+ const stName={waiting:L('في الانتظار','Waiting'),called:L('حان دورك!','Your turn!'),served:L('تمت الخدمة','Served'),skipped:L('لم يحضر','Missed'),cancelled:L('أُلغي','Cancelled')};
  const list=(tk||[]);
  main.innerHTML=`
- <div class="glass me"><div class="av">${esc(ini)}</div><div style="flex:1"><h1 style="margin:0;font-size:24px">${esc(name)}</h1><div class="mut small" dir="ltr" style="text-align:start">${esc(u.email)}</div></div><button class="btn line" id="out" style="min-height:38px">${L('خروج','Log out')}</button></div>
- ${staff?`<a class="btn" href="staff.html">${L('🪪 لوحة الموظفين','🪪 Staff console')}</a>`:''}
- <div class="glass"><h2>🎫 ${L('أدواري','My turns')}</h2>${list.length?list.slice(0,10).map(t=>{const live=(t.status==='waiting'||t.status==='called')&&t.day===NX.today();return `<div class="tk"><div><b class="lbl" style="font-size:18px">${esc(t.label)}</b> <span class="tag st-${esc(t.status)}">${esc(stName[t.status]||t.status)}</span><div class="small mut">${esc(bn(t.branch_id))} · ${esc(sn(t.branch_id,t.service_code))}</div><div class="small mut">${esc(t.day)} ${NX.hm(t.created_at)}</div></div>${live?`<button class="btn" data-open="${esc(t.id)}" data-code="${esc(t.code)}" data-br="${esc(t.branch_id)}" style="min-height:38px">${L('افتح','Open')}</button>`:''}</div>`}).join(''):`<p class="mut" style="margin:0">${L('لسه مفيش أدوار.','No turns yet.')}</p><a class="btn gold" href="./" style="margin-top:10px">${L('احجز دور','Book a turn')}</a>`}</div>
- <form class="glass" id="pf"><h2>👤 ${L('البيانات','Profile')}</h2>
+ <div class="glass me"><div class="av">${esc(ini)}</div><div style="flex:1"><h1 style="margin:0;font-size:24px">${esc(name)}</h1><div class="mut small" dir="ltr" style="text-align:start">${esc(u.email)}</div></div><button class="btn line" id="out" style="min-height:38px">${L('تسجيل الخروج','Log out')}</button></div>
+ ${staff?`<a class="btn" href="staff.html">${L('🪪 شاشة الموظفين','🪪 Staff console')}</a>`:''}
+ <div class="glass"><h2>🎫 ${L('أدواري','My turns')}</h2>${list.length?list.slice(0,10).map(t=>{const live=(t.status==='waiting'||t.status==='called')&&t.day===NX.today();return `<div class="tk"><div><b class="lbl" style="font-size:18px">${esc(t.label)}</b> <span class="tag st-${esc(t.status)}">${esc(stName[t.status]||t.status)}</span><div class="small mut">${esc(bn(t.branch_id))} · ${esc(sn(t.branch_id,t.service_code))}</div><div class="small mut">${esc(t.day)} ${NX.hm(t.created_at)}</div></div>${live?`<button class="btn" data-open="${esc(t.id)}" data-code="${esc(t.code)}" data-br="${esc(t.branch_id)}" style="min-height:38px">${L('فتح','Open')}</button>`:''}</div>`}).join(''):`<p class="mut" style="margin:0">${L('لا توجد أدوار بعد.','No turns yet.')}</p><a class="btn gold" href="./" style="margin-top:10px">${L('احجز دورًا','Book a turn')}</a>`}</div>
+ <form class="glass" id="pf"><h2>👤 ${L('البيانات الشخصية','Profile')}</h2>
   <label>${L('الاسم','Name')}<input id="fn" maxlength="80" value="${esc(p.full_name||'')}" autocomplete="name"></label>
-  <label>${L('رقم الواتساب','WhatsApp number')}<input id="ph" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(showPhone(p.phone))}" autocomplete="tel"></label>
+  <label>${L('رقم واتساب','WhatsApp number')}<input id="ph" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(showPhone(p.phone))}" autocomplete="tel"></label>
   <h2 style="margin-top:6px">⚙️ ${L('الإعدادات','Settings')}</h2>
   <div class="sw"><span>${L('اللغة','Language')}</span><span class="seg"><button type="button" data-l="ar" aria-pressed="${NX.lang!=='en'}">عربي</button><button type="button" data-l="en" aria-pressed="${NX.lang==='en'}">English</button></span></div>
-  <label class="sw"><span>${L('تنبيهات واتساب','WhatsApp alerts')}<br><span class="small mut" style="font-weight:400">${L('للأدوار اللي من الموقع','For website bookings')}</span></span><input type="checkbox" id="wa" ${p.wa_alerts!==false?'checked':''}></label>
-  <label>${L('مدة مشوارك (بالدقايق)','Usual trip (minutes)')}<input id="tm" type="number" min="1" max="240" inputmode="numeric" value="${p.trip_min||''}" placeholder="30"></label>
+  <label class="sw"><span>${L('تنبيهات واتساب','WhatsApp alerts')}<br><span class="small mut" style="font-weight:400">${L('للأدوار المحجوزة من الموقع','For website bookings')}</span></span><input type="checkbox" id="wa" ${p.wa_alerts!==false?'checked':''}></label>
+  <label>${L('مدة الطريق (بالدقائق)','Usual trip (minutes)')}<input id="tm" type="number" min="1" max="240" inputmode="numeric" value="${p.trip_min||''}" placeholder="30"></label>
   <button class="btn gold">${L('حفظ','Save')}</button><p class="msg" id="pm" role="status"></p>
  </form>
  <div class="glass small mut" style="display:grid;gap:8px"><b style="color:var(--ink)">🔒 ${L('الأمان','Security')}</b><button class="btn line" id="reset" style="justify-self:start;min-height:38px">${L('تغيير كلمة السر','Change password')}</button></div>`;
  let lang=NX.lang;
  main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;main.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lang))});
  document.getElementById('out').onclick=async()=>{await sb.auth.signOut();draw()};
- document.getElementById('reset').onclick=async()=>{const {error}=await sb.auth.resetPasswordForEmail(u.email,{redirectTo:HERE});NX.toast(error?NX.errText(error):L('📩 بعتنالك لينك على إيميلك.','📩 We emailed you a link.'))};
+ document.getElementById('reset').onclick=async()=>{const {error}=await sb.auth.resetPasswordForEmail(u.email,{redirectTo:HERE});NX.toast(error?NX.errText(error):L('📩 أرسلنا رابطًا إلى بريدك الإلكتروني.','📩 We emailed you a link.'))};
  document.getElementById('pf').onsubmit=async e=>{e.preventDefault();const pm=document.getElementById('pm');
   const raw=document.getElementById('ph').value.trim();const ph=raw?normPhone(raw):null;
-  if(raw&&!/^[0-9]{8,15}$/.test(ph||'')){pm.className='msg bad';pm.textContent=L('رقم الواتساب مش صحيح.','That WhatsApp number looks wrong.');return}
+  if(raw&&!/^[0-9]{8,15}$/.test(ph||'')){pm.className='msg bad';pm.textContent=L('رقم واتساب غير صحيح.','That WhatsApp number looks wrong.');return}
   const tmv=parseInt(document.getElementById('tm').value,10);
   const row={full_name:document.getElementById('fn').value.trim()||null,phone:ph,lang,wa_alerts:document.getElementById('wa').checked,trip_min:tmv>=1&&tmv<=240?tmv:null,updated_at:new Date().toISOString()};
   const {error}=await sb.from('profiles').update(row).eq('id',u.id);
   if(error){pm.className='msg bad';pm.textContent=NX.errText(error);return}
   if(lang!==NX.lang){NX.setLang(lang);hdr()}
-  NX.toast(L('✅ اتحفظ','✅ Saved'));drawProfile(s);
+  NX.toast(L('✅ تم الحفظ','✅ Saved'));drawProfile(s);
  };
  main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{NX.ls.set('nx_live_t',{id:b.dataset.open,code:b.dataset.code,branch:b.dataset.br,day:NX.today(),travel:p.trip_min||undefined});location.href='./'});
 }

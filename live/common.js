@@ -41,7 +41,7 @@ window.NX = (() => {
   // doctor status per clinic, today only
   async function doctors(branch) { const { data } = await sb.from("service_status").select("*").eq("branch_id", branch); return (data || []).filter((x) => x.day === today()); }
   const lvlName = (n) => [L("عادي", "Normal"), L("أولوية", "Priority"), L("عاجل", "Urgent")][n || 0];
-  function setupNotice(el) { el.innerHTML = `<div class="warn">${L("الصفحة دي لسه مش متوصلة بقاعدة البيانات. لازم نحط عنوان Supabase والمفتاح العام في config.js.", "This page is not connected to the database yet. The Supabase address and public key go in config.js.")}</div>`; }
+  function setupNotice(el) { el.innerHTML = `<div class="warn">${L("هذه الصفحة غير متصلة بقاعدة البيانات بعد. يجب إضافة عنوان Supabase والمفتاح العام في config.js.", "This page is not connected to the database yet. The Supabase address and public key go in config.js.")}</div>`; }
   function errText(e) { return (e && (e.message || e.error_description)) || String(e); }
   async function notify(ticketId, extra) {
     try { const { data } = await sb.auth.getSession(); const tok = data.session?.access_token; if (!tok) return;
@@ -50,7 +50,7 @@ window.NX = (() => {
   }
   let ac = null; function beep() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .7); o.start(); o.stop(ac.currentTime + .7); } catch (e) {} }
   const G_SVG = '<svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
-  function gBtn() { return cfg.google ? '<button type="button" class="btn line gbtn" data-google>' + G_SVG + L("كمّل بحساب جوجل", "Continue with Google") + '</button><div class="small mut" style="text-align:center">' + L("أو", "or") + '</div>' : ""; }
+  function gBtn() { return cfg.google ? '<button type="button" class="btn line gbtn" data-google>' + G_SVG + L("المتابعة بحساب Google", "Continue with Google") + '</button><div class="small mut" style="text-align:center">' + L("أو", "or") + '</div>' : ""; }
   document.addEventListener("click", async (e) => { if (!e.target.closest || !e.target.closest("[data-google]")) return; const { error } = await sb.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + location.pathname } }); if (error) toast(errText(error)); });
   return { cfg, ready, sb, gBtn, L, esc, hm, today, ls, setLang, get lang() { return lang; }, toast, places, queue, order, doctors, lvlName, setupNotice, errText, notify, beep };
 })();

@@ -122,7 +122,7 @@ async function doctor(branch: string, svc: string, en: boolean) {
   if (b?.sector !== "hosp") return "";
   const { data } = await sb.from("service_status").select("doctor_in,changed_at,day").eq("branch_id", branch).eq("service_code", svc).maybeSingle();
   const isIn = data?.doctor_in && data.day === today();
-  return isIn ? (en ? `✅ Arrived ${clock(data.changed_at)}` : `✅ وصل ${clock(data.changed_at)}`) : (en ? "⏳ Not yet" : "⏳ لسه ماوصلش");
+  return isIn ? (en ? `✅ Arrived ${clock(data.changed_at)}` : `✅ وصل ${clock(data.changed_at)}`) : (en ? "⏳ Not yet" : "⏳ لم يصل بعد");
 }
 const docsList = (s: Service | undefined, en: boolean) => (s?.docs ?? []).map((d) => `▫️ ${en ? d[1] : d[0]}`).join("\n");
 // deno-lint-ignore no-explicit-any
@@ -137,15 +137,15 @@ async function lastTicket(wa: string): Promise<any> {
 const B = (en: boolean) => ({
   book: { id: "book", title: en ? "🎫 Book a turn" : "🎫 احجز دور" },
   status: { id: "status", title: en ? "🔄 Refresh" : "🔄 تحديث" },
-  papers: { id: "papers", title: en ? "📋 Papers" : "📋 الورق" },
+  papers: { id: "papers", title: en ? "📋 Papers" : "📋 الأوراق" },
   more: { id: "more", title: en ? "⚙️ Options" : "⚙️ خيارات" },
   rebook: { id: "rebook", title: en ? "🔁 New turn" : "🔁 دور جديد" },
   cancel: { id: "cancel", title: en ? "✖️ Cancel" : "✖️ إلغاء" },
-  trip: { id: "trip", title: en ? "🏠 Leave-home alert" : "🏠 تنبيه النزول" },
-  yes: { id: "cancel_yes", title: en ? "✔️ Yes, cancel" : "✔️ أيوه، ألغي" },
+  trip: { id: "trip", title: en ? "🏠 Leave-home alert" : "🏠 تنبيه الخروج" },
+  yes: { id: "cancel_yes", title: en ? "✔️ Yes, cancel" : "✔️ نعم، إلغاء" },
   back: { id: "status", title: en ? "↩️ Back" : "↩️ رجوع" },
   menu: { id: "menu", title: en ? "🏠 Menu" : "🏠 القائمة" },
-  check: { id: "status", title: en ? "🔍 Check my turn" : "🔍 شوف دوري" },
+  check: { id: "status", title: en ? "🔍 Check my turn" : "🔍 اعرف دوري" },
   lang: { id: "lang", title: en ? "🌐 عربي" : "🌐 English" },
 });
 
@@ -157,19 +157,19 @@ async function menu(wa: string, en: boolean) {
     : [b.book, b.check, b.lang];
   return buttons(wa, en
     ? `👋 *Welcome to NEX1*\n\nBook your turn from home.\nWe'll tell you when to come.\n${LINE}\n1️⃣ Pick place and service\n2️⃣ Get your number\n3️⃣ Come when we message you\n\n🌐 ${SITE}`
-    : `👋 *أهلاً بيك في NEX1*\n\nاحجز دورك من البيت.\nوإحنا نقولك امتى تيجي.\n${LINE}\n1️⃣ اختار المكان والخدمة\n2️⃣ خد رقمك\n3️⃣ تعالى لما نبعتلك\n\n🌐 ${SITE}`, btns, { footer: en ? SLOGAN.en : SLOGAN.ar });
+    : `👋 *مرحباً بك في NEX1*\n\nاحجز دورك من المنزل.\nوسنخبرك بموعد الحضور.\n${LINE}\n1️⃣ اختر المكان والخدمة\n2️⃣ احصل على رقمك\n3️⃣ احضر عند وصول التنبيه\n\n🌐 ${SITE}`, btns, { footer: en ? SLOGAN.en : SLOGAN.ar });
 }
 
 async function how(wa: string, en: boolean) {
   return buttons(wa, en
     ? `❓ *How it works*\n${LINE}\n1️⃣ Pick the place and service\n2️⃣ Get your number\n3️⃣ Come when we message you`
-    : `❓ *إزاي بيشتغل*\n${LINE}\n1️⃣ اختار المكان والخدمة\n2️⃣ خد رقمك\n3️⃣ تعالى لما نبعتلك`, [B(en).book, B(en).menu], { footer: en ? SLOGAN.en : SLOGAN.ar });
+    : `❓ *طريقة الاستخدام*\n${LINE}\n1️⃣ اختر المكان والخدمة\n2️⃣ احصل على رقمك\n3️⃣ احضر عند وصول التنبيه`, [B(en).book, B(en).menu], { footer: en ? SLOGAN.en : SLOGAN.ar });
 }
 
 async function pickPlace(wa: string, en: boolean) {
   const [bs, cnt] = await Promise.all([branches(), waitingCounts()]);
-  return list(wa, en ? "📍 *Where are you going?*\n\nLive crowd shown under each place." : "📍 *رايح فين؟*\n\nالزحمة دلوقتي مكتوبة تحت كل مكان.", en ? "Choose a place" : "اختار المكان",
-    [{ title: en ? "Places" : "الأماكن", rows: bs.map((b) => ({ id: "b:" + b.id, title: placeTitle(b, en), description: en ? `👥 ${cnt[b.id] ?? 0} waiting now` : `👥 ${cnt[b.id] ?? 0} مستنيين دلوقتي` })) }],
+  return list(wa, en ? "📍 *Where are you going?*\n\nLive crowd shown under each place." : "📍 *إلى أين تذهب؟*\n\nعدد المنتظرين الآن تحت كل مكان.", en ? "Choose a place" : "اختر المكان",
+    [{ title: en ? "Places" : "الأماكن", rows: bs.map((b) => ({ id: "b:" + b.id, title: placeTitle(b, en), description: en ? `👥 ${cnt[b.id] ?? 0} waiting now` : `👥 ${cnt[b.id] ?? 0} في الانتظار الآن` })) }],
     { header: en ? "Book a turn" : "احجز دور", footer: en ? SLOGAN.en : SLOGAN.ar });
 }
 
@@ -177,11 +177,11 @@ async function pickService(wa: string, branchId: string, en: boolean) {
   const [bs, ss, cnt] = await Promise.all([branches(), services(branchId), waitingCounts()]);
   const b = bs.find((x) => x.id === branchId);
   if (!b) return pickPlace(wa, en);
-  return list(wa, (en ? "🗂️ *Choose the service*\n\n" : "🗂️ *اختار الخدمة*\n\n") + (en ? b.name_en : b.name_ar), en ? "Choose a service" : "اختار الخدمة",
+  return list(wa, (en ? "🗂️ *Choose the service*\n\n" : "🗂️ *اختر الخدمة*\n\n") + (en ? b.name_en : b.name_ar), en ? "Choose a service" : "اختر الخدمة",
     [{ title: en ? "Services" : "الخدمات", rows: ss.map((s) => {
       const n = cnt[b.id + ":" + s.code] ?? 0;
       const mins = Math.max(1, Math.round((n + 1) * s.avg_min / (b.counters || 1)));
-      return { id: `s:${b.id}:${s.code}`, title: en ? s.name_en : s.name_ar, description: en ? `👥 ${n} ahead · ⏱️ ~${mins} min · 📋 ${s.docs?.length ?? 0} papers` : `👥 ${n} قدامك · ⏱️ ~${mins} دقيقة · 📋 ${s.docs?.length ?? 0} ورق` };
+      return { id: `s:${b.id}:${s.code}`, title: en ? s.name_en : s.name_ar, description: en ? `👥 ${n} ahead · ⏱️ ~${mins} min · 📋 ${s.docs?.length ?? 0} papers` : `👥 ${n} قبلك · ⏱️ ~${mins} دقيقة · 📋 ${s.docs?.length ?? 0} ورق` };
     }) }],
     { header: placeTitle(b, en) });
 }
@@ -190,7 +190,7 @@ async function pickService(wa: string, branchId: string, en: boolean) {
 async function card(wa: string, t: any, en: boolean, title?: string) {
   const b = B(en);
   if (t.status === "called") {
-    return buttons(wa, en ? `🔔 *It's your turn!*\n${LINE}\n🎫 Ticket  *${t.label}*\n🪟 Counter  *${t.counter}*\n${LINE}\nPlease go in now.` : `🔔 *دورك جه!*\n${LINE}\n🎫 رقمك  *${t.label}*\n🪟 الشباك  *${t.counter}*\n${LINE}\nاتفضل ادخل دلوقتي.`, [b.papers, b.menu]);
+    return buttons(wa, en ? `🔔 *It's your turn!*\n${LINE}\n🎫 Ticket  *${t.label}*\n🪟 Counter  *${t.counter}*\n${LINE}\nPlease go in now.` : `🔔 *حان دورك!*\n${LINE}\n🎫 رقمك  *${t.label}*\n🪟 الشباك  *${t.counter}*\n${LINE}\nتفضل بالدخول الآن.`, [b.papers, b.menu]);
   }
   const [bs, ss, q] = await Promise.all([branches(), services(t.branch_id), waiting(t.branch_id, t.day)]);
   const br = bs.find((x) => x.id === t.branch_id);
@@ -201,30 +201,30 @@ async function card(wa: string, t: any, en: boolean, title?: string) {
   const head = title ?? (en ? "🎫 *Your ticket*" : "🎫 *دورك*");
   const body = en
     ? `${head}\n${LINE}\n🔢 Number  *${t.label}*\n📍 ${br ? placeTitle(br, true) : ""}\n🗂️ ${s?.name_en ?? ""}\n👥 Ahead  *${ahead}*\n⏱️ Wait  *~${mins} min*` + (dr ? `\n👨‍⚕️ Doctor  ${dr}` : "") + `\n${LINE}\n🔑 Code  ${t.code}`
-    : `${head}\n${LINE}\n🔢 رقمك  *${t.label}*\n📍 ${br ? placeTitle(br, false) : ""}\n🗂️ ${s?.name_ar ?? ""}\n👥 قدامك  *${ahead}*\n⏱️ الانتظار  *~${mins} دقيقة*` + (dr ? `\n👨‍⚕️ الدكتور  ${dr}` : "") + `\n${LINE}\n🔑 الكود  ${t.code}`;
-  return buttons(wa, body, [b.status, b.papers, b.more], { footer: en ? "We'll message you before your turn" : "هنبعتلك قبل دورك بشوية" });
+    : `${head}\n${LINE}\n🔢 رقمك  *${t.label}*\n📍 ${br ? placeTitle(br, false) : ""}\n🗂️ ${s?.name_ar ?? ""}\n👥 قبلك  *${ahead}*\n⏱️ الانتظار  *~${mins} دقيقة*` + (dr ? `\n👨‍⚕️ الطبيب  ${dr}` : "") + `\n${LINE}\n🔑 الرمز  ${t.code}`;
+  return buttons(wa, body, [b.status, b.papers, b.more], { footer: en ? "We'll message you before your turn" : "سنرسل لك قبل دورك" });
 }
 
 async function papers(wa: string, en: boolean) {
   const t = (await activeTicket(wa)) ?? (await lastTicket(wa));
-  if (!t) return buttons(wa, en ? "📋 Book first, then we'll show the papers you need." : "📋 احجز الأول، وهنوريك الورق المطلوب.", [B(en).book]);
+  if (!t) return buttons(wa, en ? "📋 Book first, then we'll show the papers you need." : "📋 احجز أولاً، ثم نعرض لك الأوراق المطلوبة.", [B(en).book]);
   const s = (await services(t.branch_id)).find((x) => x.code === t.service_code);
-  return buttons(wa, (en ? `📋 *Papers to bring*\n_${s?.name_en ?? ""}_\n${LINE}\n` : `📋 *الورق المطلوب*\n_${s?.name_ar ?? ""}_\n${LINE}\n`) + docsList(s, en), [B(en).back], { footer: en ? "Original + one copy of each" : "أصل + صورة من كل ورقة" });
+  return buttons(wa, (en ? `📋 *Papers to bring*\n_${s?.name_en ?? ""}_\n${LINE}\n` : `📋 *الأوراق المطلوبة*\n_${s?.name_ar ?? ""}_\n${LINE}\n`) + docsList(s, en), [B(en).back], { footer: en ? "Original + one copy of each" : "أصل + صورة من كل ورقة" });
 }
 
 async function book(wa: string, s: Service, en: boolean, st: Record<string, unknown>, title?: string) {
   const { data, error } = await sb.rpc("take_ticket", { p_branch: s.branch_id, p_service: s.code, p_channel: "whatsapp", p_wa: wa });
-  if (error || !data?.[0]) { console.error(error); await setState(wa, { lang: st.lang }); return buttons(wa, en ? "⚠️ Something went wrong. Please try again." : "⚠️ حصلت مشكلة. جرّب تاني.", [B(en).book]); }
+  if (error || !data?.[0]) { console.error(error); await setState(wa, { lang: st.lang }); return buttons(wa, en ? "⚠️ Something went wrong. Please try again." : "⚠️ حدثت مشكلة. حاول مرة أخرى.", [B(en).book]); }
   await setState(wa, { lang: st.lang, step: "travel" });
   const t = await activeTicket(wa);
   if (t) await card(wa, t, en, title ?? (en ? "✅ *Booked!*" : "✅ *تم الحجز!*"));
   const docs = docsList(s, en);
-  if (docs) await send(wa, (en ? `📋 *Bring with you*\n` : `📋 *هات معاك*\n`) + docs);
+  if (docs) await send(wa, (en ? `📋 *Bring with you*\n` : `📋 *أحضر معك*\n`) + docs);
   return askTrip(wa, en);
 }
 
 async function askTrip(wa: string, en: boolean) {
-  return buttons(wa, en ? "🏠 *How far is your trip?*\nWe'll tell you when to leave home.\n\nOr type the minutes." : "🏠 *المشوار بياخد قد إيه؟*\nهنقولك امتى تنزل من البيت.\n\nأو اكتب عدد الدقايق.",
+  return buttons(wa, en ? "🏠 *How far is your trip?*\nWe'll tell you when to leave home.\n\nOr type the minutes." : "🏠 *كم يستغرق مشوارك؟*\nسنخبرك بموعد الخروج من المنزل.\n\nأو اكتب عدد الدقائق.",
     [{ id: "trip_15", title: en ? "15 min" : "١٥ دقيقة" }, { id: "trip_30", title: en ? "30 min" : "٣٠ دقيقة" }, { id: "trip_60", title: en ? "1 hour" : "ساعة" }]);
 }
 
@@ -247,7 +247,7 @@ async function leaveCheck(branch: string, day: string) {
       const en = await langOf(c.wa_id);
       await send(c.wa_id, en
         ? `🚶 *Time to leave home*\n${LINE}\n🎫 ${t.label}\n👥 Ahead  *${i}*\n⏱️ Your turn  *~${eta} min*\n🏠 Your trip  ${c.travel_min} min`
-        : `🚶 *وقت النزول*\n${LINE}\n🎫 ${t.label}\n👥 قدامك  *${i}*\n⏱️ دورك بعد  *~${eta} دقيقة*\n🏠 مشوارك  ${c.travel_min} دقيقة`);
+        : `🚶 *وقت الخروج*\n${LINE}\n🎫 ${t.label}\n👥 قبلك  *${i}*\n⏱️ دورك بعد  *~${eta} دقيقة*\n🏠 مشوارك  ${c.travel_min} دقيقة`);
     }
   }
 }
@@ -276,14 +276,14 @@ async function handle(wa: string, raw: string, id = "") {
   if (id === "more") {
     const t = await activeTicket(wa);
     if (!t) return menu(wa, en);
-    return buttons(wa, en ? `⚙️ *Options for ${t.label}*\n\n🔁 Late? Get a new turn.\n🏠 Get a leave-home alert.\n✖️ Cancel your turn.` : `⚙️ *خيارات ${t.label}*\n\n🔁 هتتأخر؟ خد دور جديد.\n🏠 تنبيه وقت النزول.\n✖️ إلغاء الدور.`, [b.rebook, b.trip, b.cancel]);
+    return buttons(wa, en ? `⚙️ *Options for ${t.label}*\n\n🔁 Late? Get a new turn.\n🏠 Get a leave-home alert.\n✖️ Cancel your turn.` : `⚙️ *خيارات ${t.label}*\n\n🔁 ستتأخر؟ احصل على دور جديد.\n🏠 تنبيه وقت الخروج من المنزل.\n✖️ إلغاء الدور.`, [b.rebook, b.trip, b.cancel]);
   }
   if (id === "trip") { await save({ step: "travel" }); return askTrip(wa, en); }
   if (id.startsWith("trip_")) return setTrip(parseInt(id.slice(5), 10));
   if (id === "cancel") {
     const t = await activeTicket(wa);
     if (!t || t.status !== "waiting") return menu(wa, en);
-    return buttons(wa, en ? `Cancel ticket *${t.label}*?` : `متأكد إنك عايز تلغي دور *${t.label}*؟`, [b.yes, b.back]);
+    return buttons(wa, en ? `Cancel ticket *${t.label}*?` : `هل تريد إلغاء دور *${t.label}*؟`, [b.yes, b.back]);
   }
   if (id === "cancel_yes") return cancel();
   if (id === "rebook") return rebook();
@@ -293,7 +293,7 @@ async function handle(wa: string, raw: string, id = "") {
     const s = (await services(br)).find((x) => x.code === code);
     if (!s) return pickPlace(wa, en);
     const act = await activeTicket(wa);
-    if (act) { await save(); return card(wa, act, en, en ? "ℹ️ *You already have a ticket*" : "ℹ️ *عندك دور بالفعل*"); }
+    if (act) { await save(); return card(wa, act, en, en ? "ℹ️ *You already have a ticket*" : "ℹ️ *لديك دور بالفعل*"); }
     return book(wa, s, en, st);
   }
 
@@ -301,17 +301,17 @@ async function handle(wa: string, raw: string, id = "") {
   if (st.step === "code" && /^[a-f0-9]{6}$/i.test(raw.trim())) {
     const { data: f } = await sb.rpc("find_ticket", { p_code: raw.trim() });
     await save();
-    if (!f?.[0]) return buttons(wa, en ? "❌ No ticket with this code today." : "❌ مفيش دور بالكود ده النهارده.", [b.book, b.menu]);
+    if (!f?.[0]) return buttons(wa, en ? "❌ No ticket with this code today." : "❌ لا يوجد دور بهذا الرمز اليوم.", [b.book, b.menu]);
     await sb.from("ticket_contacts").upsert({ ticket_id: f[0].id, wa_id: wa }, { onConflict: "ticket_id", ignoreDuplicates: true });
     const { data: t } = await sb.from("tickets").select("*").eq("id", f[0].id).maybeSingle();
-    return card(wa, t, en, en ? "🔍 *Found your ticket*" : "🔍 *لقينا دورك*");
+    return card(wa, t, en, en ? "🔍 *Found your ticket*" : "🔍 *تم العثور على دورك*");
   }
   const away = txt.match(/(?:بعيد|مشوار|away|trip)\s*(\d+)/);
   if (away || (st.step === "travel" && n >= 1 && /^\d+$/.test(txt))) return setTrip(away ? parseInt(away[1], 10) : n);
   if (/ورق|اوراق|أوراق|مستندات|papers|documents|docs/.test(txt)) return papers(wa, en);
-  if (/^(تاني|تانى|اعادة|إعادة|rebook|again)$/.test(txt)) return rebook();
+  if (/^(تاني|تانى|اعادة|إعادة|مرة أخرى|rebook|again)$/.test(txt)) return rebook();
   if (/الغاء|إلغاء|cancel/.test(txt)) return cancel();
-  if (/فين|حالة|دوري|status|where/.test(txt)) return status();
+  if (/فين|أين|اين|حالة|دوري|status|where/.test(txt)) return status();
   if (/^(english|en|arabic|عربي|عربى)$/.test(txt)) { await save(); return menu(wa, en); }
   if (st.step === "place" && n >= 1) { const bs = await branches(); if (bs[n - 1]) { await save({ step: "svc", b: bs[n - 1].id }); return pickService(wa, bs[n - 1].id, en); } }
   if (st.step === "svc" && n >= 1) { const s = (await services(String(st.b)))[n - 1]; if (s) return handle(wa, s.code, `s:${st.b}:${s.code}`); }
@@ -323,7 +323,7 @@ async function handle(wa: string, raw: string, id = "") {
 
   async function startBooking() {
     const t = await activeTicket(wa);
-    if (t) { await save(); return card(wa, t, en, en ? "ℹ️ *You already have a ticket*" : "ℹ️ *عندك دور بالفعل*"); }
+    if (t) { await save(); return card(wa, t, en, en ? "ℹ️ *You already have a ticket*" : "ℹ️ *لديك دور بالفعل*"); }
     await save({ step: "place" });
     return pickPlace(wa, en);
   }
@@ -331,7 +331,7 @@ async function handle(wa: string, raw: string, id = "") {
     const t = await activeTicket(wa);
     if (!t) {
       await save({ step: "code" });
-      return buttons(wa, en ? "🔍 *Check my turn*\n\nNo ticket on this number today.\nBooked on the website? Send your 🔑 code." : "🔍 *شوف دوري*\n\nمفيش دور على الرقم ده النهارده.\nحجزت من الموقع؟ ابعت 🔑 الكود.", [b.book, b.menu]);
+      return buttons(wa, en ? "🔍 *Check my turn*\n\nNo ticket on this number today.\nBooked on the website? Send your 🔑 code." : "🔍 *اعرف دوري*\n\nلا يوجد دور على هذا الرقم اليوم.\nحجزت من الموقع؟ أرسل 🔑 الرمز.", [b.book, b.menu]);
     }
     return card(wa, t, en);
   }
@@ -339,17 +339,17 @@ async function handle(wa: string, raw: string, id = "") {
     const m = Math.max(1, Math.min(240, mins || 0));
     const t = await activeTicket(wa);
     await save();
-    if (!t || t.status !== "waiting") return buttons(wa, en ? "You have no waiting ticket." : "معندكش دور مستني.", [b.book]);
+    if (!t || t.status !== "waiting") return buttons(wa, en ? "You have no waiting ticket." : "ليس لديك دور في الانتظار.", [b.book]);
     await sb.from("ticket_contacts").update({ travel_min: m, leave_sent: false }).eq("ticket_id", t.id);
-    await buttons(wa, en ? `👍 *Done*\nTrip: ${m} min.\nWe'll tell you when to leave.` : `👍 *تمام*\nالمشوار: ${m} دقيقة.\nهنقولك امتى تنزل.`, [b.status, b.papers]);
+    await buttons(wa, en ? `👍 *Done*\nTrip: ${m} min.\nWe'll tell you when to leave.` : `👍 *تم*\nالمشوار: ${m} دقيقة.\nسنخبرك بموعد الخروج.`, [b.status, b.papers]);
     return leaveCheck(t.branch_id, t.day);
   }
   async function cancel() {
     const t = await activeTicket(wa);
     await save();
-    if (!t || t.status !== "waiting") return buttons(wa, en ? "No waiting ticket to cancel." : "مفيش دور مستني عشان نلغيه.", [b.book]);
+    if (!t || t.status !== "waiting") return buttons(wa, en ? "No waiting ticket to cancel." : "لا يوجد دور لإلغائه.", [b.book]);
     await sb.rpc("cancel_ticket", { p_ticket: t.id, p_code: t.code });
-    return buttons(wa, en ? `✖️ *Cancelled*\nTicket ${t.label} is cancelled.` : `✖️ *تم الإلغاء*\nدور ${t.label} اتلغى.`, [b.book, b.menu]);
+    return buttons(wa, en ? `✖️ *Cancelled*\nTicket ${t.label} is cancelled.` : `✖️ *تم الإلغاء*\nتم إلغاء دور ${t.label}.`, [b.book, b.menu]);
   }
   async function rebook() {
     const act = await activeTicket(wa);
@@ -386,7 +386,7 @@ async function notify(req: Request) {
       const w = await contact(q[i].id);
       if (!w) continue;
       const en = await langOf(w);
-      await send(w, en ? `👨‍⚕️ *The doctor has arrived*\n${LINE}\n🗂️ ${s?.name_en ?? ""}\n🎫 ${q[i].label}\n👥 Ahead  *${i}*` : `👨‍⚕️ *الدكتور وصل*\n${LINE}\n🗂️ ${s?.name_ar ?? ""}\n🎫 ${q[i].label}\n👥 قدامك  *${i}*`);
+      await send(w, en ? `👨‍⚕️ *The doctor has arrived*\n${LINE}\n🗂️ ${s?.name_en ?? ""}\n🎫 ${q[i].label}\n👥 Ahead  *${i}*` : `👨‍⚕️ *وصل الطبيب*\n${LINE}\n🗂️ ${s?.name_ar ?? ""}\n🎫 ${q[i].label}\n👥 قبلك  *${i}*`);
     }
     return new Response("ok", { headers: CORS });
   }
@@ -403,7 +403,7 @@ async function notify(req: Request) {
     await sb.from("tickets").update({ near_sent: true }).eq("id", q[i].id);
     if (!w) continue;
     const en = await langOf(w);
-    await send(w, en ? `⏰ *Your turn is close*\n${LINE}\n🎫 ${q[i].label}\n👥 Ahead  *${i}*\nStart heading over now.` : `⏰ *دورك قرّب*\n${LINE}\n🎫 ${q[i].label}\n👥 قدامك  *${i}*\nاتحرك دلوقتي.`);
+    await send(w, en ? `⏰ *Your turn is close*\n${LINE}\n🎫 ${q[i].label}\n👥 Ahead  *${i}*\nStart heading over now.` : `⏰ *اقترب دورك*\n${LINE}\n🎫 ${q[i].label}\n👥 قبلك  *${i}*\nتحرك الآن.`);
   }
   await leaveCheck(t.branch_id, t.day);
   return new Response("ok", { headers: CORS });
