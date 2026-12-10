@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – حسابي</title>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=30"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=30"></script><script src="common.js?v=30"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=31"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=31"></script><script src="common.js?v=31"></script>
 <style>
 body{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),radial-gradient(800px 600px at -10% 110%,color-mix(in srgb,var(--em2) 35%,transparent),transparent 60%),var(--bg);min-height:100vh}
 .wrap{max-width:560px}
@@ -32,6 +32,8 @@ h2{display:flex;gap:8px;align-items:center}
 .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px}.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .msg{min-height:1.2em;font-size:14px;margin:0}
 .toast{background:var(--em2)}
+.unw{display:flex;align-items:center;gap:0;direction:ltr}.unw .at{padding:0 4px 0 2px;font-weight:700;color:var(--mut)}.unw input{flex:1}
+label .msg{font-weight:400}.msg.ok{color:var(--ok)}
 </style>
 </head><body>
 <div class="bar"><a class="logo" href="../">NEX1</a><span id="ttl"></span><div class="sp"><button id="lang"></button><a class="b" href="./" id="bookl"></a></div></div>
@@ -52,12 +54,29 @@ if(!NX.ready){NX.setupNotice(main)}else{
 // "01012345678" or "+20 10..." -> "201012345678"
 function normPhone(v){let d=String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(!d)return null;if(d.startsWith('00'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d='2'+d;return d}
 const showPhone=p=>p&&p.startsWith('20')&&p.length===12?'0'+p.slice(2):(p||'');
+// usernames: 3-20, English letters/numbers/_/. , starts with a letter, unique (checked live)
+const UN_RE=/^[a-z][a-z0-9_.]{2,19}$/;
+const unClean=v=>String(v||'').trim().replace(/^@/,'').toLowerCase();
+function unSuggest(src){let b=String(src||'').toLowerCase().split('@')[0].replace(/[^a-z0-9_.]/g,'');if(!/^[a-z]/.test(b))b='user'+b;return b.slice(0,16)}
+function unField(id,val){return `<div style="display:grid;gap:4px"><label>${L('اسم المستخدم','Username')}<span class="unw"><span class="at" aria-hidden="true">@</span><input id="${id}" dir="ltr" maxlength="21" autocapitalize="none" autocomplete="username" spellcheck="false" value="${esc(val||'')}" aria-describedby="${id}-m" required></span></label><span class="msg small mut" id="${id}-m" role="status">${L('3–20 حرفًا إنجليزيًا أو أرقامًا أو _ .','3–20 English letters, numbers, _ or .')}</span></div>`}
+// live "available / taken" check; returns a function that resolves to true when the name is usable
+function unWatch(id,mine){const i=document.getElementById(id),m=document.getElementById(id+'-m');let t,last=null,ok=false,seq=0;
+ const check=async()=>{const v=unClean(i.value);if(v===last)return ok;last=v;const my=++seq;
+  if(mine&&v===mine){ok=true;m.className='msg small ok';m.textContent=L('✓ هذا اسمك الحالي','✓ This is your username');return ok}
+  if(!UN_RE.test(v)){ok=false;m.className='msg small bad';m.textContent=v.length<3?L('3 أحرف على الأقل، ويبدأ بحرف إنجليزي.','At least 3 characters, starting with a letter.'):L('استخدم حروفًا إنجليزية وأرقامًا و _ . فقط، وابدأ بحرف.','Use English letters, numbers, _ and . only, starting with a letter.');return ok}
+  m.className='msg small mut';m.textContent=L('جارٍ التحقق…','Checking…');
+  const {data,error}=await sb.rpc('username_available',{p_username:v});if(my!==seq)return ok;
+  if(error){ok=false;m.className='msg small bad';m.textContent=NX.errText(error);last=null;return ok}
+  ok=!!data;m.className='msg small '+(ok?'ok':'bad');m.textContent=ok?L('✓ متاح','✓ Available'):L('✗ مستخدم بالفعل، جرّب اسمًا آخر.','✗ Taken. Try another one.');return ok};
+ i.addEventListener('input',()=>{i.value=i.value.replace(/\s/g,'');clearTimeout(t);t=setTimeout(check,350)});
+ if(i.value)check();
+ return check}
+const unErr=e=>/profiles_username_key|duplicate/i.test(e.message||'')?L('اسم المستخدم مستخدم بالفعل.','That username is taken.'):/reserved/i.test(e.message||'')?L('اسم المستخدم هذا غير مسموح.','That username is not allowed.'):/username_format/i.test(e.message||'')?L('اسم المستخدم غير صحيح.','That username is not valid.'):NX.errText(e);
 
 async function draw(){
  const {data}=await sb.auth.getSession();const s=data.session;
  if(recovery&&s)return drawRecovery();
  if(!s)return drawAuth();
- {const nx=NX.ls.get('nx_next',null);if(nx&&Date.now()-nx.at<3600e3){location.replace('./');return}}
  return drawProfile(s);
 }
 
@@ -68,7 +87,7 @@ function drawAuth(){
   <div class="tabs" role="tablist"><button role="tab" data-tab="in" aria-selected="${!up}">${L('تسجيل الدخول','Log in')}</button><button role="tab" data-tab="up" aria-selected="${up}">${L('حساب جديد','Sign up')}</button></div>
   ${NX.cfg.google?`<button class="btn line gbtn" id="google" type="button"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34.1 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>${L('المتابعة بحساب Google','Continue with Google')}</button><div class="or"><span>${L('أو','or')}</span></div>`:''}
   <form id="af" novalidate>
-   ${up?`<label>${L('الاسم','Name')}<input id="nm" autocomplete="name" maxlength="80" required></label>`:''}
+   ${up?`<label>${L('الاسم','Name')}<input id="nm" autocomplete="name" maxlength="80" required></label>${unField('un','')}`:''}
    <label>${L('البريد الإلكتروني','Email')}<input id="em" type="email" autocomplete="email" dir="ltr" required></label>
    <label>${L('كلمة المرور','Password')}<input id="pw" type="password" autocomplete="${up?'new-password':'current-password'}" dir="ltr" minlength="6" required></label>
    <button class="btn gold" id="go">${up?L('إنشاء الحساب','Create account'):L('تسجيل الدخول','Log in')}</button>
@@ -78,12 +97,14 @@ function drawAuth(){
  </div>
  <p class="small mut" style="text-align:center"><a href="../privacy.html" style="color:inherit">${L('الخصوصية','Privacy')}</a></p>`;
  const am=document.getElementById('am');
+ const unOk=up?unWatch('un'):null;
  document.getElementById('af').onsubmit=async e=>{e.preventDefault();const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
   if(!/^\S+@\S+\.\S+$/.test(em)){am.className='msg bad';am.textContent=L('أدخل بريدًا إلكترونيًا صحيحًا.','Enter a valid email.');return}
   if(pw.length<6){am.className='msg bad';am.textContent=L('كلمة المرور 6 أحرف على الأقل.','Password needs 6+ characters.');return}
   const b=document.getElementById('go');b.disabled=true;am.className='msg mut';am.textContent=L('يرجى الانتظار…','One moment…');
-  if(up){const nm=document.getElementById('nm').value.trim();
-   const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,lang:NX.lang},emailRedirectTo:HERE}});
+  if(up){const nm=document.getElementById('nm').value.trim(),un=unClean(document.getElementById('un').value);
+   if(!(await unOk())){b.disabled=false;am.className='msg bad';am.textContent=L('اختر اسم مستخدم متاحًا.','Pick an available username.');document.getElementById('un').focus();return}
+   const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,username:un,lang:NX.lang},emailRedirectTo:HERE}});
    b.disabled=false;if(error){am.className='msg bad';am.textContent=NX.errText(error);return}
    if(!data.session){am.className='msg ok';am.textContent=L('📩 أرسلنا إليك رسالة. افتحها واضغط على الرابط.','📩 Check your email and tap the link.');return}
    draw();
@@ -101,7 +122,13 @@ function drawRecovery(){
 async function drawProfile(s){
  const u=s.user;
  let {data:p}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
- if(!p){const r=await sb.from('profiles').insert({id:u.id,full_name:(u.user_metadata&&u.user_metadata.full_name)||null,lang:(u.user_metadata&&u.user_metadata.lang)==='en'?'en':'ar'}).select().single();p=r.data||{id:u.id,lang:NX.lang,wa_alerts:true}}
+ const md=u.user_metadata||{};
+ if(!p){const row={id:u.id,full_name:md.full_name||md.name||null,lang:md.lang==='en'?'en':'ar'};const mu=unClean(md.username);
+  let r=await sb.from('profiles').insert(mu&&UN_RE.test(mu)?{...row,username:mu}:row).select().single();
+  if(r.error&&mu)r=await sb.from('profiles').insert(row).select().single(); // name was taken meanwhile: pick another below
+  p=r.data||{id:u.id,lang:NX.lang,wa_alerts:true}}
+ if(!p.username)return drawPickUsername(s,p);
+ {const nx=NX.ls.get('nx_next',null);if(nx&&Date.now()-nx.at<3600e3){location.replace('./');return}}
  if(fromLogin&&p.lang&&p.lang!==NX.lang){NX.setLang(p.lang);hdr()}fromLogin=false;
  const [{data:tk},{data:staff}]=await Promise.all([sb.rpc('my_tickets'),sb.from('staff').select('branch_id').eq('user_id',u.id).maybeSingle()]);
  const name=p.full_name||u.email.split('@')[0];
@@ -111,11 +138,12 @@ async function drawProfile(s){
  const stName={waiting:L('في الانتظار','Waiting'),called:L('حان دورك!','Your turn!'),served:L('تمت الخدمة','Served'),skipped:L('لم يحضر','Missed'),cancelled:L('أُلغي','Cancelled')};
  const list=(tk||[]);
  main.innerHTML=`
- <div class="glass me"><div class="av">${esc(ini)}</div><div style="flex:1"><h1 style="margin:0;font-size:24px">${esc(name)}</h1><div class="mut small" dir="ltr" style="text-align:start">${esc(u.email)}</div></div><button class="btn line" id="out" style="min-height:38px">${L('تسجيل الخروج','Log out')}</button></div>
+ <div class="glass me"><div class="av">${esc(ini)}</div><div style="flex:1"><h1 style="margin:0;font-size:24px">${esc(name)}</h1><div class="small" dir="ltr" style="text-align:start;font-weight:600">@${esc(p.username)}</div><div class="mut small" dir="ltr" style="text-align:start">${esc(u.email)}</div></div><button class="btn line" id="out" style="min-height:38px">${L('تسجيل الخروج','Log out')}</button></div>
  ${staff?`<a class="btn" href="staff.html">${L('🪪 شاشة الموظفين','🪪 Staff console')}</a>`:''}
  <div class="glass"><h2>🎫 ${L('أدواري','My turns')}</h2>${list.length?list.slice(0,10).map(t=>{const live=(t.status==='waiting'||t.status==='called')&&t.day===NX.today();return `<div class="tk"><div><b class="lbl" style="font-size:18px">${esc(t.label)}</b> <span class="tag st-${esc(t.status)}">${esc(stName[t.status]||t.status)}</span><div class="small mut">${esc(bn(t.branch_id))} · ${esc(sn(t.branch_id,t.service_code))}</div><div class="small mut">${esc(t.day)} ${NX.hm(t.created_at)}</div></div>${live?`<button class="btn" data-open="${esc(t.id)}" data-code="${esc(t.code)}" data-br="${esc(t.branch_id)}" style="min-height:38px">${L('فتح','Open')}</button>`:''}</div>`}).join(''):`<p class="mut" style="margin:0">${L('لا توجد أدوار بعد.','No turns yet.')}</p><a class="btn gold" href="./" style="margin-top:10px">${L('احجز دورًا','Book a turn')}</a>`}</div>
  <form class="glass" id="pf"><h2>👤 ${L('البيانات الشخصية','Profile')}</h2>
   <label>${L('الاسم','Name')}<input id="fn" maxlength="80" value="${esc(p.full_name||'')}" autocomplete="name"></label>
+  ${unField('pun',p.username)}
   <label>${L('رقم واتساب','WhatsApp number')}<input id="ph" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(showPhone(p.phone))}" autocomplete="tel"></label>
   <h2 style="margin-top:6px">⚙️ ${L('الإعدادات','Settings')}</h2>
   <div class="sw"><span>${L('اللغة','Language')}</span><span class="seg"><button type="button" data-l="ar" aria-pressed="${NX.lang!=='en'}">عربي</button><button type="button" data-l="en" aria-pressed="${NX.lang==='en'}">English</button></span></div>
@@ -124,7 +152,7 @@ async function drawProfile(s){
   <button class="btn gold">${L('حفظ','Save')}</button><p class="msg" id="pm" role="status"></p>
  </form>
  <div class="glass small mut" style="display:grid;gap:8px"><b style="color:var(--ink)">🔒 ${L('الأمان','Security')}</b><button class="btn line" id="reset" style="justify-self:start;min-height:38px">${L('تغيير كلمة السر','Change password')}</button></div>`;
- let lang=NX.lang;
+ let lang=NX.lang;const punOk=unWatch('pun',p.username);
  main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;main.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lang))});
  document.getElementById('out').onclick=async()=>{await sb.auth.signOut();draw()};
  document.getElementById('reset').onclick=async()=>{const {error}=await sb.auth.resetPasswordForEmail(u.email,{redirectTo:HERE});NX.toast(error?NX.errText(error):L('📩 أرسلنا رابطًا إلى بريدك الإلكتروني.','📩 We emailed you a link.'))};
@@ -132,13 +160,31 @@ async function drawProfile(s){
   const raw=document.getElementById('ph').value.trim();const ph=raw?normPhone(raw):null;
   if(raw&&!/^[0-9]{8,15}$/.test(ph||'')){pm.className='msg bad';pm.textContent=L('رقم واتساب غير صحيح.','That WhatsApp number looks wrong.');return}
   const tmv=parseInt(document.getElementById('tm').value,10);
-  const row={full_name:document.getElementById('fn').value.trim()||null,phone:ph,lang,wa_alerts:document.getElementById('wa').checked,trip_min:tmv>=1&&tmv<=240?tmv:null,updated_at:new Date().toISOString()};
+  const nun=unClean(document.getElementById('pun').value);
+  if(!(await punOk())){pm.className='msg bad';pm.textContent=L('اختر اسم مستخدم متاحًا.','Pick an available username.');document.getElementById('pun').focus();return}
+  const row={username:nun,full_name:document.getElementById('fn').value.trim()||null,phone:ph,lang,wa_alerts:document.getElementById('wa').checked,trip_min:tmv>=1&&tmv<=240?tmv:null,updated_at:new Date().toISOString()};
   const {error}=await sb.from('profiles').update(row).eq('id',u.id);
-  if(error){pm.className='msg bad';pm.textContent=NX.errText(error);return}
+  if(error){pm.className='msg bad';pm.textContent=unErr(error);return}
   if(lang!==NX.lang){NX.setLang(lang);hdr()}
   NX.toast(L('✅ تم الحفظ','✅ Saved'));drawProfile(s);
  };
  main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{NX.ls.set('nx_live_t',{id:b.dataset.open,code:b.dataset.code,branch:b.dataset.br,day:NX.today(),travel:p.trip_min||undefined});location.href='./'});
+}
+// accounts with no username yet (Google sign-ups, older accounts): choose one before going on
+function drawPickUsername(s,p){const u=s.user;
+ main.innerHTML=`<form class="glass" id="uf"><div><h1 style="margin:0">${L('اختر اسم المستخدم','Choose your username')}</h1><p class="mut" style="margin:4px 0 0">${L('اسم فريد لحسابك. يمكنك تغييره لاحقًا من الإعدادات.','A unique name for your account. You can change it later in Settings.')}</p></div>
+  <label>${L('الاسم','Name')}<input id="fn" maxlength="80" value="${esc(p.full_name||(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'')}" autocomplete="name" required></label>
+  ${unField('un',unSuggest(u.email))}
+  <button class="btn gold" id="ugo">${L('متابعة','Continue')}</button><p class="msg" id="um" role="status"></p>
+  <button type="button" class="btn line" id="out" style="justify-self:start;min-height:38px">${L('تسجيل الخروج','Log out')}</button></form>`;
+ const ok=unWatch('un');
+ document.getElementById('out').onclick=async()=>{await sb.auth.signOut();draw()};
+ document.getElementById('uf').onsubmit=async e=>{e.preventDefault();const um=document.getElementById('um'),b=document.getElementById('ugo');
+  const fn=document.getElementById('fn').value.trim();if(!fn){um.className='msg bad';um.textContent=L('اكتب اسمك.','Type your name.');return}
+  if(!(await ok())){um.className='msg bad';um.textContent=L('اختر اسم مستخدم متاحًا.','Pick an available username.');return}
+  b.disabled=true;const {error}=await sb.from('profiles').update({username:unClean(document.getElementById('un').value),full_name:fn,updated_at:new Date().toISOString()}).eq('id',u.id);b.disabled=false;
+  if(error){um.className='msg bad';um.textContent=unErr(error);return}
+  NX.toast(L('✅ تم الحفظ','✅ Saved'));drawProfile(s)};
 }
 main.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;drawAuth()}});
 }

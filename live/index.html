@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl"><head>
 <title>NEX1 – احجز دورك</title><meta name="description" content="احجز دورك في المستشفى والمرور والبنك وتابع الطابور لايف. Book your turn and follow the line live.">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=30"><link rel="icon" href="../icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=30"></script><script src="common.js?v=30"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css?v=31"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js?v=31"></script><script src="common.js?v=31"></script>
 </head><body>
 <div class="bar"><a class="logo" href="../">NEX1</a><span id="ttl"></span><div class="sp"><button id="lang"></button><a class="b" href="account.html" id="acct"></a><a class="b" href="../" id="site"></a></div></div>
 <main class="wrap" id="main"></main>
@@ -12,7 +12,7 @@
 const {sb,L,esc,hm,ls}=NX;const main=document.getElementById('main');
 let P=[],mine=ls.get('nx_live_t',null),view='list',selB=null,lastSt='',warned=ls.get('nx_live_w',{});
 function hdr(){document.getElementById('ttl').textContent=L('احجز دورك','Take your turn');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('site').textContent=L('الموقع','Website');document.getElementById('acct').textContent=signed?L('👤 حسابي','👤 Account'):L('تسجيل الدخول','Log in')}
-let signed=false;if(NX.ready)sb.auth.getSession().then(r=>{signed=!!r.data.session;hdr()});
+let signed=false;let hasUN=false;if(NX.ready)sb.auth.getSession().then(r=>{signed=!!r.data.session;hdr()});
 document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
 hdr();
 if(!NX.ready){NX.setupNotice(main)}else{boot()}
@@ -49,6 +49,7 @@ main.addEventListener('click',async e=>{const x=e.target.closest('button');if(!x
  if(x.dataset.b){selB=x.dataset.b;view='mirror';draw();return}
  if(x.dataset.back!==undefined){view='list';draw();return}
  if(x.dataset.take&&!signed){const r=await sb.auth.getSession();signed=!!r.data.session;if(!signed){ls.set('nx_next',{b:selB,at:Date.now()});main.innerHTML='<div class="card" style="max-width:460px;margin:0 auto;text-align:center;display:grid;gap:12px"><div style="font-size:44px">🔐</div><h2 style="margin:0">'+L('سجّل الدخول لتتمكن من الحجز','Log in to book')+'</h2><p class="mut" style="margin:0">'+L('ستعود إلى هذه الصفحة مباشرةً بعد الدخول.','You will come right back here.')+'</p><a class="btn gold" href="account.html">'+L('تسجيل الدخول','Log in')+'</a><a class="btn line" href="account.html#signup">'+L('إنشاء حساب','Sign up')+'</a><button class="btn line" data-back>'+L('رجوع','Back')+'</button></div>';return}}
+ if(x.dataset.take&&!hasUN){const r=await sb.auth.getSession();const id=r.data.session&&r.data.session.user.id;const {data:pr}=id?await sb.from('profiles').select('username').eq('id',id).maybeSingle():{data:null};hasUN=!!(pr&&pr.username);if(!hasUN){ls.set('nx_next',{b:selB,at:Date.now()});location.href='account.html';return}}
  if(x.dataset.take){x.disabled=true;const {data,error}=await sb.rpc('take_ticket',{p_branch:selB,p_service:x.dataset.take,p_channel:'web'});if(error){NX.toast(NX.errText(error));x.disabled=false;return}mine={id:data[0].id,code:data[0].code,branch:selB,day:NX.today()};ls.set('nx_live_t',mine);view='ticket';draw();return}
  if(x.id==='cancel'){const {error}=await sb.rpc('cancel_ticket',{p_ticket:mine.id,p_code:mine.code});if(error)NX.toast(NX.errText(error));draw();return}
  if(x.id==='share'){const b=P.find(y=>y.id===mine.branch)||{};const q=await NX.queue(mine.branch).catch(()=>[]);const t=q.find(y=>y.id===mine.id)||{};const url='https://seifgadd.github.io/NEX1/live/screen.html?b='+encodeURIComponent(mine.branch);const txt=L('دوري '+(t.label||'')+' في '+(b.name_ar||'')+'. تابع الطابور مباشرةً:','My turn is '+(t.label||'')+' at '+(b.name_en||'')+'. Follow the line live:');if(navigator.share){try{await navigator.share({title:'NEX1',text:txt,url})}catch(e){}}else window.open('https://wa.me/?text='+encodeURIComponent(txt+' '+url),'_blank','noopener');return}
