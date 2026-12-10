@@ -16,13 +16,40 @@ const CORS = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers
 type Branch = { id: string; name_ar: string; name_en: string; counters: number };
 type Service = { branch_id: string; code: string; name_ar: string; name_en: string; avg_min: number; docs: [string, string][] };
 
-async function send(to: string, body: string) {
+// ---------- WhatsApp senders ----------
+const cut = (s: string, n: number) => { const a = Array.from(s ?? ""); return a.length <= n ? s : a.slice(0, n - 1).join("") + "…"; };
+async function post(to: string, payload: Record<string, unknown>) {
   const r = await fetch(`${API}/${env("WA_PHONE_ID")}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env("WA_TOKEN")}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ messaging_product: "whatsapp", to, type: "text", text: { body } }),
+    body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to, ...payload }),
   });
-  if (!r.ok) console.error("send failed", r.status, await r.text());
+  if (!r.ok) { console.error("send failed", r.status, await r.text()); return false; }
+  return true;
+}
+const send = (to: string, body: string) => post(to, { type: "text", text: { body, preview_url: false } });
+type Btn = { id: string; title: string };
+type Opt = { header?: string; footer?: string };
+async function buttons(to: string, body: string, btns: Btn[], o: Opt = {}) {
+  const ok = await post(to, { type: "interactive", interactive: {
+    type: "button",
+    ...(o.header ? { header: { type: "text", text: cut(o.header, 60) } } : {}),
+    body: { text: cut(body, 1024) },
+    ...(o.footer ? { footer: { text: cut(o.footer, 60) } } : {}),
+    action: { buttons: btns.slice(0, 3).map((b) => ({ type: "reply", reply: { id: b.id, title: cut(b.title, 20) } })) },
+  } });
+  if (!ok) await send(to, body); // plain fallback
+}
+type Row = { id: string; title: string; description?: string };
+async function list(to: string, body: string, label: string, sections: { title: string; rows: Row[] }[], o: Opt = {}) {
+  const ok = await post(to, { type: "interactive", interactive: {
+    type: "list",
+    ...(o.header ? { header: { type: "text", text: cut(o.header, 60) } } : {}),
+    body: { text: cut(body, 1024) },
+    ...(o.footer ? { footer: { text: cut(o.footer, 60) } } : {}),
+    action: { button: cut(label, 20), sections: sections.map((s) => ({ title: cut(s.title, 24), rows: s.rows.slice(0, 10).map((r) => ({ id: r.id.slice(0, 200), title: cut(r.title, 24), ...(r.description ? { description: cut(r.description, 72) } : {}) })) })) },
+  } });
+  if (!ok) await send(to, body + "\n\n" + sections.flatMap((s) => s.rows).map((r, i) => `${i + 1}. ${r.title}`).join("\n"));
 }
 
 async function validSignature(raw: string, header: string | null) {
@@ -37,9 +64,20 @@ async function validSignature(raw: string, header: string | null) {
 
 const digits = (s: string) => s.replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
 const isEn = (s: string) => /[a-z]/i.test(s) && !/[؀-ۿ]/.test(s);
+const isAr = (s: string) => /[؀-ۿ]/.test(s);
+const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
+const clock = (d: string) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" });
+const LINE = "━━━━━━━━━━━━━━";
+const SLOGAN = { ar: "NEX1 · خلّي الطابور يستناك", en: "NEX1 · Let the line wait for you" };
+const SECTOR: Record<string, [string, string, string]> = {
+  hosp: ["🏥", "مستشفى", "Hospital"], traffic: ["🚗", "مرور", "Traffic"], bank: ["🏦", "بنك", "Bank"],
+  ins: ["🧾", "تأمينات", "Insurance"], reg: ["📜", "شهر عقاري", "Registry"], other: ["🏢", "مكان", "Place"],
+};
 
-async function branches(): Promise<Branch[]> {
-  const { data } = await sb.from("branches").select("id,name_ar,name_en,counters").eq("active", true).order("id");
+// ---------- data ----------
+type BranchX = Branch & { sector: string };
+async function branches(): Promise<BranchX[]> {
+  const { data } = await sb.from("branches").select("id,name_ar,name_en,counters,sector").eq("active", true).order("id");
   return data ?? [];
 }
 async function services(b: string): Promise<Service[]> {
@@ -53,32 +91,131 @@ async function getState(wa: string) {
 async function setState(wa: string, state: Record<string, unknown>) {
   await sb.from("wa_sessions").upsert({ wa_id: wa, state, updated_at: new Date().toISOString() });
 }
+async function langOf(wa: string) { return (await getState(wa)).lang === "en"; }
 async function activeTicket(wa: string) {
   const { data } = await sb.from("ticket_contacts").select("ticket_id, tickets!inner(id,branch_id,service_code,label,status,seq,priority,counter,day,code)").eq("wa_id", wa).in("tickets.status", ["waiting", "called"]);
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
   // deno-lint-ignore no-explicit-any
-  const rows = (data ?? []).map((r: any) => r.tickets).filter((t: any) => t.day === today);
+  const rows = (data ?? []).map((r: any) => r.tickets).filter((t: any) => t.day === today());
   return rows[0] ?? null;
-}
-// deno-lint-ignore no-explicit-any
-async function position(t: any) {
-  const q = await waiting(t.branch_id, t.day);
-  return q.findIndex((x) => x.id === t.id);
 }
 // waiting line in call order: urgent, then priority, then arrival
 async function waiting(branch: string, day: string) {
   const { data } = await sb.from("tickets").select("id,label,service_code,level,priority,seq,near_sent").eq("branch_id", branch).eq("day", day).eq("status", "waiting");
   return (data ?? []).sort((a, b) => ((b.level ?? 0) - (a.level ?? 0)) || (Number(b.priority) - Number(a.priority)) || a.seq - b.seq);
 }
-async function doctorLine(branch: string, svc: string, en: boolean) {
+async function waitingCounts() {
+  const { data } = await sb.from("tickets").select("branch_id,service_code").eq("day", today()).eq("status", "waiting");
+  const m: Record<string, number> = {};
+  for (const t of data ?? []) { m[t.branch_id] = (m[t.branch_id] ?? 0) + 1; m[t.branch_id + ":" + t.service_code] = (m[t.branch_id + ":" + t.service_code] ?? 0) + 1; }
+  return m;
+}
+// "🏥 مستشفى · المعادي" from sector + the part of the name after the dash
+function placeTitle(b: BranchX, en: boolean) {
+  const s = SECTOR[b.sector] ?? SECTOR.other;
+  const name = en ? b.name_en : b.name_ar;
+  const loc = (name.split(/[–-]/)[1] ?? "").split(/[:：]/)[0].trim();
+  return `${s[0]} ${en ? s[2] : s[1]}${loc ? " · " + loc : ""}`;
+}
+async function doctor(branch: string, svc: string, en: boolean) {
   const { data: b } = await sb.from("branches").select("sector").eq("id", branch).maybeSingle();
   if (b?.sector !== "hosp") return "";
   const { data } = await sb.from("service_status").select("doctor_in,changed_at,day").eq("branch_id", branch).eq("service_code", svc).maybeSingle();
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
-  const isIn = data?.doctor_in && data.day === today;
-  const at = isIn ? new Date(data.changed_at).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" }) : "";
-  return isIn ? (en ? `Doctor arrived at ${at}.` : `الدكتور وصل الساعة ${at}.`) : (en ? "The doctor has not arrived yet. We'll message you when they do." : "الدكتور لسه ماوصلش. هنبعتلك أول ما يوصل.");
+  const isIn = data?.doctor_in && data.day === today();
+  return isIn ? (en ? `✅ Arrived ${clock(data.changed_at)}` : `✅ وصل ${clock(data.changed_at)}`) : (en ? "⏳ Not yet" : "⏳ لسه ماوصلش");
 }
+const docsList = (s: Service | undefined, en: boolean) => (s?.docs ?? []).map((d) => `▫️ ${en ? d[1] : d[0]}`).join("\n");
+// deno-lint-ignore no-explicit-any
+async function lastTicket(wa: string): Promise<any> {
+  const { data } = await sb.from("ticket_contacts").select("tickets!inner(id,branch_id,service_code,label,status,created_at,code)").eq("wa_id", wa);
+  // deno-lint-ignore no-explicit-any
+  const rows = (data ?? []).map((r: any) => r.tickets).sort((a: any, b: any) => b.created_at.localeCompare(a.created_at));
+  return rows[0] ?? null;
+}
+
+// ---------- screens ----------
+const B = (en: boolean) => ({
+  book: { id: "book", title: en ? "🎫 Book a turn" : "🎫 احجز دور" },
+  status: { id: "status", title: en ? "🔄 Refresh" : "🔄 تحديث" },
+  papers: { id: "papers", title: en ? "📋 Papers" : "📋 الورق" },
+  more: { id: "more", title: en ? "⚙️ Options" : "⚙️ خيارات" },
+  rebook: { id: "rebook", title: en ? "🔁 New turn" : "🔁 دور جديد" },
+  cancel: { id: "cancel", title: en ? "✖️ Cancel" : "✖️ إلغاء" },
+  trip: { id: "trip", title: en ? "🏠 Leave-home alert" : "🏠 تنبيه النزول" },
+  yes: { id: "cancel_yes", title: en ? "✔️ Yes, cancel" : "✔️ أيوه، ألغي" },
+  back: { id: "status", title: en ? "↩️ Back" : "↩️ رجوع" },
+  menu: { id: "menu", title: en ? "🏠 Menu" : "🏠 القائمة" },
+  lang: { id: "lang", title: en ? "🌐 عربي" : "🌐 English" },
+});
+
+async function menu(wa: string, en: boolean) {
+  const b = B(en);
+  return buttons(wa, en
+    ? "👋 *Welcome to NEX1*\n\nBook your turn from home.\nWe'll tell you when to come."
+    : "👋 *أهلاً بيك في NEX1*\n\nاحجز دورك من البيت.\nوإحنا نقولك امتى تيجي.", [b.book, b.status, b.lang], { footer: en ? SLOGAN.en : SLOGAN.ar });
+}
+
+async function pickPlace(wa: string, en: boolean) {
+  const [bs, cnt] = await Promise.all([branches(), waitingCounts()]);
+  return list(wa, en ? "📍 *Where are you going?*\n\nLive crowd shown under each place." : "📍 *رايح فين؟*\n\nالزحمة دلوقتي مكتوبة تحت كل مكان.", en ? "Choose a place" : "اختار المكان",
+    [{ title: en ? "Places" : "الأماكن", rows: bs.map((b) => ({ id: "b:" + b.id, title: placeTitle(b, en), description: en ? `👥 ${cnt[b.id] ?? 0} waiting now` : `👥 ${cnt[b.id] ?? 0} مستنيين دلوقتي` })) }],
+    { header: en ? "Book a turn" : "احجز دور", footer: en ? SLOGAN.en : SLOGAN.ar });
+}
+
+async function pickService(wa: string, branchId: string, en: boolean) {
+  const [bs, ss, cnt] = await Promise.all([branches(), services(branchId), waitingCounts()]);
+  const b = bs.find((x) => x.id === branchId);
+  if (!b) return pickPlace(wa, en);
+  return list(wa, (en ? "🗂️ *Choose the service*\n\n" : "🗂️ *اختار الخدمة*\n\n") + (en ? b.name_en : b.name_ar), en ? "Choose a service" : "اختار الخدمة",
+    [{ title: en ? "Services" : "الخدمات", rows: ss.map((s) => {
+      const n = cnt[b.id + ":" + s.code] ?? 0;
+      const mins = Math.max(1, Math.round((n + 1) * s.avg_min / (b.counters || 1)));
+      return { id: `s:${b.id}:${s.code}`, title: en ? s.name_en : s.name_ar, description: en ? `👥 ${n} ahead · ⏱️ ~${mins} min · 📋 ${s.docs?.length ?? 0} papers` : `👥 ${n} قدامك · ⏱️ ~${mins} د · 📋 ${s.docs?.length ?? 0} ورق` };
+    }) }],
+    { header: placeTitle(b, en) });
+}
+
+// deno-lint-ignore no-explicit-any
+async function card(wa: string, t: any, en: boolean, title?: string) {
+  const b = B(en);
+  if (t.status === "called") {
+    return buttons(wa, en ? `🔔 *It's your turn!*\n${LINE}\n🎫 Ticket  *${t.label}*\n🪟 Counter  *${t.counter}*\n${LINE}\nPlease go in now.` : `🔔 *دورك جه!*\n${LINE}\n🎫 رقمك  *${t.label}*\n🪟 الشباك  *${t.counter}*\n${LINE}\nاتفضل ادخل دلوقتي.`, [b.papers, b.menu]);
+  }
+  const [bs, ss, q] = await Promise.all([branches(), services(t.branch_id), waiting(t.branch_id, t.day)]);
+  const br = bs.find((x) => x.id === t.branch_id);
+  const s = ss.find((x) => x.code === t.service_code);
+  const ahead = Math.max(0, q.findIndex((x) => x.id === t.id));
+  const mins = Math.max(1, Math.round((ahead + 1) * (s?.avg_min ?? 8) / (br?.counters || 1)));
+  const dr = await doctor(t.branch_id, t.service_code, en);
+  const head = title ?? (en ? "🎫 *Your ticket*" : "🎫 *دورك*");
+  const body = en
+    ? `${head}\n${LINE}\n🔢 Number  *${t.label}*\n📍 ${br ? placeTitle(br, true) : ""}\n🗂️ ${s?.name_en ?? ""}\n👥 Ahead  *${ahead}*\n⏱️ Wait  *~${mins} min*` + (dr ? `\n👨‍⚕️ Doctor  ${dr}` : "") + `\n${LINE}\n🔑 Code  ${t.code}`
+    : `${head}\n${LINE}\n🔢 رقمك  *${t.label}*\n📍 ${br ? placeTitle(br, false) : ""}\n🗂️ ${s?.name_ar ?? ""}\n👥 قدامك  *${ahead}*\n⏱️ الانتظار  *~${mins} د*` + (dr ? `\n👨‍⚕️ الدكتور  ${dr}` : "") + `\n${LINE}\n🔑 الكود  ${t.code}`;
+  return buttons(wa, body, [b.status, b.papers, b.more], { footer: en ? "We'll message you before your turn" : "هنبعتلك قبل دورك بشوية" });
+}
+
+async function papers(wa: string, en: boolean) {
+  const t = (await activeTicket(wa)) ?? (await lastTicket(wa));
+  if (!t) return buttons(wa, en ? "📋 Book first, then we'll show the papers you need." : "📋 احجز الأول، وهنوريك الورق المطلوب.", [B(en).book]);
+  const s = (await services(t.branch_id)).find((x) => x.code === t.service_code);
+  return buttons(wa, (en ? `📋 *Papers to bring*\n_${s?.name_en ?? ""}_\n${LINE}\n` : `📋 *الورق المطلوب*\n_${s?.name_ar ?? ""}_\n${LINE}\n`) + docsList(s, en), [B(en).back], { footer: en ? "Original + one copy of each" : "أصل + صورة من كل ورقة" });
+}
+
+async function book(wa: string, s: Service, en: boolean, st: Record<string, unknown>, title?: string) {
+  const { data, error } = await sb.rpc("take_ticket", { p_branch: s.branch_id, p_service: s.code, p_channel: "whatsapp", p_wa: wa });
+  if (error || !data?.[0]) { console.error(error); await setState(wa, { lang: st.lang }); return buttons(wa, en ? "⚠️ Something went wrong. Please try again." : "⚠️ حصلت مشكلة. جرّب تاني.", [B(en).book]); }
+  await setState(wa, { lang: st.lang, step: "travel" });
+  const t = await activeTicket(wa);
+  if (t) await card(wa, t, en, title ?? (en ? "✅ *Booked!*" : "✅ *تم الحجز!*"));
+  const docs = docsList(s, en);
+  if (docs) await send(wa, (en ? `📋 *Bring with you*\n` : `📋 *هات معاك*\n`) + docs);
+  return askTrip(wa, en);
+}
+
+async function askTrip(wa: string, en: boolean) {
+  return buttons(wa, en ? "🏠 *How far is your trip?*\nWe'll tell you when to leave home.\n\nOr type the minutes." : "🏠 *المشوار بياخد قد إيه؟*\nهنقولك امتى تنزل من البيت.\n\nأو اكتب عدد الدقايق.",
+    [{ id: "trip_15", title: en ? "15 min" : "١٥ دقيقة" }, { id: "trip_30", title: en ? "30 min" : "٣٠ دقيقة" }, { id: "trip_60", title: en ? "1 hour" : "ساعة" }]);
+}
+
 // tells WhatsApp ticket holders when to leave home, from the minutes they said the trip takes
 async function leaveCheck(branch: string, day: string) {
   const q = await waiting(branch, day);
@@ -95,109 +232,106 @@ async function leaveCheck(branch: string, day: string) {
     const eta = Math.round((i + 1) * avg / (b?.counters ?? 1));
     if (eta <= (c.travel_min ?? 0) + 5) {
       await sb.from("ticket_contacts").update({ leave_sent: true }).eq("ticket_id", c.ticket_id);
-      await send(c.wa_id, `🚶 انزل من البيت دلوقتي: ${t.label}\nقدامك ${i}، حوالي ${eta} دقيقة، والمشوار ${c.travel_min} دقيقة.\n\nLeave home now: ${i} ahead, about ${eta} min; your trip is ${c.travel_min} min.`);
+      const en = await langOf(c.wa_id);
+      await send(c.wa_id, en
+        ? `🚶 *Time to leave home*\n${LINE}\n🎫 ${t.label}\n👥 Ahead  *${i}*\n⏱️ Your turn  *~${eta} min*\n🏠 Your trip  ${c.travel_min} min`
+        : `🚶 *وقت النزول*\n${LINE}\n🎫 ${t.label}\n👥 قدامك  *${i}*\n⏱️ دورك بعد  *~${eta} د*\n🏠 مشوارك  ${c.travel_min} د`);
     }
   }
 }
-// deno-lint-ignore no-explicit-any
-async function lastTicket(wa: string): Promise<any> {
-  const { data } = await sb.from("ticket_contacts").select("tickets!inner(id,branch_id,service_code,label,status,created_at,code)").eq("wa_id", wa);
-  // deno-lint-ignore no-explicit-any
-  const rows = (data ?? []).map((r: any) => r.tickets).sort((a: any, b: any) => b.created_at.localeCompare(a.created_at));
-  return rows[0] ?? null;
-}
-async function book(wa: string, s: Service, T: (a: string, e: string) => string, en: boolean, intro = "") {
-  const { data, error } = await sb.rpc("take_ticket", { p_branch: s.branch_id, p_service: s.code, p_channel: "whatsapp", p_wa: wa });
-  if (error || !data?.[0]) { console.error(error); await setState(wa, {}); return send(wa, T("حصلت مشكلة، جرّب تاني بعد شوية.", "Something went wrong, please try again shortly.")); }
-  const t = data[0];
-  const b = (await branches()).find((x) => x.id === s.branch_id);
-  const mins = Math.max(1, Math.round((t.ahead + 1) * s.avg_min / (b?.counters ?? 1)));
-  const docs = (s.docs ?? []).map((d) => "- " + T(d[0], d[1])).join("\n");
-  const dr = await doctorLine(s.branch_id, s.code, en);
-  await setState(wa, { step: "travel" });
-  return send(wa, intro + T(
-    `تم حجز دورك ${t.label}\n${b?.name_ar} – ${s.name_ar}\nقدامك ${t.ahead}، حوالي ${mins} دقيقة.` + (dr ? `\n${dr}` : "") + `\nهنبعتلك لما يقرب دورك.\nكود المتابعة: ${t.code}` + (docs ? `\n\nالورق المطلوب:\n${docs}` : "") + `\n\n🏠 المشوار من البيت بياخد كام دقيقة؟ ابعت الرقم (مثلاً 30) وهنقولك امتى تنزل.\n\nابعت "فين" تعرف مكانك، "تاني" لو اتأخرت وعايز دور جديد، أو "إلغاء".`,
-    `Your ticket is ${t.label}\n${b?.name_en} – ${s.name_en}\n${t.ahead} ahead, about ${mins} min.` + (dr ? `\n${dr}` : "") + `\nWe'll message you when your turn is close.\nFollow code: ${t.code}` + (docs ? `\n\nPapers to bring:\n${docs}` : "") + `\n\n🏠 How many minutes is your trip from home? Send the number (e.g. 30) and we'll tell you when to leave.\n\nSend "status" to check, "rebook" if you're late, or "cancel".`,
-  ));
-}
 
-async function handle(wa: string, raw: string) {
-  const en = isEn(raw);
-  const T = (ar: string, e: string) => (en ? e : ar);
+async function handle(wa: string, raw: string, id = "") {
+  const st = await getState(wa);
+  if (isEn(raw) && !id) st.lang = "en"; else if (isAr(raw) && !id) st.lang = "ar";
+  if (id === "lang") st.lang = st.lang === "en" ? "ar" : "en";
+  const en = st.lang === "en";
+  const save = (x: Record<string, unknown> = {}) => setState(wa, { lang: st.lang, ...x });
   const txt = digits(raw.trim()).toLowerCase();
   const n = parseInt(txt, 10);
-  const st = await getState(wa);
+  const b = B(en);
 
-  // minutes from home: "30" right after booking, or "بعيد 30" / "away 30" any time
-  const away = txt.match(/(?:بعيد|مشوار|away|trip)\s*(\d+)/);
-  if (away || (st.step === "travel" && n >= 1 && /^\d+$/.test(txt))) {
-    const m = Math.min(240, away ? parseInt(away[1], 10) : n);
+  // buttons and list rows
+  if (id === "lang" || id === "menu") { await save(); return menu(wa, en); }
+  if (id === "book") return startBooking();
+  if (id === "status") return status();
+  if (id === "papers") return papers(wa, en);
+  if (id === "more") {
     const t = await activeTicket(wa);
-    await setState(wa, {});
-    if (!t || t.status !== "waiting") return send(wa, T('معندكش دور مستني. ابعت "دور".', 'You have no waiting ticket. Send "ticket".'));
+    if (!t) return menu(wa, en);
+    return buttons(wa, en ? `⚙️ *Options for ${t.label}*\n\n🔁 Late? Get a new turn.\n🏠 Get a leave-home alert.\n✖️ Cancel your turn.` : `⚙️ *خيارات ${t.label}*\n\n🔁 هتتأخر؟ خد دور جديد.\n🏠 تنبيه وقت النزول.\n✖️ إلغاء الدور.`, [b.rebook, b.trip, b.cancel]);
+  }
+  if (id === "trip") { await save({ step: "travel" }); return askTrip(wa, en); }
+  if (id.startsWith("trip_")) return setTrip(parseInt(id.slice(5), 10));
+  if (id === "cancel") {
+    const t = await activeTicket(wa);
+    if (!t || t.status !== "waiting") return menu(wa, en);
+    return buttons(wa, en ? `Cancel ticket *${t.label}*?` : `متأكد تلغي دور *${t.label}*؟`, [b.yes, b.back]);
+  }
+  if (id === "cancel_yes") return cancel();
+  if (id === "rebook") return rebook();
+  if (id.startsWith("b:")) { await save({ step: "svc", b: id.slice(2) }); return pickService(wa, id.slice(2), en); }
+  if (id.startsWith("s:")) {
+    const [, br, code] = id.split(":");
+    const s = (await services(br)).find((x) => x.code === code);
+    if (!s) return pickPlace(wa, en);
+    const act = await activeTicket(wa);
+    if (act) { await save(); return card(wa, act, en, en ? "ℹ️ *You already have a ticket*" : "ℹ️ *عندك دور بالفعل*"); }
+    return book(wa, s, en, st);
+  }
+
+  // typed words (still work)
+  const away = txt.match(/(?:بعيد|مشوار|away|trip)\s*(\d+)/);
+  if (away || (st.step === "travel" && n >= 1 && /^\d+$/.test(txt))) return setTrip(away ? parseInt(away[1], 10) : n);
+  if (/ورق|اوراق|أوراق|مستندات|papers|documents|docs/.test(txt)) return papers(wa, en);
+  if (/^(تاني|تانى|اعادة|إعادة|rebook|again)$/.test(txt)) return rebook();
+  if (/الغاء|إلغاء|cancel/.test(txt)) return cancel();
+  if (/فين|حالة|دوري|status|where/.test(txt)) return status();
+  if (/^(english|عربي|عربى)$/.test(txt)) { await save(); return menu(wa, en); }
+  if (st.step === "place" && n >= 1) { const bs = await branches(); if (bs[n - 1]) { await save({ step: "svc", b: bs[n - 1].id }); return pickService(wa, bs[n - 1].id, en); } }
+  if (st.step === "svc" && n >= 1) { const s = (await services(String(st.b)))[n - 1]; if (s) return handle(wa, s.code, `s:${st.b}:${s.code}`); }
+  if (/دور|حجز|احجز|ticket|book/.test(txt)) return startBooking();
+  const t = await activeTicket(wa);
+  if (t) { await save(); return card(wa, t, en); }
+  await save();
+  return menu(wa, en);
+
+  async function startBooking() {
+    const t = await activeTicket(wa);
+    if (t) { await save(); return card(wa, t, en, en ? "ℹ️ *You already have a ticket*" : "ℹ️ *عندك دور بالفعل*"); }
+    await save({ step: "place" });
+    return pickPlace(wa, en);
+  }
+  async function status() {
+    const t = await activeTicket(wa);
+    if (!t) return buttons(wa, en ? "You have no ticket today." : "معندكش دور النهارده.", [b.book, b.menu]);
+    return card(wa, t, en);
+  }
+  async function setTrip(mins: number) {
+    const m = Math.max(1, Math.min(240, mins || 0));
+    const t = await activeTicket(wa);
+    await save();
+    if (!t || t.status !== "waiting") return buttons(wa, en ? "You have no waiting ticket." : "معندكش دور مستني.", [b.book]);
     await sb.from("ticket_contacts").update({ travel_min: m, leave_sent: false }).eq("ticket_id", t.id);
-    await send(wa, T(`تمام. المشوار ${m} دقيقة، وهنبعتلك وقت ما لازم تنزل من البيت.`, `Got it: a ${m}-minute trip. We'll tell you when to leave home.`));
+    await buttons(wa, en ? `👍 *Done*\nTrip: ${m} min.\nWe'll tell you when to leave.` : `👍 *تمام*\nالمشوار: ${m} د.\nهنقولك امتى تنزل.`, [b.status, b.papers]);
     return leaveCheck(t.branch_id, t.day);
   }
-  if (/ورق|اوراق|أوراق|مستندات|papers|documents|docs/.test(txt)) {
-    const t = (await activeTicket(wa)) ?? (await lastTicket(wa));
-    if (!t) return send(wa, T('ابعت "دور" واختار الخدمة، وهنبعتلك الورق المطلوب.', 'Send "ticket" and pick a service, and we will send the papers you need.'));
-    const s = (await services(t.branch_id)).find((x) => x.code === t.service_code);
-    const docs = (s?.docs ?? []).map((d) => "- " + T(d[0], d[1])).join("\n");
-    return send(wa, T(`الورق المطلوب لـ ${s?.name_ar}:\n${docs}\n\nخد أصل وصورة من كل ورقة.`, `Papers for ${s?.name_en}:\n${docs}\n\nBring the original and a copy of each.`));
-  }
-  if (/^(تاني|تانى|اعادة|إعادة|غير الميعاد|rebook|again)$/.test(txt)) {
-    const act = await activeTicket(wa);
-    if (act?.status === "called") return send(wa, T(`دورك جه بالفعل! اتفضل على شباك ${act.counter}.`, `It's already your turn! Counter ${act.counter}.`));
-    const last = act ?? (await lastTicket(wa));
-    if (!last) return send(wa, T('معندكش دور قبل كده. ابعت "دور".', 'You have no earlier ticket. Send "ticket".'));
-    const s = (await services(last.branch_id)).find((x) => x.code === last.service_code);
-    if (!s) return send(wa, T('الخدمة دي مش متاحة دلوقتي. ابعت "دور".', 'That service is not available now. Send "ticket".'));
-    if (act) await sb.rpc("cancel_ticket", { p_ticket: act.id, p_code: act.code });
-    return book(wa, s, T, en, act ? T(`ألغينا ${act.label} وحجزنالك دور جديد في آخر الطابور.\n\n`, `We cancelled ${act.label} and booked you a new place at the end of the line.\n\n`) : "");
-  }
-  if (/الغاء|إلغاء|cancel/.test(txt)) {
+  async function cancel() {
     const t = await activeTicket(wa);
-    await setState(wa, {});
-    if (!t || t.status !== "waiting") return send(wa, T("مفيش دور مستني عشان نلغيه.", "You have no waiting ticket to cancel."));
+    await save();
+    if (!t || t.status !== "waiting") return buttons(wa, en ? "No waiting ticket to cancel." : "مفيش دور مستني نلغيه.", [b.book]);
     await sb.rpc("cancel_ticket", { p_ticket: t.id, p_code: t.code });
-    return send(wa, T(`تم إلغاء دورك ${t.label}. ابعت "دور" لو عايز تحجز تاني.`, `Ticket ${t.label} is cancelled. Send "ticket" to book again.`));
+    return buttons(wa, en ? `✖️ *Cancelled*\nTicket ${t.label} is cancelled.` : `✖️ *اتلغى*\nدور ${t.label} اتلغى.`, [b.book, b.menu]);
   }
-  if (/فين|حالة|status|where/.test(txt)) {
-    const t = await activeTicket(wa);
-    if (!t) return send(wa, T('معندكش دور دلوقتي. ابعت "دور".', 'You have no ticket now. Send "ticket".'));
-    if (t.status === "called") return send(wa, T(`دورك جه! ${t.label}\nاتفضل على شباك ${t.counter}.`, `It's your turn! ${t.label}\nPlease go to counter ${t.counter}.`));
-    const ahead = await position(t);
-    const sv = (await services(t.branch_id)).find((s) => s.code === t.service_code);
-    const b = (await branches()).find((x) => x.id === t.branch_id);
-    const mins = Math.max(1, Math.round((ahead + 1) * (sv?.avg_min ?? 8) / (b?.counters ?? 1)));
-    const dr = await doctorLine(t.branch_id, t.service_code, en);
-    return send(wa, T(`${t.label}\nقدامك ${ahead}، حوالي ${mins} دقيقة.`, `${t.label}\n${ahead} ahead of you, about ${mins} min.`) + (dr ? `\n${dr}` : ""));
+  async function rebook() {
+    const act = await activeTicket(wa);
+    if (act?.status === "called") return card(wa, act, en);
+    const last = act ?? (await lastTicket(wa));
+    if (!last) return startBooking();
+    const s = (await services(last.branch_id)).find((x) => x.code === last.service_code);
+    if (!s) return startBooking();
+    if (act) await sb.rpc("cancel_ticket", { p_ticket: act.id, p_code: act.code });
+    return book(wa, s, en, st, act ? (en ? `🔁 *New turn* (was ${act.label})` : `🔁 *دور جديد* (بدل ${act.label})`) : undefined);
   }
-  if (st.step === "place" && n >= 1) {
-    const bs = await branches();
-    const b = bs[n - 1];
-    if (b) {
-      const ss = await services(b.id);
-      await setState(wa, { step: "svc", b: b.id });
-      return send(wa, T(`${b.name_ar}\nاختار الخدمة (ابعت الرقم):\n`, `${b.name_en}\nPick the service (send the number):\n`) + ss.map((s, i) => `${i + 1}. ${T(s.name_ar, s.name_en)}`).join("\n"));
-    }
-  }
-  if (st.step === "svc" && n >= 1) {
-    const ss = await services(String(st.b));
-    const s = ss[n - 1];
-    if (s) {
-      if (await activeTicket(wa)) { await setState(wa, {}); return send(wa, T('عندك دور شغال بالفعل. ابعت "فين".', 'You already have a ticket. Send "status".')); }
-      return book(wa, s, T, en);
-    }
-  }
-  if (/دور|حجز|احجز|ticket|book|^hi|^hello|اهلا|السلام/.test(txt) || st.step) {
-    if (await activeTicket(wa)) return send(wa, T('عندك دور شغال بالفعل. ابعت "فين" تعرف مكانك.', 'You already have a ticket. Send "status" to see your place.'));
-    const bs = await branches();
-    await setState(wa, { step: "place" });
-    return send(wa, T("أهلاً بيك في NEX1.\nاختار المكان (ابعت الرقم):\n", "Welcome to NEX1.\nPick the place (send the number):\n") + bs.map((b, i) => `${i + 1}. ${T(b.name_ar, b.name_en)}`).join("\n"));
-  }
-  return send(wa, T('أهلاً بيك في NEX1. ابعت "دور" تحجز، "فين" تعرف دورك، "ورق" للمستندات المطلوبة، "تاني" تحجز من جديد، أو "إلغاء".', 'Welcome to NEX1. Send "ticket" to book, "status" to check, "papers" for documents, "rebook" to book again, or "cancel".'));
 }
 
 // Called by the staff page.
@@ -211,18 +345,19 @@ async function notify(req: Request) {
   const allowed = (b: string) => !!staff && (!staff.branch_id || staff.branch_id === b);
   const body = await req.json();
   const contact = async (id: string) => (await sb.from("ticket_contacts").select("wa_id").eq("ticket_id", id).maybeSingle()).data?.wa_id as string | undefined;
-  const today = new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
-
+  
   if (body.doctor) {
     const { branch, service } = body.doctor;
     if (!allowed(branch)) return new Response("forbidden", { status: 403, headers: CORS });
     const { data: st } = await sb.from("service_status").select("doctor_in").eq("branch_id", branch).eq("service_code", service).maybeSingle();
     if (!st?.doctor_in) return new Response("ok", { headers: CORS });
     const s = (await services(branch)).find((x) => x.code === service);
-    const q = (await waiting(branch, today)).filter((x) => x.service_code === service);
+    const q = (await waiting(branch, today())).filter((x) => x.service_code === service);
     for (let i = 0; i < q.length; i++) {
       const w = await contact(q[i].id);
-      if (w) await send(w, `👨‍⚕️ الدكتور وصل ${s?.name_ar ?? ""}.\nدورك ${q[i].label}، قدامك ${i} في العيادة.\n\nThe doctor has arrived at ${s?.name_en ?? "the clinic"}. ${i} ahead of you.`);
+      if (!w) continue;
+      const en = await langOf(w);
+      await send(w, en ? `👨‍⚕️ *The doctor has arrived*\n${LINE}\n🗂️ ${s?.name_en ?? ""}\n🎫 ${q[i].label}\n👥 Ahead  *${i}*` : `👨‍⚕️ *الدكتور وصل*\n${LINE}\n🗂️ ${s?.name_ar ?? ""}\n🎫 ${q[i].label}\n👥 قدامك  *${i}*`);
     }
     return new Response("ok", { headers: CORS });
   }
@@ -231,13 +366,15 @@ async function notify(req: Request) {
   if (!t) return new Response("not found", { status: 404, headers: CORS });
   if (!allowed(t.branch_id)) return new Response("forbidden", { status: 403, headers: CORS });
   const c = await contact(t.id);
-  if (c && t.status === "called") await send(c, `دورك جه! ${t.label}\nاتفضل على شباك ${t.counter}.\n\nIt's your turn! ${t.label}, counter ${t.counter}.`);
+  if (c && t.status === "called") await card(c, t, await langOf(c));
   const q = await waiting(t.branch_id, t.day);
   for (let i = 0; i < Math.min(3, q.length); i++) {
     if (q[i].near_sent) continue;
     const w = await contact(q[i].id);
     await sb.from("tickets").update({ near_sent: true }).eq("id", q[i].id);
-    if (w) await send(w, `قرّب دورك: ${q[i].label}\nفاضل ${i} قدامك. ابدأ اتحرك على المكان.\n\nYour turn is close: ${i} ahead of you. Start heading over.`);
+    if (!w) continue;
+    const en = await langOf(w);
+    await send(w, en ? `⏰ *Your turn is close*\n${LINE}\n🎫 ${q[i].label}\n👥 Ahead  *${i}*\nStart heading over now.` : `⏰ *دورك قرّب*\n${LINE}\n🎫 ${q[i].label}\n👥 قدامك  *${i}*\nابدأ اتحرك دلوقتي.`);
   }
   await leaveCheck(t.branch_id, t.day);
   return new Response("ok", { headers: CORS });
@@ -259,9 +396,10 @@ Deno.serve(async (req) => {
   try {
     const body = JSON.parse(raw);
     for (const e of body.entry ?? []) for (const ch of e.changes ?? []) for (const m of ch.value?.messages ?? []) {
-      const text = m.type === "text" ? m.text?.body : m.type === "button" ? m.button?.text : m.type === "interactive" ? (m.interactive?.button_reply?.title ?? m.interactive?.list_reply?.title) : "";
-      if (m.type === "audio") { await send(m.from, "الحجز بالرسائل الصوتية جاي قريب. اكتب \"دور\" دلوقتي.\nVoice booking is coming soon. Please type \"ticket\" for now."); continue; }
-      if (text) await handle(m.from, text);
+      const ir = m.interactive?.button_reply ?? m.interactive?.list_reply;
+      const text = m.type === "text" ? m.text?.body : m.type === "button" ? m.button?.text : ir?.title ?? "";
+      // every message gets an answer: buttons/lists by id, any text or other message (voice, photo, sticker) gets the menu or the ticket card
+      await handle(m.from, text ?? "", ir?.id ?? "");
     }
   } catch (err) { console.error(err); }
   return new Response("ok"); // always 200 so Meta does not retry
