@@ -5,13 +5,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css"><link rel="icon" href="../icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script>
 </head><body>
-<div class="bar"><a class="logo" href="../">NEX1</a><span id="ttl"></span><div class="sp"><button id="lang"></button><a class="b" href="../" id="site"></a></div></div>
+<div class="bar"><a class="logo" href="../">NEX1</a><span id="ttl"></span><div class="sp"><button id="lang"></button><a class="b" href="account.html" id="acct"></a><a class="b" href="../" id="site"></a></div></div>
 <main class="wrap" id="main"></main>
 <script>
 {
 const {sb,L,esc,hm,ls}=NX;const main=document.getElementById('main');
 let P=[],mine=ls.get('nx_live_t',null),view='list',selB=null,lastSt='',warned=ls.get('nx_live_w',{});
-function hdr(){document.getElementById('ttl').textContent=L('احجز دورك','Take your turn');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('site').textContent=L('الموقع','Website')}
+function hdr(){document.getElementById('ttl').textContent=L('احجز دورك','Take your turn');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('site').textContent=L('الموقع','Website');document.getElementById('acct').textContent=signed?L('👤 حسابي','👤 Account'):L('دخول','Log in')}
+let signed=false;if(NX.ready)sb.auth.getSession().then(r=>{signed=!!r.data.session;hdr()});
 document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
 hdr();
 if(!NX.ready){NX.setupNotice(main)}else{boot()}

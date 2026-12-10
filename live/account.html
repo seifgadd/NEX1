@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head>
+<title>NEX1 – حسابي</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b3d2e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="common.css"><link rel="icon" href="../icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="common.js"></script>
+<style>
+body{background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--gold) 22%,transparent),transparent 60%),radial-gradient(800px 600px at -10% 110%,color-mix(in srgb,var(--em2) 35%,transparent),transparent 60%),var(--bg);min-height:100vh}
+.wrap{max-width:560px}
+.glass{background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:20px;padding:18px;box-shadow:0 10px 30px #0000001a}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:14px;padding:5px}
+.tabs button{border:0;border-radius:10px;min-height:42px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--em);color:#fff}
+form{display:grid;gap:12px}
+.me{display:flex;gap:14px;align-items:center}
+.av{width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#e7d39b);color:#1b1607;display:grid;place-items:center;font-weight:700;font-size:22px;flex:none}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}
+.sw input{width:52px;height:30px;min-height:0;appearance:none;-webkit-appearance:none;border-radius:99px;background:color-mix(in srgb,var(--ink) 20%,transparent);border:0;position:relative;cursor:pointer;flex:none;padding:0;transition:background .2s}
+.sw input::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw input:checked{background:var(--ok)}
+.sw input:checked::after{transform:translateX(22px)}
+[dir=rtl] .sw input:checked::after{transform:translateX(-22px)}
+.seg{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;background:color-mix(in srgb,var(--ink) 7%,transparent);border-radius:10px;padding:4px}
+.seg button{border:0;border-radius:8px;min-height:36px;padding:0 14px;background:transparent;color:var(--ink);font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--em);color:#fff}
+.tk{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.tk:last-child{border-bottom:0}
+.st-waiting,.st-called{background:color-mix(in srgb,var(--ok) 20%,transparent)}
+.st-cancelled,.st-skipped{background:color-mix(in srgb,var(--coral) 18%,transparent)}
+h2{display:flex;gap:8px;align-items:center}
+.msg{min-height:1.2em;font-size:14px;margin:0}
+.toast{background:var(--em2)}
+</style>
+</head><body>
+<div class="bar"><a class="logo" href="../">NEX1</a><span id="ttl"></span><div class="sp"><button id="lang"></button><a class="b" href="./" id="bookl"></a></div></div>
+<main class="wrap" id="main"></main>
+<script>
+{
+const {sb,L,esc}=NX;const main=document.getElementById('main');
+const HERE=location.origin+location.pathname;
+let P=[],tab='in',recovery=false;
+function hdr(){document.title='NEX1 – '+L('حسابي','My account');document.getElementById('ttl').textContent=L('حسابي','My account');document.getElementById('lang').textContent=L('EN','ع');document.getElementById('bookl').textContent=L('احجز دور','Book a turn')}
+document.getElementById('lang').onclick=()=>{NX.setLang(NX.lang==='ar'?'en':'ar');hdr();draw()};
+hdr();
+if(!NX.ready){NX.setupNotice(main)}else{
+ sb.auth.onAuthStateChange((ev)=>{if(ev==='PASSWORD_RECOVERY'){recovery=true;draw()}else if(ev==='SIGNED_IN'||ev==='SIGNED_OUT'){draw()}});
+ NX.places().then(p=>{P=p}).catch(()=>{}).finally(draw);
+}
+// "01012345678" or "+20 10..." -> "201012345678"
+function normPhone(v){let d=String(v||'').replace(/[٠-٩]/g,c=>'٠١٢٣٤٥٦٧٨٩'.indexOf(c)).replace(/\D/g,'');if(!d)return null;if(d.startsWith('00'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d='2'+d;return d}
+const showPhone=p=>p&&p.startsWith('20')&&p.length===12?'0'+p.slice(2):(p||'');
+
+async function draw(){
+ const {data}=await sb.auth.getSession();const s=data.session;
+ if(recovery&&s)return drawRecovery();
+ if(!s)return drawAuth();
+ return drawProfile(s);
+}
+
+function drawAuth(){
+ const up=tab==='up';
+ main.innerHTML=`<div class="glass" style="display:grid;gap:16px">
+  <div><h1 style="margin:0">${up?L('حساب جديد','Create account'):L('أهلاً بيك','Welcome back')}</h1><p class="mut" style="margin:4px 0 0">${up?L('احجز أسرع. تابع كل أدوارك.','Book faster. Track every turn.'):L('ادخل لحسابك.','Log in to your account.')}</p></div>
+  <div class="tabs" role="tablist"><button role="tab" data-tab="in" aria-selected="${!up}">${L('دخول','Log in')}</button><button role="tab" data-tab="up" aria-selected="${up}">${L('حساب جديد','Sign up')}</button></div>
+  <form id="af" novalidate>
+   ${up?`<label>${L('الاسم','Name')}<input id="nm" autocomplete="name" maxlength="80" required></label>`:''}
+   <label>${L('الإيميل','Email')}<input id="em" type="email" autocomplete="email" dir="ltr" required></label>
+   <label>${L('كلمة السر','Password')}<input id="pw" type="password" autocomplete="${up?'new-password':'current-password'}" dir="ltr" minlength="6" required></label>
+   <button class="btn gold" id="go">${up?L('إنشاء الحساب','Create account'):L('دخول','Log in')}</button>
+   <p class="msg" id="am" role="status"></p>
+  </form>
+  ${up?'':`<button class="btn line" id="forgot" style="justify-self:start;min-height:38px">${L('نسيت كلمة السر؟','Forgot password?')}</button>`}
+ </div>
+ <p class="small mut" style="text-align:center">${L('الحجز من غير حساب شغال عادي.','You can still book without an account.')} · <a href="../privacy.html" style="color:inherit">${L('الخصوصية','Privacy')}</a></p>`;
+ const am=document.getElementById('am');
+ document.getElementById('af').onsubmit=async e=>{e.preventDefault();const em=document.getElementById('em').value.trim(),pw=document.getElementById('pw').value;
+  if(!/^\S+@\S+\.\S+$/.test(em)){am.className='msg bad';am.textContent=L('اكتب إيميل صحيح.','Enter a valid email.');return}
+  if(pw.length<6){am.className='msg bad';am.textContent=L('كلمة السر 6 حروف على الأقل.','Password needs 6+ characters.');return}
+  const b=document.getElementById('go');b.disabled=true;am.className='msg mut';am.textContent=L('لحظة…','One moment…');
+  if(up){const nm=document.getElementById('nm').value.trim();
+   const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,lang:NX.lang},emailRedirectTo:HERE}});
+   b.disabled=false;if(error){am.className='msg bad';am.textContent=NX.errText(error);return}
+   if(!data.session){am.className='msg ok';am.textContent=L('📩 ابعتنالك إيميل. افتحه واضغط اللينك.','📩 Check your email and tap the link.');return}
+   draw();
+  }else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});b.disabled=false;if(error){am.className='msg bad';am.textContent=/invalid/i.test(error.message)?L('الإيميل أو كلمة السر غلط.','Wrong email or password.'):/confirm/i.test(error.message)?L('أكّد إيميلك الأول.','Confirm your email first.'):NX.errText(error);return}draw()}
+ };
+ const f=document.getElementById('forgot');if(f)f.onclick=async()=>{const em=document.getElementById('em').value.trim();if(!em){am.className='msg bad';am.textContent=L('اكتب إيميلك الأول.','Type your email first.');return}const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:HERE});am.className=error?'msg bad':'msg ok';am.textContent=error?NX.errText(error):L('📩 ابعتنالك لينك تغيير كلمة السر.','📩 We sent you a reset link.')};
+}
+
+function drawRecovery(){
+ main.innerHTML=`<div class="glass"><form id="rf"><h1 style="margin:0">${L('كلمة سر جديدة','New password')}</h1><label>${L('كلمة السر','Password')}<input id="np" type="password" autocomplete="new-password" dir="ltr" minlength="6"></label><button class="btn gold">${L('حفظ','Save')}</button><p class="msg" id="rm"></p></form></div>`;
+ document.getElementById('rf').onsubmit=async e=>{e.preventDefault();const v=document.getElementById('np').value;const rm=document.getElementById('rm');if(v.length<6){rm.className='msg bad';rm.textContent=L('6 حروف على الأقل.','6+ characters.');return}const {error}=await sb.auth.updateUser({password:v});if(error){rm.className='msg bad';rm.textContent=NX.errText(error);return}recovery=false;NX.toast(L('اتغيرت.','Password changed.'));draw()};
+}
+
+async function drawProfile(s){
+ const u=s.user;
+ let {data:p}=await sb.from('profiles').select('*').eq('id',u.id).maybeSingle();
+ if(!p){const r=await sb.from('profiles').insert({id:u.id,full_name:(u.user_metadata&&u.user_metadata.full_name)||null,lang:(u.user_metadata&&u.user_metadata.lang)==='en'?'en':'ar'}).select().single();p=r.data||{id:u.id,lang:NX.lang,wa_alerts:true}}
+ if(p.lang&&p.lang!==NX.lang&&!drawProfile.synced){drawProfile.synced=1;NX.setLang(p.lang);hdr()}
+ const [{data:tk},{data:staff}]=await Promise.all([sb.rpc('my_tickets'),sb.from('staff').select('branch_id').eq('user_id',u.id).maybeSingle()]);
+ const name=p.full_name||u.email.split('@')[0];
+ const ini=name.trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+ const bn=id=>{const b=P.find(x=>x.id===id);return b?L(b.name_ar,b.name_en):id};
+ const sn=(id,c)=>{const b=P.find(x=>x.id===id);const sv=b&&b.services.find(x=>x.code===c);return sv?L(sv.name_ar,sv.name_en):c};
+ const stName={waiting:L('مستني','Waiting'),called:L('دورك!','Your turn!'),served:L('تمت','Served'),skipped:L('فاتك','Missed'),cancelled:L('اتلغى','Cancelled')};
+ const list=(tk||[]);
+ main.innerHTML=`
+ <div class="glass me"><div class="av">${esc(ini)}</div><div style="flex:1"><h1 style="margin:0;font-size:24px">${esc(name)}</h1><div class="mut small" dir="ltr" style="text-align:start">${esc(u.email)}</div></div><button class="btn line" id="out" style="min-height:38px">${L('خروج','Log out')}</button></div>
+ ${staff?`<a class="btn" href="staff.html">${L('🪪 لوحة الموظفين','🪪 Staff console')}</a>`:''}
+ <div class="glass"><h2>🎫 ${L('أدواري','My turns')}</h2>${list.length?list.slice(0,10).map(t=>{const live=(t.status==='waiting'||t.status==='called')&&t.day===NX.today();return `<div class="tk"><div><b class="lbl" style="font-size:18px">${esc(t.label)}</b> <span class="tag st-${esc(t.status)}">${esc(stName[t.status]||t.status)}</span><div class="small mut">${esc(bn(t.branch_id))} · ${esc(sn(t.branch_id,t.service_code))}</div><div class="small mut">${esc(t.day)} ${NX.hm(t.created_at)}</div></div>${live?`<button class="btn" data-open="${esc(t.id)}" data-code="${esc(t.code)}" data-br="${esc(t.branch_id)}" style="min-height:38px">${L('افتح','Open')}</button>`:''}</div>`}).join(''):`<p class="mut" style="margin:0">${L('لسه مفيش أدوار.','No turns yet.')}</p><a class="btn gold" href="./" style="margin-top:10px">${L('احجز دور','Book a turn')}</a>`}</div>
+ <form class="glass" id="pf"><h2>👤 ${L('البيانات','Profile')}</h2>
+  <label>${L('الاسم','Name')}<input id="fn" maxlength="80" value="${esc(p.full_name||'')}" autocomplete="name"></label>
+  <label>${L('رقم الواتساب','WhatsApp number')}<input id="ph" type="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx" value="${esc(showPhone(p.phone))}" autocomplete="tel"></label>
+  <h2 style="margin-top:6px">⚙️ ${L('الإعدادات','Settings')}</h2>
+  <div class="sw"><span>${L('اللغة','Language')}</span><span class="seg"><button type="button" data-l="ar" aria-pressed="${p.lang!=='en'}">عربي</button><button type="button" data-l="en" aria-pressed="${p.lang==='en'}">English</button></span></div>
+  <label class="sw"><span>${L('تنبيهات واتساب','WhatsApp alerts')}<br><span class="small mut" style="font-weight:400">${L('لأدوار الموقع','For website bookings')}</span></span><input type="checkbox" id="wa" ${p.wa_alerts!==false?'checked':''}></label>
+  <label>${L('مشوارك المعتاد (دقايق)','Usual trip (minutes)')}<input id="tm" type="number" min="1" max="240" inputmode="numeric" value="${p.trip_min||''}" placeholder="30"></label>
+  <button class="btn gold">${L('حفظ','Save')}</button><p class="msg" id="pm" role="status"></p>
+ </form>
+ <div class="glass small mut" style="display:grid;gap:8px"><b style="color:var(--ink)">🔒 ${L('الأمان','Security')}</b><button class="btn line" id="reset" style="justify-self:start;min-height:38px">${L('تغيير كلمة السر','Change password')}</button></div>`;
+ let lang=p.lang||'ar';
+ main.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{lang=b.dataset.l;main.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.l===lang))});
+ document.getElementById('out').onclick=async()=>{await sb.auth.signOut();drawProfile.synced=0;draw()};
+ document.getElementById('reset').onclick=async()=>{const {error}=await sb.auth.resetPasswordForEmail(u.email,{redirectTo:HERE});NX.toast(error?NX.errText(error):L('📩 ابعتنالك لينك على إيميلك.','📩 We emailed you a link.'))};
+ document.getElementById('pf').onsubmit=async e=>{e.preventDefault();const pm=document.getElementById('pm');
+  const raw=document.getElementById('ph').value.trim();const ph=raw?normPhone(raw):null;
+  if(raw&&!/^[0-9]{8,15}$/.test(ph||'')){pm.className='msg bad';pm.textContent=L('رقم الواتساب مش صحيح.','That WhatsApp number looks wrong.');return}
+  const tmv=parseInt(document.getElementById('tm').value,10);
+  const row={full_name:document.getElementById('fn').value.trim()||null,phone:ph,lang,wa_alerts:document.getElementById('wa').checked,trip_min:tmv>=1&&tmv<=240?tmv:null,updated_at:new Date().toISOString()};
+  const {error}=await sb.from('profiles').update(row).eq('id',u.id);
+  if(error){pm.className='msg bad';pm.textContent=NX.errText(error);return}
+  if(lang!==NX.lang){NX.setLang(lang);hdr()}
+  NX.toast(L('✅ اتحفظ','✅ Saved'));drawProfile(s);
+ };
+ main.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{NX.ls.set('nx_live_t',{id:b.dataset.open,code:b.dataset.code,branch:b.dataset.br,day:NX.today(),travel:p.trip_min||undefined});location.href='./'});
+}
+main.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){tab=t.dataset.tab;drawAuth()}});
+}
+</script>
+</body></html>
