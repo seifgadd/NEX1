@@ -500,6 +500,11 @@ body.lfade #v-site{animation:nxFade .35s ease}
 .faq summary::after{line-height:1}
 .faq summary{line-height:1.4}
 .tn .tn-menu{padding:0;border:0}
+.tn-me{display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;padding:3px 12px 3px 3px;border-radius:999px;background:#ffffff17;border:1px solid #ffffff2e;font-weight:600;font-size:14px}
+[dir=rtl] .tn-me{padding:3px 3px 3px 12px}
+.tn-me i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#e7d39b,#c9a961);color:#1b1607;font-size:12px;font-weight:700}
+@media(max-width:520px){.tn-me b{display:none}.tn-me{padding:3px!important}}
+
 @media(max-width:700px){.steps3{grid-template-columns:minmax(0,1fr)}.steps3 li{padding:22px}}
 .hx-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr)}
 @media(max-width:860px){.hx-grid{grid-template-columns:minmax(0,1fr)}}
@@ -1150,6 +1155,23 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
  load();setInterval(function(){if(!document.hidden)load()},30000);
  new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
+</script>
+<script>
+// signed in? show the account chip instead of "Log in" (reads what the live pages saved on this device)
+(function(){try{
+ const tok=Object.keys(localStorage).find(k=>/^sb-.*-auth-token$/.test(k));if(!tok)return;
+ const t=JSON.parse(localStorage.getItem(tok)||'null');const u=t&&(t.user||(t.currentSession&&t.currentSession.user));if(!u)return;
+ const me=JSON.parse(localStorage.getItem('nx_me')||'null')||{};
+ const name=me.n||(u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||(u.email||'').split('@')[0];
+ const ini=String(name).trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+ const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const A='https://seifgadd.github.io/NEX1/live/account.html';
+ const lg=document.querySelector('.tn-login');
+ if(lg)lg.outerHTML='<a class="tn-me" href="'+A+'#turns" aria-label="'+esc(name)+'"><i>'+esc(ini)+'</i><b dir="ltr">'+esc(me.u?'@'+me.u:name)+'</b></a>';
+ const sh=document.querySelector('.tn-sheet');if(sh){sh.querySelectorAll('a[href$="account.html"],a[href$="#signup"]').forEach(a=>a.remove());const st=sh.querySelector('a[href$="staff.html"]');
+  st&&st.insertAdjacentHTML('beforebegin','<a href="'+A+'#turns"><span lang="ar">🎫 حجوزاتي</span><span lang="en">🎫 My bookings</span></a><a href="'+A+'#profile"><span lang="ar">👤 بياناتي</span><span lang="en">👤 My details</span></a><a href="'+A+'#settings"><span lang="ar">⚙️ الإعدادات</span><span lang="en">⚙️ Settings</span></a>')}
+ const fl=document.querySelectorAll('a[href$="account.html#signup"]');fl.forEach(a=>{a.href=A+'#turns';a.innerHTML='<span lang="ar">حجوزاتي</span><span lang="en">My bookings</span>'});
+}catch(e){}})();
 </script>
 </body>
 </html>

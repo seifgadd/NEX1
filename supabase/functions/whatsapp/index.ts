@@ -18,13 +18,15 @@ type Service = { branch_id: string; code: string; name_ar: string; name_en: stri
 
 // ---------- WhatsApp senders ----------
 const cut = (s: string, n: number) => { const a = Array.from(s ?? ""); return a.length <= n ? s : a.slice(0, n - 1).join("") + "…"; };
+let lastOk = true, lastErr = 0; // result of the last WhatsApp send (used to tell the website if a confirmation went out)
 async function post(to: string, payload: Record<string, unknown>) {
   const r = await fetch(`${API}/${env("WA_PHONE_ID")}/messages`, {
     method: "POST",
     headers: { Authorization: `Bearer ${env("WA_TOKEN")}`, "Content-Type": "application/json" },
     body: JSON.stringify({ messaging_product: "whatsapp", recipient_type: "individual", to, ...payload }),
   });
-  if (!r.ok) { console.error("send failed", r.status, await r.text()); return false; }
+  if (!r.ok) { const txt = await r.text(); console.error("send failed", r.status, txt); lastOk = false; try { lastErr = JSON.parse(txt)?.error?.code ?? r.status; } catch { lastErr = r.status; } return false; }
+  lastOk = true; lastErr = 0;
   return true;
 }
 const send = (to: string, body: string) => post(to, { type: "text", text: { body, preview_url: false } });
@@ -373,6 +375,7 @@ async function notify(req: Request) {
   const { data: staff } = await sb.from("staff").select("branch_id").eq("user_id", u.user.id).maybeSingle();
   const allowed = (b: string) => !!staff && (!staff.branch_id || staff.branch_id === b);
   const body = await req.json();
+  if (body.booked || body.reserved) return confirmWeb(u.user.id, body);
   const contact = async (id: string) => (await sb.from("ticket_contacts").select("wa_id").eq("ticket_id", id).maybeSingle()).data?.wa_id as string | undefined;
   
   if (body.doctor) {
@@ -407,6 +410,39 @@ async function notify(req: Request) {
   }
   await leaveCheck(t.branch_id, t.day);
   return new Response("ok", { headers: CORS });
+}
+
+// Website bookings: send a WhatsApp confirmation to the person's saved number.
+// Answers {sent:true} or {sent:false, reason:"no_phone"|"alerts_off"|"window"|"failed"}.
+// "window": WhatsApp only lets a business message someone who wrote to it in the last 24 hours (unless an approved template is used).
+// deno-lint-ignore no-explicit-any
+async function confirmWeb(uid: string, body: any) {
+  const J = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { ...CORS, "Content-Type": "application/json" } });
+  const { data: p } = await sb.from("profiles").select("phone,wa_alerts,lang").eq("id", uid).maybeSingle();
+  if (!p?.phone) return J({ sent: false, reason: "no_phone" });
+  if (p.wa_alerts === false) return J({ sent: false, reason: "alerts_off" });
+  const en = p.lang === "en";
+  if (body.booked) {
+    const { data: t } = await sb.from("tickets").select("*").eq("id", body.booked).eq("user_id", uid).maybeSingle();
+    if (!t) return J({ sent: false, reason: "not_found" }, 404);
+    await sb.from("ticket_contacts").insert({ ticket_id: t.id, wa_id: p.phone }).then(() => {}, () => {});
+    await card(p.phone, t, en, t.reservation_id ? (en ? "✅ *Checked in!*" : "✅ *تم تسجيل حضورك!*") : (en ? "✅ *Booked on the website*" : "✅ *تم الحجز من الموقع*"));
+  } else {
+    const { data: r } = await sb.from("reservations").select("*").eq("id", body.reserved).eq("user_id", uid).maybeSingle();
+    if (!r) return J({ sent: false, reason: "not_found" }, 404);
+    const [bs, ss] = await Promise.all([branches(), services(r.branch_id)]);
+    const br = bs.find((x) => x.id === r.branch_id), s = ss.find((x) => x.code === r.service_code);
+    const d = new Date(r.slot_at);
+    const day = d.toLocaleDateString(en ? "en-GB" : "ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", weekday: "long", day: "numeric", month: "long" });
+    const time = d.toLocaleTimeString(en ? "en-GB" : "ar-EG-u-nu-latn", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit" });
+    const docs = docsList(s, en);
+    const head = body.moved ? (en ? "🔁 *Reservation moved*" : "🔁 *تم تغيير الموعد*") : (en ? "📅 *Reservation confirmed*" : "📅 *تم تأكيد الحجز*");
+    await send(p.phone, en
+      ? `${head}\n${LINE}\n📍 ${br ? placeTitle(br, true) : ""}\n🗂️ ${s?.name_en ?? ""}\n📆 ${day}\n🕘 ${time}\n🔑 Code  ${r.code}\n${LINE}\nCheck in on the website from 30 minutes before your time.` + (docs ? `\n\n📋 *Bring with you*\n${docs}` : "") + `\n\n🌐 ${SITE}live/account.html`
+      : `${head}\n${LINE}\n📍 ${br ? placeTitle(br, false) : ""}\n🗂️ ${s?.name_ar ?? ""}\n📆 ${day}\n🕘 ${time}\n🔑 الرمز  ${r.code}\n${LINE}\nسجّل حضورك من الموقع قبل موعدك بـ 30 دقيقة.` + (docs ? `\n\n📋 *أحضر معك*\n${docs}` : "") + `\n\n🌐 ${SITE}live/account.html`);
+  }
+  if (lastOk) return J({ sent: true });
+  return J({ sent: false, reason: lastErr === 131030 ? "test_limit" : lastErr === 131047 || lastErr === 131026 ? "window" : "failed", code: lastErr });
 }
 
 Deno.serve(async (req) => {
