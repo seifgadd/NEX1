@@ -1143,7 +1143,7 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.service
  function paint(){if(!data)return;var row=document.getElementById('lvRow');if(!row)return;
   row.innerHTML=data.map(function(b){var r=b.n/Math.max(1,b.counters||1),c=r<2?'#2fa36b':r<5?'#c9a961':'#e0533d',lv=r<2?(ar()?'هادي':'Quiet'):r<5?(ar()?'متوسط':'Moderate'):(ar()?'زحمة':'Busy');
    var nm=(E[b.sector]||'🏢')+' '+(ar()?b.name_ar:b.name_en);var esc=function(t){return String(t).replace(/[&<>"]/g,function(x){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[x]})};
-   return '<a class="lv-c" href="https://seifgadd.github.io/NEX1/live/"><span class="d" style="background:'+c+'"></span><b>'+esc(nm)+'</b><span class="m">'+lv+' · '+b.n+' '+(ar()?'مستني':'waiting')+'</span></a>'}).join('');
+   return '<a class="lv-c" href="https://seifgadd.github.io/NEX1/live/"><span class="d" style="background:'+c+'"></span><b>'+esc(nm)+'</b><span class="m">'+(b.n?lv+' · '+b.n+' '+(ar()?'مستني':'waiting'):(ar()?'مفيش طابور':'No line'))+'</span></a>'}).join('');
   document.getElementById('live').hidden=false}
  function load(){Promise.all([fetch(U+'branches?select=id,name_ar,name_en,sector,counters&active=eq.true&order=id',{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()}),fetch(U+'public_tickets?select=branch_id&status=eq.waiting',{headers:H}).then(function(r){if(!r.ok)throw 0;return r.json()})]).then(function(a){var cnt={};a[1].forEach(function(t){cnt[t.branch_id]=(cnt[t.branch_id]||0)+1});data=a[0].map(function(b){b.n=cnt[b.id]||0;return b});paint()}).catch(function(){})}
  load();setInterval(function(){if(!document.hidden)load()},30000);
