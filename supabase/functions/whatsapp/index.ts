@@ -67,6 +67,7 @@ const isEn = (s: string) => /[a-z]/i.test(s) && !/[؀-ۿ]/.test(s);
 const isAr = (s: string) => /[؀-ۿ]/.test(s);
 const today = () => new Date().toLocaleDateString("en-CA", { timeZone: "Africa/Cairo" });
 const clock = (d: string) => new Date(d).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Cairo" });
+const SITE = "https://seifgadd.github.io/NEX1/";
 const LINE = "━━━━━━━━━━━━━━";
 const SLOGAN = { ar: "NEX1 · خلّي الطابور يستناك", en: "NEX1 · Let the line wait for you" };
 const SECTOR: Record<string, [string, string, string]> = {
@@ -155,8 +156,8 @@ async function menu(wa: string, en: boolean) {
     ? [{ id: "status", title: en ? `🔍 My turn ${t.label}` : `🔍 دوري ${t.label}` }, b.more, b.lang]
     : [b.book, b.check, b.lang];
   return buttons(wa, en
-    ? `👋 *Welcome to NEX1*\n\nBook your turn from home.\nWe'll tell you when to come.\n${LINE}\n1️⃣ Pick place and service\n2️⃣ Get your number\n3️⃣ Come when we message you`
-    : `👋 *أهلاً بيك في NEX1*\n\nاحجز دورك من البيت.\nوإحنا نقولك امتى تيجي.\n${LINE}\n1️⃣ اختار المكان والخدمة\n2️⃣ خد رقمك\n3️⃣ تعالى لما نبعتلك`, btns, { footer: en ? SLOGAN.en : SLOGAN.ar });
+    ? `👋 *Welcome to NEX1*\n\nBook your turn from home.\nWe'll tell you when to come.\n${LINE}\n1️⃣ Pick place and service\n2️⃣ Get your number\n3️⃣ Come when we message you\n\n🌐 ${SITE}`
+    : `👋 *أهلاً بيك في NEX1*\n\nاحجز دورك من البيت.\nوإحنا نقولك امتى تيجي.\n${LINE}\n1️⃣ اختار المكان والخدمة\n2️⃣ خد رقمك\n3️⃣ تعالى لما نبعتلك\n\n🌐 ${SITE}`, btns, { footer: en ? SLOGAN.en : SLOGAN.ar });
 }
 
 async function how(wa: string, en: boolean) {
