@@ -149,9 +149,19 @@ const B = (en: boolean) => ({
 
 async function menu(wa: string, en: boolean) {
   const b = B(en);
+  const t = await activeTicket(wa);
+  const btns = t
+    ? [{ id: "status", title: en ? `🎫 My ticket ${t.label}` : `🎫 دوري ${t.label}` }, b.more, b.lang]
+    : [b.book, { id: "how", title: en ? "❓ How it works" : "❓ إزاي بيشتغل" }, b.lang];
   return buttons(wa, en
     ? "👋 *Welcome to NEX1*\n\nBook your turn from home.\nWe'll tell you when to come."
-    : "👋 *أهلاً بيك في NEX1*\n\nاحجز دورك من البيت.\nوإحنا نقولك امتى تيجي.", [b.book, b.status, b.lang], { footer: en ? SLOGAN.en : SLOGAN.ar });
+    : "👋 *أهلاً بيك في NEX1*\n\nاحجز دورك من البيت.\nوإحنا نقولك امتى تيجي.", btns, { footer: en ? SLOGAN.en : SLOGAN.ar });
+}
+
+async function how(wa: string, en: boolean) {
+  return buttons(wa, en
+    ? `❓ *How it works*\n${LINE}\n1️⃣ Pick the place and service\n2️⃣ Get your number\n3️⃣ Come when we message you`
+    : `❓ *إزاي بيشتغل*\n${LINE}\n1️⃣ اختار المكان والخدمة\n2️⃣ خد رقمك\n3️⃣ تعالى لما نبعتلك`, [B(en).book, B(en).menu], { footer: en ? SLOGAN.en : SLOGAN.ar });
 }
 
 async function pickPlace(wa: string, en: boolean) {
@@ -253,6 +263,7 @@ async function handle(wa: string, raw: string, id = "") {
   // buttons and list rows
   if (id === "lang" || id === "menu") { await save(); return menu(wa, en); }
   if (id === "book") return startBooking();
+  if (id === "how") return how(wa, en);
   if (id === "status") return status();
   if (id === "papers") return papers(wa, en);
   if (id === "more") {
